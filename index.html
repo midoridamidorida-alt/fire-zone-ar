@@ -2193,7 +2193,7 @@
   window.addEventListener("keydown", function (e) {
    var gameKey = ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].indexOf(e.code) >= 0; if (gameKey && state.playing) e.preventDefault();
    state.keys[e.code] = true; if (!state.playing) { if (e.code === "Escape") showMenu(); return; }
-   if (e.code === "Space") state.player.spaceFire = true;
+   if (e.code === "Space") { state.player.spaceFire = true; sendGuestInputNow(); }
    if (e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Comma" || e.code === "Period") state.player2.spaceFire = true;
    if (e.code === "Digit1") setWeapon("pistol"); if (e.code === "Digit2") setWeapon("smg"); if (e.code === "Digit3") setWeapon("shotgun"); if (e.code === "Digit4") setWeapon("sniper"); if (e.code === "Digit5") setWeapon("launcher");
    if (e.code === "KeyQ" && !e.repeat) cycleFor(state.player); if ((e.code === "KeyP" || e.code === "Escape") && state.playing) togglePause(); if (e.code === "KeyF" && !e.repeat) { try { if (document.fullscreenElement) document.exitFullscreen(); else if (arena.requestFullscreen) arena.requestFullscreen(); } catch (err) {} } if (e.code === "KeyE" && !e.repeat) tryDash(state.player); if (e.code === "KeyB" && !e.repeat) useBomb(state.player); if (e.code === "KeyM" && !e.repeat && !isOnline()) useBomb(state.player2); if (e.code === "Numpad0" && !e.repeat && !isOnline()) tryDash(state.player2);
@@ -2203,7 +2203,7 @@
   window.addEventListener("blur", function () { state.keys = {}; allPlayers().forEach(function (pl) { pl.touch = {}; pl.firing = false; pl.spaceFire = false; }); });
   function arenaPos(e) { var rect = arena.getBoundingClientRect(); return { x: e.clientX - rect.left, y: e.clientY - rect.top }; }
   arena.addEventListener("pointermove", function (e) { var pos = arenaPos(e); state.player.mouseX = pos.x; state.player.mouseY = pos.y; state.player.mouseIn = true; });
-  arena.addEventListener("pointerdown", function (e) { if (!state.playing) return; if (e.target !== canvas) return; var pos = arenaPos(e); state.player.mouseX = pos.x; state.player.mouseY = pos.y; state.player.mouseIn = true; state.player.firing = true; if (arena.focus) arena.focus({ preventScroll: true }); });
+  arena.addEventListener("pointerdown", function (e) { if (!state.playing) return; if (e.target !== canvas) return; var pos = arenaPos(e); state.player.mouseX = pos.x; state.player.mouseY = pos.y; state.player.mouseIn = true; state.player.firing = true; sendGuestInputNow(); if (arena.focus) arena.focus({ preventScroll: true }); });
   window.addEventListener("pointerup", function () { state.player.firing = false; });
   window.addEventListener("pointercancel", function () { state.player.firing = false; });
   arena.addEventListener("pointerleave", function () { state.player.mouseIn = false; });
@@ -2212,7 +2212,7 @@
   (function () {
    function bindPad(id, attr, player) { var pad = document.getElementById(id); if (!pad) return; pad.querySelectorAll("button[" + attr + "]").forEach(function (btn) { var dir = btn.getAttribute(attr); function on(ev) { ev.preventDefault(); player.touch[dir] = true; btn.classList.add("active"); } function off(ev) { if (ev) ev.preventDefault(); delete player.touch[dir]; btn.classList.remove("active"); } btn.addEventListener("pointerdown", on); btn.addEventListener("pointerup", off); btn.addEventListener("pointercancel", off); btn.addEventListener("pointerleave", off); btn.addEventListener("contextmenu", function (e) { e.preventDefault(); }); }); }
    bindPad("dpad", "data-move", state.player); bindPad("dpad2", "data-move2", state.player2);
-   function bindShoot(id, player) { var btn = document.getElementById(id); if (!btn) return; btn.addEventListener("pointerdown", function (e) { e.preventDefault(); player.spaceFire = true; if (player.num === 1) player.mouseIn = false; }); btn.addEventListener("pointerup", function () { player.spaceFire = false; }); btn.addEventListener("pointercancel", function () { player.spaceFire = false; }); btn.addEventListener("pointerleave", function () { player.spaceFire = false; }); }
+   function bindShoot(id, player) { var btn = document.getElementById(id); if (!btn) return; btn.addEventListener("pointerdown", function (e) { e.preventDefault(); player.spaceFire = true; if (player.num === 1) player.mouseIn = false; sendGuestInputNow(); }); btn.addEventListener("pointerup", function () { player.spaceFire = false; }); btn.addEventListener("pointercancel", function () { player.spaceFire = false; }); btn.addEventListener("pointerleave", function () { player.spaceFire = false; }); }
    bindShoot("shootBtn", state.player); bindShoot("shootBtn2", state.player2); var db = document.getElementById("dashBtn"); if (db) db.addEventListener("pointerdown", function (e) { e.preventDefault(); tryDash(state.player); });
   })();
 
@@ -2236,7 +2236,7 @@
   var stickAim = makeStick("joyAim", "joyAimKnob", function (x, y) { var m = Math.hypot(x, y); state.player.aimX = x; state.player.aimY = y; state.player.aimActive = m > 0.3; state.player.spaceFire = m > 0.45; if (state.player.aimActive) state.player.mouseIn = false; });
   (function () {
    var fb = document.getElementById("touchFireBtn");
-   if (fb) { fb.addEventListener("pointerdown", function (e) { e.preventDefault(); try { fb.setPointerCapture(e.pointerId); } catch (err) {} state.player.spaceFire = true; state.player.mouseIn = false; fb.classList.add("on"); }, { passive: false }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { fb.addEventListener(ev, function () { if (!state.player.aimActive) state.player.spaceFire = false; fb.classList.remove("on"); }); }); }
+   if (fb) { fb.addEventListener("pointerdown", function (e) { e.preventDefault(); try { fb.setPointerCapture(e.pointerId); } catch (err) {} state.player.spaceFire = true; state.player.mouseIn = false; sendGuestInputNow(); fb.classList.add("on"); }, { passive: false }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (ev) { fb.addEventListener(ev, function () { if (!state.player.aimActive) state.player.spaceFire = false; fb.classList.remove("on"); }); }); }
    var td = document.getElementById("touchDashBtn"); if (td) td.addEventListener("pointerdown", function (e) { e.preventDefault(); tryDash(state.player); }, { passive: false });
    var tw = document.getElementById("touchWeapBtn"); if (tw) tw.addEventListener("pointerdown", function (e) { e.preventDefault(); cycleFor(state.player); tone(660, 0.05, "square", 0.05); }, { passive: false });
   })();
@@ -3176,16 +3176,29 @@
    var len = Math.hypot(mx, my); if (len > 1) { mx /= len; my /= len; }
    var aim = null;
    if (p.aimActive) aim = Math.atan2(p.aimY, p.aimX);
+   else if (p.firing && p.mouseIn) aim = Math.atan2(p.mouseY - p.y, p.mouseX - p.x);
+   /* Button/Space fire must carry a real aim: the guest's local auto-aim at the
+      nearest enemy. Without this the message sent aim:null (or a stale cursor
+      position), so the host fired blind and button/Space scored nothing. */
+   else if (p.spaceFire || p.firing) { var ne = nearestEnemyFrom(p, 560); if (ne) aim = Math.atan2(ne.y - p.y, ne.x - p.x); }
    else if (p.mouseIn) aim = Math.atan2(p.mouseY - p.y, p.mouseX - p.x);
    var msg = { t: "in", to: "host", mx: mx, my: my, aim: aim, fire: !!(p.spaceFire || p.firing), weapon: p.weapon, bomb: NET.pendingBomb, dash: NET.pendingDash, aimAssist: !!state.aimAssist, skin: state.skin, gunSkin: state.gunSkin };
    NET.pendingBomb = false; NET.pendingDash = false;
    return msg;
   }
+  /* Send the guest's input immediately when fire starts, instead of waiting for
+     the 50ms tick: a quick button tap / Space press otherwise starts and ends
+     between two ticks and the host never sees fire:true at all. */
+  function sendGuestInputNow() {
+   if (!isNetGuest() || !NET.rtReady) return;
+   try { if (sendRoomMsg(guestInputMsg())) NET.lastInput = performance.now(); } catch (e) {}
+  }
   function guestTick(dt, ts) {
    var lp = state.player;
    if (lp.aimActive) lp.aim = Math.atan2(lp.aimY, lp.aimX);
-   else if (lp.mouseIn) lp.aim = Math.atan2(lp.mouseY - lp.y, lp.mouseX - lp.x);
+   else if (lp.firing && lp.mouseIn) lp.aim = Math.atan2(lp.mouseY - lp.y, lp.mouseX - lp.x);
    else if (lp.spaceFire || lp.firing) { var ne = nearestEnemyFrom(lp, 560); if (ne) lp.aim = Math.atan2(ne.y - lp.y, ne.x - lp.x); }
+   else if (lp.mouseIn) lp.aim = Math.atan2(lp.mouseY - lp.y, lp.mouseX - lp.x);
    if (ts - NET.lastInput >= 50 && NET.rtReady) {
    NET.lastInput = ts;
    sendRoomMsg(guestInputMsg());
