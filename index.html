@@ -816,9 +816,55 @@
   .info-box{margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;text-align:right}
   .info-box h3{margin:0 0 6px;font-size:1rem;font-weight:900}
   .info-box p{margin:0;color:#cfc8ba;font-weight:700;font-size:.88rem;line-height:1.9}
+ /* ===== Visual polish pass: focus, hover, depth, hierarchy — same palette, no new colors, no emoji ===== */
+ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ .auth-field input:focus,.room-row input:focus,.online-card input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(226,72,29,.28)}
+ .btn{transition:transform .08s ease,background .15s ease,box-shadow .15s ease}
+ .btn:hover{box-shadow:0 10px 26px rgba(226,72,29,.55)}
+ .btn:disabled{opacity:.45;cursor:not-allowed}
+ #authSignUp{background:#23262e!important;box-shadow:none;border:1px solid rgba(255,255,255,.25)}
+ #authSignUp:hover{background:#2b2f37}
+ .auth-google:hover{filter:brightness(.94)}
+ .auth-ghost:hover{background:rgba(255,255,255,.16)!important}
+ .menu-btn{transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+ .menu-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+ .menu-btn:hover .mi{background:#2e323b}
+ .menu-btn.primary:hover{box-shadow:0 14px 32px rgba(226,72,29,.55)}
+ .back-btn{transition:background .12s ease,transform .08s ease}
+ .back-btn:hover{background:rgba(255,255,255,.16)}
+ .btn-ghost-dark:hover{background:rgba(255,255,255,.16)}
+ .btn-ghost:hover{border-color:var(--accent)}
+ .level-card,.skin-card{transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+ .level-card:hover:not(.locked),.skin-card:hover{border-color:rgba(255,92,26,.65);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+ .menu-set-list button{transition:border-color .12s ease,background .12s ease}
+ .menu-set-list button:hover{border-color:rgba(255,92,26,.6)}
+ .seg button:hover,.pause-settings .toggles button:hover{border-color:rgba(255,255,255,.55)}
+ .quick-row button:hover,.chat-panel button:hover{border-color:rgba(255,255,255,.6)}
+ .preset-row button:hover{border-color:var(--accent)}
+ .pause-actions button:hover{filter:brightness(1.08)}
+ .room-box,.mission-card,.skin-card,.level-card,.record-card,.duo-feature,.how-step,.auth-box{box-shadow:0 6px 18px rgba(0,0,0,.28)}
+ .sub-panel h2::after,.pause-panel h2::after{content:"";display:block;width:56px;height:4px;border-radius:99px;background:var(--accent);margin:10px auto 0}
+ .menu-title span{text-shadow:0 4px 22px rgba(226,72,29,.4)}
+ .auth-box{background:#1e2127;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}
+ .auth-hint{font-weight:700;font-size:.78rem;color:#b9b1a2;margin:-4px 0 10px;line-height:1.7}
+ .auth-hint.err{color:#ffb4a2}
+ .auth-field input.err{border-color:#d92c2c;box-shadow:0 0 0 3px rgba(217,44,44,.25)}
+ .auth-msg.ok{color:#7be3a8}
+ .wave-banner,.objective-pill,.hint-pill,.streak-tag,.arena-hud span{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+ .menu-inner,.sub-panel{animation:menuIn .35s ease both}
+ @keyframes menuIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ #bootOverlay{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#14161a;color:#f6f1e7}
+ #bootOverlay .boot-logo{font-size:clamp(2rem,7vw,2.8rem);font-weight:900;line-height:1.2}
+ #bootOverlay .boot-logo span{color:#ff6b35}
+ #bootOverlay .boot-spin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:var(--accent);animation:bootSpin .8s linear infinite}
+ @keyframes bootSpin{to{transform:rotate(360deg)}}
+ #bootOverlay p{margin:0;color:#cfc8ba;font-weight:800;font-size:.95rem}
+ @media (prefers-reduced-motion: reduce){#bootOverlay .boot-spin,.menu-inner,.sub-panel{animation:none}}
  </style>
  </head>
  <body>
+ <div id="bootOverlay" aria-hidden="true"><div class="boot-logo">فاير <span>زون</span></div><div class="boot-spin"></div><p>جاري تحميل الساحة…</p></div>
+ <script>setTimeout(function(){var b=document.getElementById("bootOverlay");if(b)b.remove();},2500);</script>
  <main class="wrap">
   <header class="page-head">
   <h1>فاير زون <span>— Fire Zone</span></h1>
@@ -988,6 +1034,7 @@
    <p class="sub-desc">سجّل دخولك عشان تقدّمك يتحفظ على حسابك ومتبدأش من الأول. تقدر تدخل بإيميل، أو باسم لاعب، أو كضيف.</p>
    <div class="auth-box">
     <label class="auth-field"><span>اسم اللاعب</span><input id="authName" maxlength="20" placeholder="مثلاً: مانا" autocomplete="off" /></label>
+    <p class="auth-hint" id="authNameHint">الاسم من 3 لـ 20 حرف — حروف عربي وإنجليزي وأرقام و _ ومسافة واحدة بين الكلمات. الاسم ميتكررش.</p>
     <label class="auth-field"><span>الإيميل (أو سيبه فاضي لو هتدخل باسم لاعب)</span><input id="authEmail" type="email" placeholder="name@email.com" autocomplete="email" /></label>
     <label class="auth-field"><span>كلمة السر</span><input id="authPass" type="password" placeholder="6 حروف على الأقل" autocomplete="current-password" /></label>
     <div class="auth-tabs"><button type="button" class="btn" id="authSignIn">دخول</button><button type="button" class="btn" id="authSignUp">إنشاء حساب</button></div>
@@ -2365,6 +2412,13 @@
    NET.myName = n; if (inp && !inp.value) inp.value = n;
    return n;
   }
+  function uniqueRoomName(want, roster){
+   var base=normalizePlayerName(want).slice(0,14)||"لاعب";
+   var taken={}; (roster||[]).forEach(function(r){ taken[r.name]=true; });
+   if(!taken[base]) return base;
+   for(var i=2;i<100;i++){ var suf=" "+i; var cand=(base+suf).length>14?base.slice(0,14-suf.length)+suf:base+suf; if(!taken[cand]) return cand; }
+   return base;
+  }
   function myProfile() { return { name: myName(), skin: state.skin, gunSkin: state.gunSkin }; }
   function setRoomStatus(txt, isErr) {
    var el = document.getElementById("roomStatus"); if (el) { el.textContent = txt || ""; el.classList.toggle("err", !!isErr); }
@@ -2509,7 +2563,7 @@
    if (NET.matchPlaying) { try { conn.send({ t: "reject", why: "الماتش شغال دلوقتي — استنى لما يخلص وادخل تاني" }); } catch (e) {} setTimeout(function () { try { conn.close(); } catch (e) {} }, 300); return; }
    var slot = freeSlot();
    if (!slot) { try { conn.send({ t: "reject", why: "الغرفة كاملة (4 لاعبين)" }); } catch (e) {} setTimeout(function () { try { conn.close(); } catch (e) {} }, 300); return; }
-   var name = String(msg.name || ("لاعب " + slot)).slice(0, 14);
+   var name = uniqueRoomName(msg.name || ("لاعب " + slot), NET.roster);
    NET.roster.push({ slot: slot, name: name, skin: msg.skin || "default", gunSkin: msg.gunSkin || "default" });
    NET.conns[conn.peer] = { conn: conn, slot: slot };
    ensureSessionEntry(slot, name);
@@ -2526,7 +2580,7 @@
    else if (msg.t === "chat") relayChat(slot2, msg.txt);
    else if (msg.t === "profile") {
    var r = NET.roster.filter(function (x) { return x.slot === slot2; })[0];
-   if (r) { r.name = String(msg.name || r.name).slice(0, 14); r.skin = msg.skin || r.skin; r.gunSkin = msg.gunSkin || r.gunSkin; ensureSessionEntry(slot2, r.name); broadcastLobby(); }
+   if (r) { r.name = uniqueRoomName(msg.name || r.name, NET.roster.filter(function (x) { return x.slot !== slot2; })); r.skin = msg.skin || r.skin; r.gunSkin = msg.gunSkin || r.gunSkin; ensureSessionEntry(slot2, r.name); broadcastLobby(); }
    }
    else if (msg.t === "rematch") {
    var r2 = NET.roster.filter(function (x) { return x.slot === slot2; })[0];
@@ -2577,7 +2631,7 @@
    var prof = myProfile();
    if (isNetHost()) {
    var r = NET.roster.filter(function (x) { return x.slot === 1; })[0];
-   if (r) { r.name = prof.name; r.skin = prof.skin; r.gunSkin = prof.gunSkin; ensureSessionEntry(1, prof.name); broadcastLobby(); }
+   if (r) { r.name = uniqueRoomName(prof.name, NET.roster.filter(function (x) { return x.slot !== 1; })); r.skin = prof.skin; r.gunSkin = prof.gunSkin; ensureSessionEntry(1, r.name); broadcastLobby(); }
    } else if (isNetGuest() && NET.hostConn && NET.hostConn.open) {
    try { NET.hostConn.send({ t: "profile", name: prof.name, skin: prof.skin, gunSkin: prof.gunSkin }); } catch (e) {}
    }
@@ -2687,10 +2741,14 @@
    if (!msg || !msg.t) return;
    if (msg.t === "welcome") {
    NET.mySlot = msg.slot; NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
+   var _me = (msg.roster || []).filter(function (r) { return r.slot === msg.slot; })[0];
+   if (_me && _me.name) { NET.myName = _me.name; var _ni = document.getElementById("playerNameInput"); if (_ni) _ni.value = _me.name; }
    showLobbyUI();
    lobbyChatLog("", "دخلت الغرفة " + msg.code + " — مستني المضيف يبدأ"); sfxJoin();
    } else if (msg.t === "lobby") {
    NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
+   var _me2 = (msg.roster || []).filter(function (r) { return r.slot === NET.mySlot; })[0];
+   if (_me2 && _me2.name) NET.myName = _me2.name;
    if (!NET.matchPlaying) { showLobbyUI(); }
    } else if (msg.t === "reject") {
    setRoomStatus("✕ " + (msg.why || "معرفناش ندخلك الغرفة"), true); sfxError();
@@ -2900,7 +2958,47 @@
   var sb = null, sbUser = null, sbLoading = false;
   function loadSupabase(cb){ if(window.supabase && window.supabase.createClient){ try{ if(!sb) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); }catch(e){} if(cb) cb(); return; } if(sbLoading){ return; } sbLoading = true; var sc=document.createElement("script"); sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; sc.onload=function(){ sbLoading=false; try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); }catch(e){} if(cb) cb(); }; sc.onerror=function(){ sbLoading=false; authMsg("مش قادرين نوصل لخدمة الدخول دلوقتي — جرّب تاني أو العب من غير دخول."); }; document.head.appendChild(sc); }
   function authMsg(t){ var m=document.getElementById("authMsg"); if(m) m.textContent = t||""; }
-  function authEmailFor(){ var em=(document.getElementById("authEmail").value||"").trim(); var nm=(document.getElementById("authName").value||"").trim(); if(em) return {email:em, name:nm||em.split("@")[0]}; if(nm) return {email:nm.toLowerCase().replace(/[^a-z0-9_-]/g,"")+"@fire-zone.player", name:nm}; return null; }
+  /* ===== Player-name uniqueness: one normalized name = one internal email ===== */
+  function normalizePlayerName(raw){ return String(raw||"").replace(/[؜‎‏‪-‮]/g,"").trim().replace(/\s+/g," "); }
+  function playerNameKey(nm){ return normalizePlayerName(nm).toLowerCase(); }
+  function validatePlayerName(raw){
+   var nm=normalizePlayerName(raw);
+   if(!nm) return {ok:false, err:"اكتب اسم لاعب من 3 لـ 20 حرف."};
+   if(nm.length<3||nm.length>20) return {ok:false, err:"اسم اللاعب لازم يكون من 3 لـ 20 حرف."};
+   if(!/^[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FFa-zA-Z0-9_ ]+$/.test(nm)) return {ok:false, err:"الاسم يقبل حروف عربي وإنجليزي وأرقام و _ ومسافة بس."};
+   if(!/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FFa-zA-Z]/.test(nm)) return {ok:false, err:"الاسم لازم يكون فيه حرف واحد على الأقل."};
+   return {ok:true, name:nm};
+  }
+  function b64urlUtf8(s){
+   var bin=""; try{ bin=unescape(encodeURIComponent(s)); }catch(e){ bin=s; }
+   var b64=""; try{ b64=btoa(bin); }catch(e){ b64=""; }
+   return b64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function playerEmailFor(nm){
+   var key=playerNameKey(nm);
+   if(/^[a-z0-9_ ]+$/.test(key)) return key.replace(/ /g,"_")+"@fire-zone.player";
+   return "u-"+b64urlUtf8(key)+"@fire-zone.player";
+  }
+  function legacyPlayerEmailFor(nm){ return String(nm||"").toLowerCase().replace(/[^a-z0-9_-]/g,"")+"@fire-zone.player"; }
+  function authEmailFor(strict){
+   var em=(document.getElementById("authEmail").value||"").trim();
+   var nmRaw=document.getElementById("authName").value||"";
+   if(em) return {email:em, name:normalizePlayerName(nmRaw)||em.split("@")[0], isEmail:true};
+   var nm=normalizePlayerName(nmRaw);
+   if(!nm) return null;
+   if(strict){ var v=validatePlayerName(nmRaw); if(!v.ok) return {error:v.err}; return {email:playerEmailFor(v.name), name:v.name, isEmail:false}; }
+   return {email:playerEmailFor(nm), name:nm, isEmail:false};
+  }
+  function authNameFieldError(){
+   var inp=document.getElementById("authName"), hint=document.getElementById("authNameHint");
+   if(!inp) return null;
+   var raw=inp.value||"";
+   if(!normalizePlayerName(raw)){ if(hint){ hint.textContent="الاسم من 3 لـ 20 حرف — حروف عربي وإنجليزي وأرقام و _ ومسافة واحدة بين الكلمات. الاسم ميتكررش."; hint.classList.remove("err"); } inp.classList.remove("err"); return null; }
+   var v=validatePlayerName(raw);
+   if(hint){ hint.textContent=v.ok?"تمام — الاسم ده شكله صحيح.":v.err; hint.classList.toggle("err",!v.ok); }
+   inp.classList.toggle("err",!v.ok);
+   return v.ok?null:v.err;
+  }
   function collectProgress(){ return {unlockedLevel:state.unlockedLevel, levelStars:state.levelStars, levelBest:state.levelBest, bestScore:state.bestScore, bestWave:state.bestWave, bestKills:state.bestKills, bestComboAll:state.bestComboAll, coins:state.coins, skin:state.skin, gunSkin:state.gunSkin, unlockedSkins:state.unlockedSkins, unlockedGuns:state.unlockedGuns, missionProgress:state.missionProgress, missionClaimed:state.missionClaimed, duoWins:state.duoWins, controlMode:state.controlMode, aimAssist:state.aimAssist, quality:state.quality}; }
   function applyProgress(pr){ if(!pr) return; ["unlockedLevel","levelStars","levelBest","bestScore","bestWave","bestKills","bestComboAll","coins","skin","gunSkin","unlockedSkins","unlockedGuns","missionProgress","missionClaimed","duoWins","controlMode","aimAssist","quality"].forEach(function(k){ if(pr[k]!==undefined && pr[k]!==null) state[k]=pr[k]; }); state.unlockedLevel=Math.max(1,Math.min(10,state.unlockedLevel||1)); }
   function saveProgressLocal(){ try{ localStorage.setItem("firezone-save-v1", JSON.stringify({v:1, at:Date.now(), progress:collectProgress()})); }catch(e){} }
@@ -2913,17 +3011,19 @@
   function afterLogin(user){ sbUser=user; refreshAuthUI(); var local=loadProgressLocal(); if(sb){ sb.from("player_profiles").select("progress").eq("id", user.id).maybeSingle().then(function(r){ var cloud=r.data&&r.data.progress; var cloudScore=(cloud&&((cloud.unlockedLevel||1)*10+Object.keys(cloud.levelStars||{}).length))||0, localScore=((local&&local.unlockedLevel)||1)*10+Object.keys((local&&local.levelStars)||{}).length; if(cloud && cloudScore>=localScore) applyProgress(cloud); else if(local) applyProgress(local); saveProgress(); refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
   function bindAuth(){
    var si=document.getElementById("authSignIn"), su=document.getElementById("authSignUp"), gg=document.getElementById("authGoogle"), gu=document.getElementById("authGuest"), lo=document.getElementById("authLogout");
-   if(si) si.addEventListener("click", function(){ var e=authEmailFor(); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري الدخول…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInWithPassword({email:e.email, password:pw}).then(function(r){ if(r.error){ authMsg("الدخول فشل: " + (r.error.message==="Invalid login credentials" ? "الإيميل أو كلمة السر غلط." : "جرّب تاني.")); return; } afterLogin(r.data.user); authMsg("أهلاً بيك تاني!"); showMenu(); }); }); });
-   if(su) su.addEventListener("click", function(){ var e=authEmailFor(); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري إنشاء الحساب…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signUp({email:e.email, password:pw, options:{data:{username:e.name, display_name:e.name}}}).then(function(r){ if(r.error){ authMsg("إنشاء الحساب فشل: " + (r.error.message.indexOf("already")>=0 ? "الحساب ده موجود — دوس دخول." : "جرّب إيميل تاني.")); return; } if(r.data.user){ afterLogin(r.data.user); authMsg("حسابك اتعمل!"); showMenu(); } else { authMsg("اتعمل الحساب — افتح إيميلك للتأكيد لو طلب منك."); } }); }); });
+   if(si) si.addEventListener("click", function(){ var e=authEmailFor(false); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(e.error){ authMsg(e.error); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري الدخول…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } function trySignIn(email, isRetry){ sb.auth.signInWithPassword({email:email, password:pw}).then(function(r){ if(r.error){ if(!isRetry && r.error.message==="Invalid login credentials" && !e.isEmail && email!==legacyPlayerEmailFor(e.name)){ trySignIn(legacyPlayerEmailFor(e.name), true); return; } authMsg("الدخول فشل: " + (r.error.message==="Invalid login credentials" ? (e.isEmail?"الإيميل أو كلمة السر غلط.":"الاسم أو كلمة السر غلط.") : "جرّب تاني.")); return; } afterLogin(r.data.user); authMsg("أهلاً بيك تاني!"); showMenu(); }); } trySignIn(e.email, false); }); });
+   if(su) su.addEventListener("click", function(){ var e=authEmailFor(true); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(e.error){ authMsg(e.error); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري إنشاء الحساب…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signUp({email:e.email, password:pw, options:{data:{username:e.name, display_name:e.name}}}).then(function(r){ if(r.error){ var m=r.error.message||""; if(/already/i.test(m)) authMsg(e.isEmail?"الإيميل ده مسجّل — دوس دخول.":"الاسم ده متاخد، جرّب اسم تاني"); else authMsg("إنشاء الحساب فشل: جرّب إيميل تاني."); return; } if(r.data.user){ afterLogin(r.data.user); authMsg("حسابك اتعمل!"); showMenu(); } else { authMsg("اتعمل الحساب — افتح إيميلك للتأكيد لو طلب منك."); } }); }); });
    if(gg) gg.addEventListener("click", function(){ authMsg("جاري فتح جوجل…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInWithOAuth({provider:"google", options:{redirectTo:location.href}}).then(function(r){ if(r.error) authMsg("دخول جوجل لسه بيتظبط — استخدم الإيميل أو الضيف لحد ما نخلّصه."); }); }); });
    if(gu) gu.addEventListener("click", function(){ authMsg("جاري الدخول كضيف…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInAnonymously().then(function(r){ if(r.error){ authMsg("الضيف مش شغال دلوقتي — جرّب الإيميل."); return; } afterLogin(r.data.user); authMsg(""); showMenu(); }); }); });
    if(lo) lo.addEventListener("click", function(){ if(sb) sb.auth.signOut(); sbUser=null; refreshAuthUI(); authMsg("خرجت من حسابك — تقدّمك على الجهاز ده لسه محفوظ."); });
+   var an=document.getElementById("authName"); if(an){ an.addEventListener("input", authNameFieldError); an.addEventListener("blur", authNameFieldError); }
    var ab=document.querySelector('[data-menu="auth"]'); if(ab) ab.addEventListener("click", function(){ loadSupabase(function(){ if(!sb) return; sb.auth.getSession().then(function(r){ if(r.data && r.data.session && r.data.session.user){ afterLogin(r.data.session.user); } }); }); });
   }
   bindAuth(); refreshAuthUI();
   var _savedLocal=loadProgressLocal(); if(_savedLocal) applyProgress(_savedLocal);
   state.player.skin = state.skin; state.player.gunSkin = state.gunSkin; applySkinToPlayer(state.player);
   applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fitCanvas(); resetPlayers(); setMode("solo"); updateHUD(); draw(); showMenu();
+  var _bo=document.getElementById("bootOverlay"); if(_bo) _bo.remove();
   })();
  </script>
  </body>
