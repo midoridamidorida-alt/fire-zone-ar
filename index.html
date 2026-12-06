@@ -1762,6 +1762,14 @@
    }
   }
   function showWaveBanner(txt) { waveBanner.textContent = txt; waveBanner.classList.add("show"); clearTimeout(showWaveBanner._t); showWaveBanner._t = setTimeout(function(){ waveBanner.classList.remove("show"); }, 1400); }
+  /* Hide every in-arena transient overlay (match header, wave/rescue banner, hint,
+     streak tag) so none of them can linger on top of a menu screen after a match. */
+  function hideArenaOverlays() {
+   if (showWaveBanner._t) { clearTimeout(showWaveBanner._t); showWaveBanner._t = null; }
+   if (typeof showHint === "function" && showHint._t) { clearTimeout(showHint._t); showHint._t = null; }
+   ["waveBanner", "objectivePill", "hintPill", "streakTag"].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.remove("show"); });
+   var pill = document.getElementById("objectivePill"); if (pill) { pill.innerHTML = ""; pill._txt = ""; }
+  }
   function fitCanvas() { var size = arenaSize(); if (!size.w || !size.h) return; var cap = state.quality === "low" ? 1 : (DEVICE.isMobile || DEVICE.isTablet ? 1.5 : 2); var dpr = Math.min(cap, window.devicePixelRatio || 1); var nw = Math.round(size.w * dpr), nh = Math.round(size.h * dpr); if (canvas.width === nw && canvas.height === nh) return; canvas.width = nw; canvas.height = nh; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function pickEnemyType() { if (state.runType === "level") { var pool = LEVELS[state.level - 1].pool; return pool[Math.floor(Math.random() * pool.length)]; } var w = state.wave; var pool2 = ["grunt", "grunt", "grunt"]; if (w >= 2) pool2.push("runner", "runner"); if (w >= 3) pool2.push("shooter"); if (w >= 4) pool2.push("tank"); if (w >= 5) pool2.push("splitter", "marksman"); if (w >= 6) pool2.push("runner", "shooter", "dasher", "marksman"); return pool2[Math.floor(Math.random() * pool2.length)]; }
   function nearestAliveTo(x, y) { var best = null, bd = 1e9; alivePlayers().forEach(function (pl) { var d = Math.hypot(pl.x - x, pl.y - y); if (d < bd) { bd = d; best = pl; } }); return best; }
@@ -2091,6 +2099,8 @@
    state.playing = false; state.paused = false; releaseWakeLock();
    document.body.classList.remove("in-game");
    cancelAnimationFrame(state.raf);
+   hideArenaOverlays();
+   if (screenId === "roomsOverlay" && typeof NET !== "undefined" && !NET.active) setRoomStatus("");
    MENU_SCREENS.forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = id !== (screenId || "startOverlay"); });
    var pov = document.getElementById("pauseOverlay"); if (pov) pov.hidden = true;
    var pb = document.getElementById("pauseBtn"); if (pb) pb.hidden = true;
@@ -2647,9 +2657,21 @@
   function cleanupRoomChannel() {
    if (NET.hostConfirmTimer) { clearTimeout(NET.hostConfirmTimer); NET.hostConfirmTimer = null; }
    if (NET.presenceTimer) { clearTimeout(NET.presenceTimer); NET.presenceTimer = null; }
+   if (NET.joinTimer) { clearTimeout(NET.joinTimer); NET.joinTimer = null; }
+   if (NET.welcomeTimer) { clearTimeout(NET.welcomeTimer); NET.welcomeTimer = null; }
    var ch = NET.channel;
    NET.channel = null; NET.rtReady = false; NET.hostConfirmed = false; NET.hostSeen = false; NET.helloSent = false;
    if (ch && typeof sb !== "undefined" && sb) { try { sb.removeChannel(ch); } catch (e) {} }
+  }
+  /* Full clean reset before (re)joining a room: remove any stale channel, clear ALL
+     timers, fresh presence identity — a rejoin must never inherit state from the
+     previous room, or a stale timer can kick the new join out. */
+  function resetNetState() {
+   cleanupRoomChannel();
+   NET.clientId = newClientId();
+   NET.active = false; NET.role = null; NET.code = ""; NET.mySlot = 1;
+   NET.roster = []; NET.clients = {}; NET.session = {}; NET.matchPlaying = false;
+   NET.eventQueue = []; NET.intentionalLeave = false;
   }
   function showLobbyUI() {
    var setup = document.getElementById("roomSetup"), lobby = document.getElementById("roomLobby");
@@ -2708,6 +2730,7 @@
   function createRoom() {
    if (NET.active) return;
    myName();
+   resetNetState();
    setRoomStatus("⏳ بنحمّل نظام الغرف… (محتاج نت)");
    ensureRoomSb(function () { attemptCreateRoom(1); }, rtFailMsg);
   }
@@ -2758,6 +2781,7 @@
    var code = inp ? inp.value.trim().toUpperCase() : "";
    if (!/^[A-Z0-9]{5}$/.test(code)) { setRoomStatus(" اكتب كود الغرفة: 5 حروف/أرقام زي ما صاحبك بعته.", true); sfxError(); return; }
    myName();
+   resetNetState();
    setRoomStatus("⏳ بندخل الغرفة " + code + "…");
    ensureRoomSb(function () {
     var channel = sb.channel(roomChannelName(code), { config: { broadcast: { self: false }, presence: { key: NET.clientId } } });
@@ -2822,7 +2846,7 @@
       sendRoomMsg({ t: "hello", to: "host", name: myName(), skin: state.skin, gunSkin: state.gunSkin });
       /* If the host never confirms the join, fail visibly instead of waiting forever. */
       NET.welcomeTimer = setTimeout(function () {
-       if (!NET.active || NET.role !== "guest" || (NET.roster && NET.roster.length)) return;
+       if (NET.active || NET.role !== "guest" || (NET.roster && NET.roster.length)) return;
        leaveRoom(true); showRoomSetupUI();
        setRoomStatus("✕ المضيف مردّش على الدخول — حاول تاني.", true); sfxError();
       }, 10000);
@@ -2939,6 +2963,7 @@
    state.netPlayers = null;
    document.body.classList.remove("online");
    if (state.runType === "online") state.runType = "endless";
+   hideArenaOverlays();
    showRoomSetupUI();
    if (!silent) setRoomStatus("");
   }
@@ -3015,6 +3040,9 @@
   }
   function hostStartMatch() {
    if (!isNetHost() || NET.matchPlaying) return;
+   /* Rematch must include everyone currently present — refresh the roster from live
+      presence first, so a guest whose hello was missed still plays the new match. */
+   syncGuestsFromPresence(rtPresenceList());
    broadcast({ t: "start", code: NET.code, roster: NET.roster, session: NET.session });
    startOnlineMatch(NET.roster);
   }
@@ -3055,6 +3083,10 @@
   function onGuestData(msg) {
    if (!msg || !msg.t) return;
    if (msg.t === "welcome") {
+   /* Join confirmed: the guest is IN the room now. Mark it active and kill the
+      join/welcome timers, or the 12s join timeout would kick a joined guest out. */
+   NET.active = true;
+   if (NET.joinTimer) { clearTimeout(NET.joinTimer); NET.joinTimer = null; }
    if (NET.welcomeTimer) { clearTimeout(NET.welcomeTimer); NET.welcomeTimer = null; }
    NET.mySlot = msg.slot; NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
    var _me = (msg.roster || []).filter(function (r) { return r.slot === msg.slot; })[0];
@@ -3062,6 +3094,9 @@
    showLobbyUI();
    lobbyChatLog("", "دخلت الغرفة " + msg.code + " — مستني المضيف يبدأ"); sfxJoin();
    } else if (msg.t === "lobby") {
+   /* A lobby broadcast also confirms the join — same timer cleanup as welcome. */
+   NET.active = true;
+   if (NET.joinTimer) { clearTimeout(NET.joinTimer); NET.joinTimer = null; }
    if (NET.welcomeTimer) { clearTimeout(NET.welcomeTimer); NET.welcomeTimer = null; }
    NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
    var _me2 = (msg.roster || []).filter(function (r) { return r.slot === NET.mySlot; })[0];
