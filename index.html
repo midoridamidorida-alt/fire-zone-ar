@@ -198,8 +198,8 @@
       .wave-banner {
         position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
         background: rgba(16,17,20,.82); color: #ffd23e;
-        font-weight: 900; font-size: 1.1rem;
-        padding: 5px 20px; border-radius: 999px; z-index: 7;
+        font-weight: 900; font-size: .95rem;
+        padding: 4px 16px; border-radius: 999px; z-index: 7; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis;
         opacity: 0; transition: opacity .25s ease; pointer-events: none;
         white-space: nowrap;
       }
@@ -447,7 +447,7 @@
       .stage:fullscreen .arena-fs-btn{background:var(--accent)}
       .wave-progress{height:8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin-bottom:10px}
       .wave-progress>div{height:100%;width:0%;background:var(--gold);transition:width .25s ease}
-      .streak-tag{position:absolute;left:50%;top:52px;transform:translateX(-50%);background:rgba(16,17,20,.85);color:#ff8a5c;font-weight:900;font-size:.95rem;padding:4px 16px;border-radius:999px;z-index:7;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+      .streak-tag{position:absolute;left:12px;top:172px;transform:none;background:rgba(16,17,20,.85);color:#ff8a5c;font-weight:900;font-size:.82rem;padding:3px 12px;border-radius:999px;z-index:7;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
       .streak-tag.show{opacity:1}
       body.is-mobile .dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
       body.is-mobile .shoot-btn,body.is-mobile .dash-btn{padding:14px 20px;font-size:1.1rem}
@@ -627,7 +627,7 @@
       }
 
       /* ===== Main menu / levels / how-to / records ===== */
-      .streak-tag{top:94px}
+      .streak-tag{top:172px}
       .objective-pill{position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:7;background:rgba(16,17,20,.88);color:#fff;font-weight:900;font-size:.86rem;padding:5px 16px;border-radius:999px;border:1px solid rgba(255,210,62,.55);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
       .objective-pill.show{opacity:1}
       .objective-pill b{color:#ffd23e}
@@ -718,11 +718,17 @@
 
       /* ===== Rooms / missions / skins / minimap / kill feed / chat / MVP ===== */
       .menu-btn.mission-btn .mi{background:#9a3412}.menu-btn.skin-btn .mi{background:#0f766e}.menu-btn.room-btn .mi{background:#1d4ed8}
-      .arena canvas.minimap{position:absolute;inset:auto;right:12px;top:92px;z-index:7;width:132px;height:84px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(10,12,16,.72);pointer-events:none;display:none}
+      .arena canvas.minimap{position:absolute;inset:auto;right:12px;top:92px;z-index:6;width:88px;height:56px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,16,.55);pointer-events:none;display:none;opacity:.85}
+      body.map-hidden .minimap{display:none!important}
+      body.hud-clean .minimap,body.hud-clean .kill-feed,body.hud-clean .streak-tag,body.hud-clean .objective-pill,body.hud-clean .hint-pill{display:none!important}
+      .hud-btn{position:absolute;left:12px;z-index:8;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(16,17,20,.82);color:#fff;font-weight:900;padding:5px 12px;cursor:pointer;font-size:.82rem;min-height:0}
+      #mapToggleBtn{top:92px}
+      #hudToggleBtn{top:130px}
+      body:not(.in-game) .hud-btn{display:none!important}
       body.in-game .minimap{display:block}
-      .kill-feed{position:absolute;right:12px;top:184px;z-index:7;display:none;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none;max-width:min(320px,58vw)}
+      .kill-feed{position:absolute;right:12px;top:156px;z-index:7;display:none;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none;max-width:min(220px,42vw)}
       body.in-game .kill-feed{display:flex}
-      .kill-feed div{background:rgba(10,12,16,.78);color:#f6f1e7;font-weight:800;font-size:.78rem;line-height:1.5;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+      .kill-feed div{background:rgba(10,12,16,.72);color:#f6f1e7;font-weight:800;font-size:.7rem;line-height:1.5;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
       .kill-feed div b{color:#ffd23e}
       .chat-btn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;border:1px solid rgba(255,255,255,.4);background:rgba(16,17,20,.88);color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;cursor:pointer;font-size:.92rem;display:none;min-height:44px}
       body.online.in-game .chat-btn{display:block}
@@ -730,7 +736,7 @@
       .chat-panel.open{display:flex}
       .chat-panel button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;font-weight:900;padding:8px 14px;cursor:pointer;font-size:.9rem;min-height:40px}
       .chat-panel button:active{background:var(--accent)}
-      .streak-tag{font-size:1.05rem;padding:7px 22px;border:1px solid rgba(255,138,92,.6)}
+      .streak-tag{font-size:.85rem;padding:4px 14px;border:1px solid rgba(255,138,92,.6)}
       .mission-list,.skin-grid{display:grid;gap:10px}
       .mission-card{background:#1e2127;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:13px 15px;text-align:right}
       .mission-card.done{border-color:rgba(46,158,91,.7)}
@@ -772,8 +778,8 @@
       .board-table td:first-child,.board-table th:first-child{text-align:right}
       .mvp-crown{font-size:3rem;line-height:1.25}
       @media(max-width:700px){
-        .arena canvas.minimap{width:96px;height:62px;top:88px;right:8px}
-        .kill-feed{top:156px;right:8px;max-width:50vw}
+        .arena canvas.minimap{width:64px;height:42px;top:88px;right:8px}
+        .kill-feed{top:136px;right:8px;max-width:42vw}
         .kill-feed div{font-size:.68rem;padding:2px 8px}
         .skin-grid{grid-template-columns:1fr 1fr}
         .room-code-big{font-size:1.7rem}
@@ -819,7 +825,7 @@
       <div class="stage" id="stage">
       <div class="arena" id="arena" tabindex="0" aria-label="ساحة القتال — اتحرك بـ WASD أو الأسهم وصوّب بالماوس">
         <canvas id="game"></canvas>
-        <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="auto-fire-btn" id="autoFireBtn" type="button" aria-pressed="false" title="الضرب التلقائي: بيضرب لوحده لما عدو يدخل المرمى">🔥 ضرب تلقائي: مقفول</button><div class="bomb-pill" id="bombPill" hidden>💣 قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div>
+        <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="hud-btn" id="mapToggleBtn" type="button" title="إظهار / إخفاء الخريطة">🗺️ خريطة</button><button class="hud-btn" id="hudToggleBtn" type="button" title="إخفاء كل الواجهة لرؤية أوضح">👁️ إخفاء الواجهة</button><button class="auto-fire-btn" id="autoFireBtn" type="button" aria-pressed="false" title="الضرب التلقائي: بيضرب لوحده لما عدو يدخل المرمى">🔥 ضرب تلقائي: مقفول</button><div class="bomb-pill" id="bombPill" hidden>💣 قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div>
         <div class="edit-banner" id="editBanner">✋ وضع التعديل: اسحب أي جويستيك أو زر لمكانه الجديد، وبعدين دوس هنا للحفظ</div>
         <div class="mobile-controls" id="mobileControls" aria-label="تحكم اللمس داخل ساحة اللعب — التحكم شمال والأوامر يمين">
           <span class="side-cap left-cap">◀ التحكم — شمال</span><span class="side-cap right-cap">الأوامر — يمين ▶</span>
@@ -845,7 +851,7 @@
         <div class="overlay menu-overlay" id="startOverlay">
           <div class="menu-inner">
             <div class="menu-kicker">🔫 ساحة القتال</div>
-            <h2 class="menu-title">لعبة <span>التصويب</span></h2>
+            <h2 class="menu-title">فاير <span>زون</span></h2>
             <p class="menu-sub">اختار هتلعب إزاي النهاردة — لوحدك، في المستويات، أو مع صحابك على نفس الجهاز أو في غرفة أونلاين.</p>
             <div class="menu-stats"><span id="menuStars">⭐ النجوم: 0/30</span><span id="menuBest">🏆 أفضل سكور: 0</span><span id="menuLevels">🗺️ المستويات المفتوحة: 1/10</span><span id="menuCoins">🪙 نقاط المكافآت: 0</span></div>
             <div class="menu-grid">
@@ -1337,7 +1343,7 @@
           elapsed: 0, lastTs: 0, raf: null, seed: null,
           enemies: [], bullets: [], ebullets: [], particles: [], pickups: [], floaters: [],
           player: makePlayer(1), player2: makePlayer(2),
-          paused: false, bestScore: 0, bestWave: 0, waveTotal: 1, quality: 'high', aimAssist: true, autoFire: false, vibrate: true, controlMode: 'joystick', runType: 'endless', level: 1, unlockedLevel: 1, levelStars: {}, levelBest: {}, levelKills: 0, bossSpawned: false, teamCombo: 0, teamComboTimer: 0, coopHitsTotal: 0, challenge: null, challengeIdx: 0, hintsShown: false, recordedEnd: false, bestKills: 0, bestComboAll: 0, duoWins: {1: 0, 2: 0}, netPlayers: null, coins: 0, skin: 'default', gunSkin: 'default', unlockedSkins: {default: true}, unlockedGuns: {default: true}, missionProgress: {}, missionClaimed: {}, diedThisRun: false
+          paused: false, bestScore: 0, bestWave: 0, waveTotal: 1, quality: 'high', aimAssist: true, autoFire: false, vibrate: true, controlMode: 'joystick', runType: 'endless', level: 1, unlockedLevel: 1, levelStars: {}, levelBest: {}, levelKills: 0, bossSpawned: false, teamCombo: 0, teamComboTimer: 0, coopHitsTotal: 0, challenge: null, challengeIdx: 0, hintsShown: false, recordedEnd: false, bestKills: 0, bestComboAll: 0, duoWins: {1: 0, 2: 0}, netPlayers: null, coins: 0, skin: 'default', gunSkin: 'default', unlockedSkins: {default: true}, unlockedGuns: {default: true}, missionProgress: {}, missionClaimed: {}, diedThisRun: false, hudMap: true, hudFeed: true, hudClean: false
         };
         function isDuo() { return state.mode === "duo"; }
         function allPlayers() { if (state.netPlayers) return state.netPlayers; return isDuo() ? [state.player, state.player2] : [state.player]; }
@@ -1498,7 +1504,7 @@
             });
           }
         }
-        function showWaveBanner(txt) { waveBanner.textContent = txt; waveBanner.classList.add("show"); clearTimeout(showWaveBanner._t); showWaveBanner._t = setTimeout(function(){ waveBanner.classList.remove("show"); }, 1800); }
+        function showWaveBanner(txt) { waveBanner.textContent = txt; waveBanner.classList.add("show"); clearTimeout(showWaveBanner._t); showWaveBanner._t = setTimeout(function(){ waveBanner.classList.remove("show"); }, 1400); }
         function fitCanvas() { var size = arenaSize(); if (!size.w || !size.h) return; var cap = state.quality === "low" ? 1 : (DEVICE.isMobile || DEVICE.isTablet ? 1.5 : 2); var dpr = Math.min(cap, window.devicePixelRatio || 1); var nw = Math.round(size.w * dpr), nh = Math.round(size.h * dpr); if (canvas.width === nw && canvas.height === nh) return; canvas.width = nw; canvas.height = nh; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
         function pickEnemyType() { if (state.runType === "level") { var pool = LEVELS[state.level - 1].pool; return pool[Math.floor(Math.random() * pool.length)]; } var w = state.wave; var pool2 = ["grunt", "grunt", "grunt"]; if (w >= 2) pool2.push("runner", "runner"); if (w >= 3) pool2.push("shooter"); if (w >= 4) pool2.push("tank"); if (w >= 5) pool2.push("splitter"); if (w >= 6) pool2.push("runner", "shooter", "dasher"); return pool2[Math.floor(Math.random() * pool2.length)]; }
         function nearestAliveTo(x, y) { var best = null, bd = 1e9; alivePlayers().forEach(function (pl) { var d = Math.hypot(pl.x - x, pl.y - y); if (d < bd) { bd = d; best = pl; } }); return best; }
@@ -2026,6 +2032,11 @@
           syncRange("pauseCtrlSize", "setCtrlSize", "pauseCtrlSizeVal");
           syncRange("pauseCtrlOpacity", "setCtrlOpacity", "pauseCtrlOpVal");
           var afBtn = document.getElementById("autoFireBtn"); if (afBtn) afBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleAutoFire(); });
+          function applyHUD(){ document.body.classList.toggle("map-hidden", !state.hudMap); document.body.classList.toggle("hud-clean", !!state.hudClean); var mt=document.getElementById("mapToggleBtn"); if(mt) mt.textContent = state.hudMap ? "🗺️ خريطة" : "🗺️ خريطة: مخفية"; var ht=document.getElementById("hudToggleBtn"); if(ht) ht.textContent = state.hudClean ? "👁️ إظهار الواجهة" : "👁️ إخفاء الواجهة"; try{ localStorage.setItem("firezone-hud-v1", JSON.stringify({map:state.hudMap, feed:state.hudFeed, clean:!!state.hudClean})); }catch(e){} }
+          function loadHUD(){ try{ var h=JSON.parse(localStorage.getItem("firezone-hud-v1")||"null"); if(h){ if(typeof h.map==="boolean") state.hudMap=h.map; if(typeof h.feed==="boolean") state.hudFeed=h.feed; if(typeof h.clean==="boolean") state.hudClean=h.clean; } }catch(e){} applyHUD(); }
+          var mapBtn = document.getElementById("mapToggleBtn"); if (mapBtn) mapBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudMap = !state.hudMap; applyHUD(); });
+          var hudBtn = document.getElementById("hudToggleBtn"); if (hudBtn) hudBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudClean = !state.hudClean; applyHUD(); });
+          loadHUD();
           var pAutoB = document.getElementById("pauseAutoBtn"); if (pAutoB) pAutoB.addEventListener("click", function () { toggleAutoFire(); });
           var aimB = document.getElementById("pauseAimBtn");
           function syncAim() { if (aimB) { aimB.classList.toggle("on", state.aimAssist); aimB.textContent = state.aimAssist ? "🎯 مساعدة التصويب: شغالة" : "🎯 مساعدة التصويب: مقفولة"; } }
@@ -2141,10 +2152,11 @@
         function escapeHtml(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
         var ENEMY_NAMES = { grunt: "العدو العادي", runner: "السريع", shooter: "الرامي", tank: "المدرّع", splitter: "المنقسم", dasher: "الداشر", boss: "الزعيم 👑" };
         function pushFeedText(txt) {
+          if (!state.hudFeed || state.hudClean) return;
           var box = document.getElementById("killFeed"); if (!box) return;
           var d = document.createElement("div"); d.textContent = String(txt || "").slice(0, 120); box.appendChild(d);
-          while (box.children.length > 5) box.removeChild(box.firstChild);
-          setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 4500);
+          while (box.children.length > 3) box.removeChild(box.firstChild);
+          setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3000);
         }
         function addKillFeed(p, e, pts) {
           var en = e.golden ? "⭐ العدو الذهبي" : (ENEMY_NAMES[e.type] || "عدو");
@@ -2156,7 +2168,7 @@
         function showStreakTag(txt) {
           var st = document.getElementById("streakTag"); if (!st) return;
           st.textContent = txt; st.classList.add("show");
-          clearTimeout(st._t); st._t = setTimeout(function () { st.classList.remove("show"); }, 2200);
+          clearTimeout(st._t); st._t = setTimeout(function () { st.classList.remove("show"); }, 1600);
         }
         var STREAK_TITLES = { 5: "🔥 بداية النار!", 8: "🔥🔥 سلسلة قتل!", 12: "⚡ لا يُوقف!", 16: "💀 وحش الساحة!", 20: "👑 أسطورة!", 25: "🌋 إعصار!", 30: "🏆 ملك القتلات!" };
         function onKillStreak(p, e) {
@@ -2164,7 +2176,7 @@
           var title = STREAK_TITLES[p.streak];
           if (!title) return;
           var txt = title + " " + playerLabel(p) + " — " + p.streak + " قتلات ورا بعض من غير ما يتضرب";
-          if (p === state.player) { showStreakTag(txt); tone(880, 0.14, "square", 0.1); setTimeout(function () { tone(1180, 0.16, "square", 0.1); }, 110); }
+          if (p === state.player) { showStreakTag(title + " ×" + p.streak); tone(880, 0.14, "square", 0.1); setTimeout(function () { tone(1180, 0.16, "square", 0.1); }, 110); }
           pushFeedText("🔥 " + playerLabel(p) + " " + title + " ×" + p.streak);
           netEvent({ kind: "streak", slot: p.slot || p.num, txt: txt });
           netEvent({ kind: "feed", txt: "🔥 " + playerLabel(p) + " " + title + " ×" + p.streak });
