@@ -813,6 +813,14 @@
   .auth-ghost{width:100%;background:rgba(255,255,255,.1)!important;color:#fff!important;margin-bottom:8px}
   .auth-msg{min-height:1.5em;font-weight:800;color:#ffb4a2;margin:6px 0}
   .auth-user{font-weight:900;color:#7be3a8;margin:6px 0}
+  .auth-link{display:block;background:none;border:none;padding:0;margin:0 0 10px;color:#ffb27a;font-family:inherit;font-weight:800;font-size:.85rem;text-decoration:underline;cursor:pointer;text-align:right}
+  .auth-link:hover{color:#ffc79e}
+  .auth-view-note{font-weight:700;font-size:.85rem;color:#cfc8ba;line-height:1.9;margin:0 0 10px}
+  #linkEmailBox{margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+  .recovery-reminder{border:1px solid rgba(226,72,29,.5);background:rgba(226,72,29,.1);border-radius:12px;padding:12px;margin-top:14px;text-align:right}
+  .recovery-reminder h3{margin:0 0 4px;font-size:.95rem;font-weight:900;color:#ffb27a}
+  .recovery-reminder p{margin:0 0 10px;color:#cfc8ba;font-weight:700;font-size:.85rem;line-height:1.9}
+  .recovery-reminder .btn{margin:0}
   .info-box{margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;text-align:right}
   .info-box h3{margin:0 0 6px;font-size:1rem;font-weight:900}
   .info-box p{margin:0;color:#cfc8ba;font-weight:700;font-size:.88rem;line-height:1.9}
@@ -991,6 +999,7 @@
     <button type="button" id="msSound"><span> الصوت</span><b>شغال</b></button>
     <button type="button" id="msCustomize"><span> تخصيص أماكن الزراير</span><b>اسحب وحطها مكانك</b></button>
    </div>
+   <div class="recovery-reminder" id="recoveryReminder" hidden><h3>استرجاع كلمة السر</h3><p>حسابك باسم لاعب من غير إيميل مربوط — لو نسيت كلمة السر مش هنقدر نبعتهالك. اربط إيميل عشان تقدر تسترجع حسابك.</p><button type="button" class="btn" id="recoveryReminderBtn">اربط إيميل</button></div>
    <div class="info-box"><h3>معلومات</h3><p id="settingsInfo">جاري التعرف على جهازك…</p></div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
@@ -1033,16 +1042,39 @@
    <h2>تسجيل الدخول</h2>
    <p class="sub-desc">سجّل دخولك عشان تقدّمك يتحفظ على حسابك ومتبدأش من الأول. تقدر تدخل بإيميل، أو باسم لاعب، أو كضيف.</p>
    <div class="auth-box">
-    <label class="auth-field"><span>اسم اللاعب</span><input id="authName" maxlength="20" placeholder="مثلاً: مانا" autocomplete="off" /></label>
-    <p class="auth-hint" id="authNameHint">الاسم من 3 لـ 20 حرف — حروف عربي وإنجليزي وأرقام و _ ومسافة واحدة بين الكلمات. الاسم ميتكررش.</p>
-    <label class="auth-field"><span>الإيميل (أو سيبه فاضي لو هتدخل باسم لاعب)</span><input id="authEmail" type="email" placeholder="name@email.com" autocomplete="email" /></label>
-    <label class="auth-field"><span>كلمة السر</span><input id="authPass" type="password" placeholder="6 حروف على الأقل" autocomplete="current-password" /></label>
-    <div class="auth-tabs"><button type="button" class="btn" id="authSignIn">دخول</button><button type="button" class="btn" id="authSignUp">إنشاء حساب</button></div>
-    <button type="button" class="btn auth-google" id="authGoogle">دخول بجوجل</button>
-    <button type="button" class="btn auth-ghost" id="authGuest">العب كضيف (من غير حساب)</button>
-    <button type="button" class="btn auth-ghost" id="authLogout" hidden>تسجيل الخروج</button>
-    <p class="auth-msg" id="authMsg"></p>
-    <p class="auth-user" id="authUser" hidden></p>
+    <div id="authMainView">
+     <label class="auth-field"><span>اسم اللاعب</span><input id="authName" maxlength="20" placeholder="مثلاً: مانا" autocomplete="off" /></label>
+     <p class="auth-hint" id="authNameHint">الاسم من 3 لـ 20 حرف — حروف عربي وإنجليزي وأرقام و _ ومسافة واحدة بين الكلمات. الاسم ميتكررش.</p>
+     <label class="auth-field"><span>الإيميل (أو سيبه فاضي لو هتدخل باسم لاعب)</span><input id="authEmail" type="email" placeholder="name@email.com" autocomplete="email" /></label>
+     <label class="auth-field"><span>كلمة السر</span><input id="authPass" type="password" placeholder="6 حروف على الأقل" autocomplete="current-password" /></label>
+     <button type="button" class="auth-link" id="authForgotLink">نسيت كلمة السر؟</button>
+     <div class="auth-tabs"><button type="button" class="btn" id="authSignIn">دخول</button><button type="button" class="btn" id="authSignUp">إنشاء حساب</button></div>
+     <button type="button" class="btn auth-google" id="authGoogle">دخول بجوجل</button>
+     <button type="button" class="btn auth-ghost" id="authGuest">العب كضيف (من غير حساب)</button>
+     <button type="button" class="btn auth-ghost" id="authLogout" hidden>تسجيل الخروج</button>
+     <p class="auth-msg" id="authMsg"></p>
+     <p class="auth-user" id="authUser" hidden></p>
+     <div id="linkEmailBox" hidden>
+      <label class="auth-field"><span>اربط إيميل لاسترجاع حسابك</span><input id="linkEmail" type="email" placeholder="name@email.com" autocomplete="email" /></label>
+      <p class="auth-hint">هنبعت رسالة تأكيد على الإيميل ده — دوس على الرابط فيها عشان الربط يتأكد، وبعدها تقدر تسترجع كلمة السر بالإيميل ده لو نسيتها.</p>
+      <button type="button" class="btn" id="linkEmailBtn">ابعت رسالة التأكيد</button>
+      <p class="auth-msg" id="linkEmailMsg"></p>
+     </div>
+    </div>
+    <div id="forgotView" hidden>
+     <p class="auth-view-note">اكتب الإيميل المسجّل بيه حسابك وهنبعتلك رابط تغيير كلمة السر. لو حسابك باسم لاعب من غير إيميل، اربط إيميل من الإعدادات الأول.</p>
+     <label class="auth-field"><span>الإيميل</span><input id="forgotEmail" type="email" placeholder="name@email.com" autocomplete="email" /></label>
+     <button type="button" class="btn" id="forgotSend">ابعت رابط الاسترجاع</button>
+     <p class="auth-msg" id="forgotMsg"></p>
+     <button type="button" class="btn auth-ghost" id="forgotBack">رجوع للدخول</button>
+    </div>
+    <div id="resetView" hidden>
+     <p class="auth-view-note">اكتب كلمة السر الجديدة لحسابك (6 حروف على الأقل).</p>
+     <label class="auth-field"><span>كلمة السر الجديدة</span><input id="resetPass1" type="password" placeholder="6 حروف على الأقل" autocomplete="new-password" /></label>
+     <label class="auth-field"><span>أكّد كلمة السر</span><input id="resetPass2" type="password" placeholder="اكتبها تاني" autocomplete="new-password" /></label>
+     <button type="button" class="btn" id="resetSubmit">غيّر كلمة السر</button>
+     <p class="auth-msg" id="resetMsg"></p>
+    </div>
    </div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
@@ -2956,7 +2988,7 @@
   var SUPABASE_URL = "https://wihuiaqjyerfwzrlgrca.supabase.co";
   var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpaHVpYXFqeWVyZnd6cmxncmNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MTQ2MDIsImV4cCI6MjExMjA5MDYwMn0.ergdexOUYzxGGKedQVXDIZf9zYEsxeRWwbh8qIBP7Es";
   var sb = null, sbUser = null, sbLoading = false;
-  function loadSupabase(cb){ if(window.supabase && window.supabase.createClient){ try{ if(!sb) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); }catch(e){} if(cb) cb(); return; } if(sbLoading){ return; } sbLoading = true; var sc=document.createElement("script"); sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; sc.onload=function(){ sbLoading=false; try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); }catch(e){} if(cb) cb(); }; sc.onerror=function(){ sbLoading=false; authMsg("مش قادرين نوصل لخدمة الدخول دلوقتي — جرّب تاني أو العب من غير دخول."); }; document.head.appendChild(sc); }
+  function loadSupabase(cb){ if(window.supabase && window.supabase.createClient){ try{ if(!sb){ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); initAuthListener(); } }catch(e){} if(cb) cb(); return; } if(sbLoading){ return; } sbLoading = true; var sc=document.createElement("script"); sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; sc.onload=function(){ sbLoading=false; try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); initAuthListener(); }catch(e){} if(cb) cb(); }; sc.onerror=function(){ sbLoading=false; authMsg("مش قادرين نوصل لخدمة الدخول دلوقتي — جرّب تاني أو العب من غير دخول."); }; document.head.appendChild(sc); }
   function authMsg(t){ var m=document.getElementById("authMsg"); if(m) m.textContent = t||""; }
   /* ===== Player-name uniqueness: one normalized name = one internal email ===== */
   function normalizePlayerName(raw){ return String(raw||"").replace(/[؜‎‏‪-‮]/g,"").trim().replace(/\s+/g," "); }
@@ -3007,7 +3039,80 @@
   var saveCloudTimer=null;
   function saveProgressCloud(){ if(!sb || !sbUser) return; clearTimeout(saveCloudTimer); saveCloudTimer=setTimeout(function(){ var prog=collectProgress(); sb.from("player_profiles").upsert({id:sbUser.id, username:(sbUser.user_metadata&&sbUser.user_metadata.username)||sbUser.email, display_name:(sbUser.user_metadata&&sbUser.user_metadata.display_name)||null, progress:prog, best_score:state.bestScore||0, best_wave:state.bestWave||0, updated_at:new Date().toISOString()}).then(function(r){ if(r.error) console.warn("cloud save failed", r.error.message); }); }, 800); }
   function saveProgress(){ saveProgressLocal(); saveProgressCloud(); }
-  function refreshAuthUI(){ var t=document.getElementById("authMenuTitle"), d=document.getElementById("authMenuDesc"), u=document.getElementById("authUser"), lo=document.getElementById("authLogout"); if(sbUser){ var nm=(sbUser.user_metadata&&sbUser.user_metadata.username)||(sbUser.email||"لاعب"); if(t) t.textContent="مسجّل: "+nm; if(d) d.textContent="تقدّمك بيتحفظ على حسابك — دوس للخروج أو تغيير الحساب"; if(u){ u.hidden=false; u.textContent="مسجّل دخول باسم: "+nm; } if(lo) lo.hidden=false; } else { if(t) t.textContent="تسجيل الدخول"; if(d) d.textContent="احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف"; if(u) u.hidden=true; if(lo) lo.hidden=true; } }
+  function refreshAuthUI(){ var t=document.getElementById("authMenuTitle"), d=document.getElementById("authMenuDesc"), u=document.getElementById("authUser"), lo=document.getElementById("authLogout"); if(sbUser){ var nm=(sbUser.user_metadata&&sbUser.user_metadata.username)||(sbUser.email||"لاعب"); if(t) t.textContent="مسجّل: "+nm; if(d) d.textContent="تقدّمك بيتحفظ على حسابك — دوس للخروج أو تغيير الحساب"; if(u){ u.hidden=false; u.textContent="مسجّل دخول باسم: "+nm; } if(lo) lo.hidden=false; } else { if(t) t.textContent="تسجيل الدخول"; if(d) d.textContent="احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف"; if(u) u.hidden=true; if(lo) lo.hidden=true; } var lb=document.getElementById("linkEmailBox"), rr=document.getElementById("recoveryReminder"), needLink=needsRecoveryEmail(); if(lb) lb.hidden=!needLink; if(rr) rr.hidden=!needLink; }
+  /* ===== Password recovery + linked recovery email (world-games style) ===== */
+  var recoveryPending=false, authListenerOn=false;
+  function isInternalEmail(em){ return /@fire-zone\.player$/i.test(String(em||"")); }
+  function needsRecoveryEmail(){ return !!(sbUser && !sbUser.is_anonymous && sbUser.email && isInternalEmail(sbUser.email)); }
+  function validEmail(em){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(em||"").trim()); }
+  function setMsg(id, t, ok){ var m=document.getElementById(id); if(!m) return; m.textContent=t||""; m.classList.toggle("ok", !!ok); }
+  function showAuthMain(){ var a=document.getElementById("authMainView"), f=document.getElementById("forgotView"), r=document.getElementById("resetView"); if(a) a.hidden=false; if(f) f.hidden=true; if(r) r.hidden=true; }
+  function showForgotView(){ var a=document.getElementById("authMainView"), f=document.getElementById("forgotView"), r=document.getElementById("resetView"); if(a) a.hidden=true; if(f) f.hidden=false; if(r) r.hidden=true; setMsg("forgotMsg",""); }
+  function showResetView(){ showMenu("authOverlay"); var a=document.getElementById("authMainView"), f=document.getElementById("forgotView"), r=document.getElementById("resetView"); if(a) a.hidden=true; if(f) f.hidden=true; if(r) r.hidden=false; }
+  function isRecoveryHash(){ return /(^|&)type=recovery(&|$)/.test((location.hash||"").replace(/^#/,"")); }
+  function handleRecoveryLink(){
+   if(!isRecoveryHash()) return;
+   recoveryPending=true;
+   loadSupabase(function(){ if(!sb) return; sb.auth.getSession().then(function(r){
+     if(r.data && r.data.session && r.data.session.user){ sbUser=r.data.session.user; refreshAuthUI(); showResetView(); setMsg("resetMsg",""); }
+     else { showResetView(); setMsg("resetMsg","الرابط ده منتهي أو اتستخدم قبل كده — اطلب إيميل استرجاع جديد من نافذة الدخول."); }
+   }); });
+  }
+  function initAuthListener(){
+   if(!sb || authListenerOn || !sb.auth || !sb.auth.onAuthStateChange) return; authListenerOn=true;
+   sb.auth.onAuthStateChange(function(event, session){
+     if(event==="PASSWORD_RECOVERY"){ if(session && session.user){ recoveryPending=true; sbUser=session.user; refreshAuthUI(); showResetView(); setMsg("resetMsg",""); } }
+     else if(event==="SIGNED_IN" || event==="USER_UPDATED" || event==="TOKEN_REFRESHED"){ if(session && session.user){ sbUser=session.user; refreshAuthUI(); } }
+     else if(event==="SIGNED_OUT"){ sbUser=null; refreshAuthUI(); }
+   });
+  }
+  function bindRecovery(){
+   var fl=document.getElementById("authForgotLink"); if(fl) fl.addEventListener("click", function(){ showForgotView(); });
+   var fb=document.getElementById("forgotBack"); if(fb) fb.addEventListener("click", function(){ showAuthMain(); });
+   var fs=document.getElementById("forgotSend"); if(fs) fs.addEventListener("click", function(){
+     var em=(document.getElementById("forgotEmail").value||"").trim();
+     if(!em){ setMsg("forgotMsg","اكتب إيميلك."); return; }
+     if(em.indexOf("@")<0 || isInternalEmail(em)){ setMsg("forgotMsg","ده مش إيميل استرجاع صالح. حسابات اسم اللاعب ملهاش إيميل استرجاع غير لو ربطت إيميل قبل كده — سجّل دخول واربط إيميل من الإعدادات. ولو نسيت كلمة السر تماماً ومربطتش إيميل، اعمل حساب جديد من نافذة الدخول."); return; }
+     if(!validEmail(em)){ setMsg("forgotMsg","الإيميل ده شكله مش مظبوط — اتأكد منه."); return; }
+     setMsg("forgotMsg","جاري إرسال إيميل الاسترجاع…");
+     loadSupabase(function(){ if(!sb){ setMsg("forgotMsg","خدمة الدخول مش متاحة دلوقتي — جرّب تاني."); return; }
+       sb.auth.resetPasswordForEmail(em, { redirectTo: window.location.origin + window.location.pathname }).then(function(r){
+         if(r.error){ setMsg("forgotMsg","مقدرناش نبعت الإيميل — اتأكد من الإيميل وجرّب تاني."); return; }
+         setMsg("forgotMsg","اتبعَت لك إيميل استرجاع على "+em+" — افتحه ودوس على الرابط عشان تغيّر كلمة السر. لو موصلش، بص على السبام.", true);
+       });
+     });
+   });
+   var rs=document.getElementById("resetSubmit"); if(rs) rs.addEventListener("click", function(){
+     var p1=document.getElementById("resetPass1").value||"", p2=document.getElementById("resetPass2").value||"";
+     if(p1.length<6){ setMsg("resetMsg","كلمة السر الجديدة لازم 6 حروف على الأقل."); return; }
+     if(p1!==p2){ setMsg("resetMsg","كلمتا السر مش متطابقين — اكتبهم تاني."); return; }
+     setMsg("resetMsg","جاري تغيير كلمة السر…");
+     loadSupabase(function(){ if(!sb){ setMsg("resetMsg","خدمة الدخول مش متاحة دلوقتي."); return; }
+       sb.auth.updateUser({ password:p1 }).then(function(r){
+         if(r.error){ setMsg("resetMsg","مقدرناش نغيّر كلمة السر — الرابط ممكن يكون منتهي. اطلب إيميل استرجاع جديد من نافذة الدخول."); return; }
+         try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+         recoveryPending=false;
+         if(r.data && r.data.user){ afterLogin(r.data.user); }
+         setMsg("resetMsg","كلمة السر اتغيّرت — أهلاً بيك تاني!", true);
+         var a1=document.getElementById("resetPass1"), a2=document.getElementById("resetPass2"); if(a1) a1.value=""; if(a2) a2.value="";
+         setTimeout(function(){ showAuthMain(); showMenu(); }, 1500);
+       });
+     });
+   });
+   var lb=document.getElementById("linkEmailBtn"); if(lb) lb.addEventListener("click", function(){
+     var em=(document.getElementById("linkEmail").value||"").trim();
+     if(!validEmail(em)){ setMsg("linkEmailMsg","اكتب إيميل صحيح."); return; }
+     if(isInternalEmail(em)){ setMsg("linkEmailMsg","اكتب إيميل حقيقي مش إيميل داخلي."); return; }
+     setMsg("linkEmailMsg","جاري إرسال إيميل التأكيد…");
+     loadSupabase(function(){ if(!sb){ setMsg("linkEmailMsg","خدمة الدخول مش متاحة دلوقتي."); return; }
+       sb.auth.updateUser({ email:em }, { emailRedirectTo: window.location.origin + window.location.pathname }).then(function(r){
+         if(r.error){ setMsg("linkEmailMsg","مقدرناش نبعت إيميل التأكيد — جرّب إيميل تاني."); return; }
+         setMsg("linkEmailMsg","اتبعَت رسالة تأكيد على "+em+" — افتحها ودوس على الرابط عشان الربط يتأكد. لحد ما تتأكد، إيميلك الحالي لسه هو اللي شغال.", true);
+       });
+     });
+   });
+   var rb=document.getElementById("recoveryReminderBtn"); if(rb) rb.addEventListener("click", function(){ showAuthMain(); showMenu("authOverlay"); });
+  }
   function afterLogin(user){ sbUser=user; refreshAuthUI(); var local=loadProgressLocal(); if(sb){ sb.from("player_profiles").select("progress").eq("id", user.id).maybeSingle().then(function(r){ var cloud=r.data&&r.data.progress; var cloudScore=(cloud&&((cloud.unlockedLevel||1)*10+Object.keys(cloud.levelStars||{}).length))||0, localScore=((local&&local.unlockedLevel)||1)*10+Object.keys((local&&local.levelStars)||{}).length; if(cloud && cloudScore>=localScore) applyProgress(cloud); else if(local) applyProgress(local); saveProgress(); refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
   function bindAuth(){
    var si=document.getElementById("authSignIn"), su=document.getElementById("authSignUp"), gg=document.getElementById("authGoogle"), gu=document.getElementById("authGuest"), lo=document.getElementById("authLogout");
@@ -3017,9 +3122,10 @@
    if(gu) gu.addEventListener("click", function(){ authMsg("جاري الدخول كضيف…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInAnonymously().then(function(r){ if(r.error){ authMsg("الضيف مش شغال دلوقتي — جرّب الإيميل."); return; } afterLogin(r.data.user); authMsg(""); showMenu(); }); }); });
    if(lo) lo.addEventListener("click", function(){ if(sb) sb.auth.signOut(); sbUser=null; refreshAuthUI(); authMsg("خرجت من حسابك — تقدّمك على الجهاز ده لسه محفوظ."); });
    var an=document.getElementById("authName"); if(an){ an.addEventListener("input", authNameFieldError); an.addEventListener("blur", authNameFieldError); }
-   var ab=document.querySelector('[data-menu="auth"]'); if(ab) ab.addEventListener("click", function(){ loadSupabase(function(){ if(!sb) return; sb.auth.getSession().then(function(r){ if(r.data && r.data.session && r.data.session.user){ afterLogin(r.data.session.user); } }); }); });
+   bindRecovery();
+   var ab=document.querySelector('[data-menu="auth"]'); if(ab) ab.addEventListener("click", function(){ if(!recoveryPending) showAuthMain(); loadSupabase(function(){ if(!sb) return; sb.auth.getSession().then(function(r){ if(r.data && r.data.session && r.data.session.user){ afterLogin(r.data.session.user); } }); }); });
   }
-  bindAuth(); refreshAuthUI();
+  bindAuth(); refreshAuthUI(); handleRecoveryLink();
   var _savedLocal=loadProgressLocal(); if(_savedLocal) applyProgress(_savedLocal);
   state.player.skin = state.skin; state.player.gunSkin = state.gunSkin; applySkinToPlayer(state.player);
   applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fitCanvas(); resetPlayers(); setMode("solo"); updateHUD(); draw(); showMenu();
