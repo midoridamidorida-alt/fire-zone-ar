@@ -18,18 +18,22 @@
   background: var(--bg); color: var(--ink); min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
  }
- .wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 30px; }
+ .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 14px 30px; }
  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
  h1 { font-size: 1.5rem; margin: 0; }
  h1 span { color: var(--accent); }
- .sub { color: var(--muted); font-size: .9rem; margin: 0 0 16px; }
- .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
- @media (max-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+ .sub { color: var(--muted); font-size: .9rem; margin: 0 0 6px; }
+ .note { color: var(--muted); font-size: .82rem; margin: 0 0 16px; line-height: 1.7; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+ .note b { color: var(--gold); }
+ .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+ .cards.small { grid-template-columns: repeat(3, 1fr); }
+ @media (max-width: 640px) { .cards, .cards.small { grid-template-columns: repeat(2, 1fr); } }
  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
  .card .lbl { color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
  .card .val { font-size: 1.7rem; font-weight: 900; line-height: 1.1; }
  .card .val.hot { color: var(--accent); }
  .card .val.gold { color: var(--gold); }
+ .card .val.small { font-size: 1.15rem; line-height: 1.35; }
  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 18px; box-shadow: var(--shadow); }
  section h2 { font-size: 1.1rem; margin: 0 0 10px; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 4px; }
  .row-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -38,12 +42,15 @@
  button:hover { border-color: var(--accent); }
  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
  .meta { color: var(--muted); font-size: .85rem; }
- table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+ table { width: 100%; border-collapse: collapse; font-size: .9rem; }
  th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
  th { color: var(--muted); font-weight: 700; }
  td.num, th.num { text-align: center; }
  .gold { color: var(--gold); font-weight: 800; }
  .scroll { overflow-x: auto; }
+ tbody tr.clickable { cursor: pointer; }
+ tbody tr.clickable:hover td { background: rgba(226,72,29,.08); }
+ tbody tr.guest-row td { color: var(--muted); }
  .feed { list-style: none; margin: 0; padding: 0; }
  .feed li { display: flex; gap: 10px; align-items: baseline; padding: 8px 2px; border-bottom: 1px solid var(--line); font-size: .93rem; flex-wrap: wrap; }
  .feed li:last-child { border-bottom: none; }
@@ -59,6 +66,20 @@
  .empty { color: var(--muted); text-align: center; padding: 18px 6px; }
  .err { color: var(--bad); background: rgba(217,44,44,.08); border: 1px solid rgba(217,44,44,.35); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: .92rem; }
  .live-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--good); margin-inline-end: 6px; }
+ .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+ @media (max-width: 760px) { .detail-grid { grid-template-columns: 1fr; } }
+ .dbox { background: #171a1f; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+ .dbox h3 { margin: 0 0 8px; font-size: .95rem; color: var(--gold); }
+ .dbox dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .9rem; }
+ .dbox dt { color: var(--muted); }
+ .dbox dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+ .stars-line { font-size: .88rem; line-height: 2; font-weight: 700; }
+ .stars-line .off { color: var(--muted); opacity: .55; }
+ .sess { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+ .sess li { padding: 7px 2px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+ .sess li:last-child { border-bottom: none; }
+ .sess .t { color: var(--muted); font-size: .82rem; }
+ .tag { display: inline-block; background: rgba(226,72,29,.15); border: 1px solid rgba(226,72,29,.4); color: #ffb199; border-radius: 999px; padding: 1px 10px; font-size: .8rem; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -68,6 +89,7 @@
   <span class="meta" id="lastUpdate"></span>
  </header>
  <p class="sub"><span class="live-dot"></span>نشاط اللاعبين لحظة بلحظة — بتتحدث تلقائياً كل 30 ثانية</p>
+ <p class="note">💡 البيانات الجديدة (الجهاز، المتصفح، الجلسات، مصدر الدخول...) بتتجمع من أول زيارة بعد تحديث <b>6 ديسمبر 2026</b> — اللاعبين القدامى هيظهر عندهم <b>—</b> في الحقول دي لحد ما يدخلوا تاني. مفيش جمع لـ IP أو موقع جغرافي — اللعبة ملف واحد من غير طلبات خارجية.</p>
  <div id="errBox" class="err" hidden></div>
 
  <div class="cards">
@@ -77,17 +99,34 @@
   <div class="card"><div class="lbl">👁️ إجمالي الزيارات</div><div class="val" id="stVisits">…</div></div>
  </div>
 
- <section>
+ <div class="cards small">
+  <div class="card"><div class="lbl">🆕 جداد النهاردة</div><div class="val" id="stNewToday">…</div></div>
+  <div class="card"><div class="lbl">📅 جداد الأسبوع</div><div class="val" id="stNewWeek">…</div></div>
+  <div class="card"><div class="lbl">🔁 لاعبين راجعين</div><div class="val" id="stReturning">…</div></div>
+  <div class="card"><div class="lbl">📱 تقسيم الأجهزة</div><div class="val small" id="stDevices">…</div></div>
+  <div class="card"><div class="lbl">⏱ متوسط مدة الجلسة</div><div class="val small" id="stAvgSession">…</div></div>
+  <div class="card"><div class="lbl">🕐 أكتر ساعة نشاط</div><div class="val small" id="stBusyHour">…</div></div>
+ </div>
+
+ <section id="playersSection">
   <div class="row-head">
-   <h2>🏆 اللاعبون</h2>
+   <h2>🏆 اللاعبون — دوس على أي لاعب لعرض كل بياناته</h2>
    <button id="refreshBtn" type="button">↻ تحديث</button>
   </div>
   <div class="scroll">
    <table>
-    <thead><tr><th>#</th><th>اللاعب</th><th class="num">أفضل سكور</th><th class="num">أفضل موجة</th><th class="num">مستوى وصل له</th><th class="num">⭐ نجوم</th><th class="num">🪙 نقاط</th><th>آخر نشاط</th></tr></thead>
-    <tbody id="playersBody"><tr><td colspan="8" class="empty">جاري التحميل…</td></tr></tbody>
+    <thead><tr><th>#</th><th>اللاعب</th><th>نوع الحساب</th><th>أول دخول</th><th>آخر نشاط</th><th class="num">زيارات</th><th class="num">جلسات</th><th class="num">وقت اللعب</th><th>الجهاز</th><th class="num">أفضل سكور</th><th class="num">أفضل موجة</th><th class="num">مستوى</th><th class="num">⭐ نجوم</th><th class="num">🪙 نقاط</th></tr></thead>
+    <tbody id="playersBody"><tr><td colspan="14" class="empty">جاري التحميل…</td></tr></tbody>
    </table>
   </div>
+ </section>
+
+ <section id="detailSection" hidden>
+  <div class="row-head">
+   <h2 id="detailTitle">👤 تفاصيل اللاعب</h2>
+   <button id="detailBackBtn" type="button">↩ رجوع للجدول</button>
+  </div>
+  <div id="detailBody"></div>
  </section>
 
  <section>
@@ -95,7 +134,7 @@
   <ul class="feed" id="feedList"><li class="empty">جاري التحميل…</li></ul>
  </section>
 
- <p class="meta">لوحة خاصة بصاحب اللعبة — مش مربوطة من قايمة اللعبة. البيانات من Supabase (player_profiles + game_events).</p>
+ <p class="meta">لوحة خاصة بصاحب اللعبة — مش مربوطة من قايمة اللعبة. البيانات من Supabase (player_profiles + game_events). وقت اللعب تقديري: كل نبضة (heartbeat) = دقيقة لعب.</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -107,36 +146,112 @@
  try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); } catch (e) { sb = null; }
 
  var EV_AR = { visit: "دخول", signup: "تسجيل حساب", login: "دخول بحساب", level_complete: "إنهاء مستوى", game_over: "نهاية جولة", heartbeat: "بيلعب" };
+ var AUTH_AR = { guest: "ضيف", email: "إيميل", username: "يوزرنيم", google: "جوجل" };
+ var DEV_AR = { mobile: "موبايل", tablet: "تابلت", computer: "كمبيوتر" };
+ var DATA = { profiles: [], events: [], byUser: {}, guests: null, hasMeta: false };
+ var detailUid = null;
+
  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
  function fmtTime(iso) { try { var d = new Date(iso); return d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
  function fmtDateTime(iso) { try { var d = new Date(iso); return d.toLocaleDateString("ar-EG", { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return "—"; } }
+ function fmtDate(iso) { try { var d = new Date(iso); return d.toLocaleDateString("ar-EG", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return "—"; } }
  function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
  function showErr(msg) { var b = document.getElementById("errBox"); if (!b) return; if (msg) { b.hidden = false; b.textContent = msg; } else { b.hidden = true; } }
+ function fmtMins(m) { m = Math.round(m || 0); if (m < 60) return m + " د"; var h = Math.floor(m / 60); return h + " س " + (m % 60) + " د"; }
+ function totalStars(progress) { var s = 0, ls = (progress && progress.levelStars) || {}; for (var k in ls) s += (ls[k] || 0); return s; }
+ function modeOf(counts) { var best = null, bn = 0; for (var k in counts) if (counts[k] > bn) { bn = counts[k]; best = k; } return best; }
 
- function totalStars(progress) {
-  var s = 0, ls = (progress && progress.levelStars) || {};
-  for (var k in ls) s += (ls[k] || 0);
-  return s;
+ /* ---------- aggregation ---------- */
+ function newAgg(key, name) {
+  return { key: key, name: name || null, visits: 0, heartbeats: 0, sessions: {}, hasMeta: false,
+   firstSeen: null, lastSeen: null, devices: {}, entries: {}, inviteCodes: {}, bestScore: 0, bestWave: 0, lastMeta: null };
+ }
+ function aggAdd(a, r) {
+  var m = r.meta || {};
+  if (r.event === "visit") a.visits++;
+  if (r.event === "heartbeat") a.heartbeats++;
+  if (m && m.session_id) {
+   a.hasMeta = true;
+   var s = a.sessions[m.session_id] || (a.sessions[m.session_id] = { id: m.session_id, first: r.created_at, last: r.created_at, n: 0 });
+   if (r.created_at < s.first) s.first = r.created_at;
+   if (r.created_at > s.last) s.last = r.created_at;
+   s.n++;
+  }
+  if (m && m.device) a.devices[m.device] = (a.devices[m.device] || 0) + 1;
+  if (m && m.entry) a.entries[m.entry] = (a.entries[m.entry] || 0) + 1;
+  if (m && m.room_code) a.inviteCodes[m.room_code] = true;
+  if (r.score != null && r.score > a.bestScore) a.bestScore = r.score;
+  if (r.wave != null && r.wave > a.bestWave) a.bestWave = r.wave;
+  if (!a.firstSeen || r.created_at < a.firstSeen) a.firstSeen = r.created_at;
+  if (!a.lastSeen || r.created_at > a.lastSeen) a.lastSeen = r.created_at;
+  if (!a.lastMeta && m && (m.device || m.os || m.browser)) a.lastMeta = m;
+  if (!a.name && r.player_name) a.name = r.player_name;
+ }
+ function buildAgg(events) {
+  var byUser = {}, guests = newAgg("guest", null);
+  events.forEach(function (r) {
+   if (r.user_id) { var a = byUser[r.user_id] || (byUser[r.user_id] = newAgg(r.user_id, r.player_name)); aggAdd(a, r); }
+   else aggAdd(guests, r);
+  });
+  return { byUser: byUser, guests: guests };
+ }
+ function accountType(profile, agg) {
+  if (agg && agg.lastMeta && agg.lastMeta.auth) return AUTH_AR[agg.lastMeta.auth] || "—";
+  var u = (profile && profile.username) || "";
+  if (/@fire-zone\.player$/i.test(u)) return "يوزرنيم";
+  if (u.indexOf("@") >= 0) return "إيميل";
+  return "—";
+ }
+ function devLabel(agg) {
+  if (!agg || !agg.hasMeta) return "—";
+  var d = modeOf(agg.devices || {});
+  return d ? (DEV_AR[d] || d) : "—";
  }
 
- function renderPlayers(rows) {
+ /* ---------- players table ---------- */
+ function renderPlayers() {
   var tb = document.getElementById("playersBody");
-  if (!rows || !rows.length) { tb.innerHTML = '<tr><td colspan="8" class="empty">لسه مفيش لاعبين — أول ما حد يعمل حساب هيظهر هنا.</td></tr>'; return; }
+  var rows = [];
+  DATA.profiles.forEach(function (p) {
+   var agg = DATA.byUser[p.id];
+   var prog = p.progress || {};
+   rows.push({ uid: p.id, name: p.display_name || p.username || "لاعب", type: accountType(p, agg), guest: false,
+    first: agg ? agg.firstSeen : null, last: (agg && agg.lastSeen) || p.updated_at,
+    visits: agg ? agg.visits : 0, sessions: (agg && agg.hasMeta) ? Object.keys(agg.sessions).length : null,
+    playMins: agg ? agg.heartbeats : 0, dev: devLabel(agg),
+    best: p.best_score || 0, wave: p.best_wave || 0,
+    level: (prog.unlockedLevel != null ? prog.unlockedLevel : "—"), stars: totalStars(prog), coins: (prog.coins != null ? prog.coins : 0) });
+  });
+  if (DATA.guests && (DATA.guests.visits > 0 || DATA.guests.heartbeats > 0)) {
+   var g = DATA.guests;
+   rows.push({ uid: "guest", name: "ضيوف (من غير حساب)", type: "ضيف", guest: true,
+    first: g.firstSeen, last: g.lastSeen, visits: g.visits,
+    sessions: g.hasMeta ? Object.keys(g.sessions).length : null,
+    playMins: g.heartbeats, dev: devLabel(g), best: g.bestScore, wave: g.bestWave,
+    level: "—", stars: "—", coins: "—" });
+  }
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="14" class="empty">لسه مفيش لاعبين — أول ما حد يعمل حساب هيظهر هنا.</td></tr>'; return; }
   tb.innerHTML = rows.map(function (r, i) {
-   var p = r.progress || {};
-   var name = (r.display_name || r.username || "لاعب");
-   var lvl = (p.unlockedLevel != null ? p.unlockedLevel : "—");
-   var coins = (p.coins != null ? p.coins : 0);
-   return "<tr><td>" + (i + 1) + "</td><td>" + esc(name) + "</td>" +
-    "<td class=\"num\"><b>" + (r.best_score || 0) + "</b></td>" +
-    "<td class=\"num\">" + (r.best_wave || 0) + "</td>" +
-    "<td class=\"num\">" + lvl + "/10</td>" +
-    "<td class=\"num gold\">★ " + totalStars(p) + "</td>" +
-    "<td class=\"num\">" + coins + "</td>" +
-    "<td>" + (r.updated_at ? fmtDateTime(r.updated_at) : "—") + "</td></tr>";
+   return "<tr class=\"clickable" + (r.guest ? " guest-row" : "") + "\" data-uid=\"" + esc(r.uid) + "\"><td>" + (i + 1) + "</td><td><b>" + esc(r.name) + "</b></td>" +
+    "<td>" + esc(r.type) + "</td>" +
+    "<td>" + (r.first ? fmtDate(r.first) : "—") + "</td>" +
+    "<td>" + (r.last ? fmtDateTime(r.last) : "—") + "</td>" +
+    "<td class=\"num\">" + r.visits + "</td>" +
+    "<td class=\"num\">" + (r.sessions == null ? "—" : r.sessions) + "</td>" +
+    "<td class=\"num\">" + fmtMins(r.playMins) + "</td>" +
+    "<td>" + esc(r.dev) + "</td>" +
+    "<td class=\"num\"><b>" + r.best + "</b></td>" +
+    "<td class=\"num\">" + r.wave + "</td>" +
+    "<td class=\"num\">" + (r.level === "—" ? "—" : r.level + "/10") + "</td>" +
+    "<td class=\"num gold\">" + (r.stars === "—" ? "—" : "★ " + r.stars) + "</td>" +
+    "<td class=\"num\">" + r.coins + "</td></tr>";
   }).join("");
+  tb.querySelectorAll("tr.clickable").forEach(function (tr) {
+   tr.addEventListener("click", function () { openDetail(tr.getAttribute("data-uid")); });
+  });
  }
 
+ /* ---------- feed ---------- */
  function renderFeed(rows) {
   var ul = document.getElementById("feedList");
   if (!rows || !rows.length) { ul.innerHTML = '<li class="empty">لسه مفيش نشاط مسجّل — أول ما حد يدخل اللعبة هيظهر هنا.</li>'; return; }
@@ -146,11 +261,211 @@
    if (r.level != null) det.push("مستوى " + r.level);
    if (r.wave != null) det.push("موجة " + r.wave);
    if (r.score != null) det.push(r.score + " نقطة");
+   if (r.meta && r.meta.device) det.push(DEV_AR[r.meta.device] || r.meta.device);
+   if (r.meta && r.meta.entry === "invite" && r.meta.room_code) det.push("دعوة " + r.meta.room_code);
    return "<li><span class=\"t\">" + fmtTime(r.created_at) + "</span>" +
     "<span class=\"ev " + esc(r.event || "") + "\">" + esc(EV_AR[r.event] || r.event || "") + "</span>" +
     "<span><b>" + esc(nm) + "</b></span>" +
     (det.length ? "<span class=\"det\">" + det.join(" · ") + "</span>" : "") + "</li>";
   }).join("");
+ }
+
+ /* ---------- stats ---------- */
+ function renderStats() {
+  var evs = DATA.events || [];
+  var now = new Date();
+  var dayStart = new Date(now); dayStart.setHours(0, 0, 0, 0);
+  var weekStart = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  var newToday = {}, newWeek = {}, daysByUser = {}, devCounts = {}, sessMap = {}, hourCounts = {};
+  evs.forEach(function (r) {
+   var t = new Date(r.created_at);
+   if (r.event === "signup" && r.user_id) {
+    if (t >= dayStart) newToday[r.user_id] = true;
+    if (t >= weekStart) newWeek[r.user_id] = true;
+   }
+   if (r.user_id) {
+    var d = (daysByUser[r.user_id] || (daysByUser[r.user_id] = {}));
+    d[t.toDateString()] = true;
+   }
+   var m = r.meta || {};
+   if (r.event === "visit" && m.device) devCounts[m.device] = (devCounts[m.device] || 0) + 1;
+   if (m.session_id) {
+    var s = sessMap[m.session_id] || (sessMap[m.session_id] = { first: r.created_at, last: r.created_at });
+    if (r.created_at < s.first) s.first = r.created_at;
+    if (r.created_at > s.last) s.last = r.created_at;
+   }
+   if (r.event === "visit") { var h = t.getHours(); hourCounts[h] = (hourCounts[h] || 0) + 1; }
+  });
+  var returning = 0; for (var u in daysByUser) if (Object.keys(daysByUser[u]).length >= 2) returning++;
+  setText("stNewToday", Object.keys(newToday).length);
+  setText("stNewWeek", Object.keys(newWeek).length);
+  setText("stReturning", returning);
+  var devTotal = 0; for (var dk in devCounts) devTotal += devCounts[dk];
+  if (!devTotal) setText("stDevices", "—");
+  else {
+   var parts = Object.keys(devCounts).sort(function (a, b) { return devCounts[b] - devCounts[a]; })
+    .map(function (k) { return (DEV_AR[k] || k) + " " + Math.round(devCounts[k] / devTotal * 100) + "%"; });
+   setText("stDevices", parts.join(" · "));
+  }
+  var sessIds = Object.keys(sessMap);
+  if (!sessIds.length) setText("stAvgSession", "—");
+  else {
+   var tot = 0; sessIds.forEach(function (id) { tot += (new Date(sessMap[id].last) - new Date(sessMap[id].first)) / 60000; });
+   setText("stAvgSession", fmtMins(tot / sessIds.length) + " (" + sessIds.length + " جلسة)");
+  }
+  var bh = null, bn = 0; for (var hh in hourCounts) if (hourCounts[hh] > bn) { bn = hourCounts[hh]; bh = hh; }
+  setText("stBusyHour", bh == null ? "—" : (String(bh).padStart(2, "0") + ":00 (" + bn + " زيارة)"));
+ }
+
+ /* ---------- detail panel ---------- */
+ function kvBox(title, rows) {
+  var html = '<div class="dbox"><h3>' + title + '</h3><dl>' +
+   rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl></div>";
+  return html;
+ }
+ function openDetail(uid) {
+  detailUid = uid;
+  var sec = document.getElementById("detailSection");
+  sec.hidden = false;
+  renderDetail(uid);
+  sec.scrollIntoView({ behavior: "smooth", block: "start" });
+ }
+ function closeDetail() { detailUid = null; document.getElementById("detailSection").hidden = true; }
+ function renderDetail(uid) {
+  var title = document.getElementById("detailTitle");
+  var body = document.getElementById("detailBody");
+  var isGuest = uid === "guest";
+  var profile = isGuest ? null : DATA.profiles.filter(function (p) { return String(p.id) === String(uid); })[0];
+  var agg = isGuest ? DATA.guests : DATA.byUser[uid];
+  if (!profile && !isGuest) { body.innerHTML = '<p class="empty">اللاعب ده مش موجود.</p>'; return; }
+  var prog = (profile && profile.progress) || {};
+  var name = isGuest ? "ضيوف (من غير حساب)" : (profile.display_name || profile.username || "لاعب");
+  title.textContent = "👤 " + name;
+  var m = (agg && agg.lastMeta) || {};
+  var sessList = agg ? Object.keys(agg.sessions || {}).map(function (id) { return agg.sessions[id]; })
+   .sort(function (a, b) { return (b.last < a.last ? -1 : 1); }).slice(0, 20) : [];
+  var html = '<div class="detail-grid">';
+  html += kvBox("📋 بياناته", [
+   ["الاسم", esc(name)],
+   ["نوع الحساب", esc(isGuest ? "ضيف" : accountType(profile, agg))],
+   ["أول ظهور", agg && agg.firstSeen ? fmtDateTime(agg.firstSeen) : "—"],
+   ["آخر نشاط", (agg && agg.lastSeen) ? fmtDateTime(agg.lastSeen) : ((profile && profile.updated_at) ? fmtDateTime(profile.updated_at) : "—")],
+   ["عدد الزيارات", agg ? agg.visits : 0],
+   ["عدد الجلسات", (agg && agg.hasMeta) ? Object.keys(agg.sessions).length : "—"],
+   ["وقت اللعب التقديري", fmtMins(agg ? agg.heartbeats : 0)]
+  ]);
+  html += kvBox("📱 جهازه (آخر زيارة)", [
+   ["نوع الجهاز", esc(m.device ? (DEV_AR[m.device] || m.device) : "—")],
+   ["نظام التشغيل", esc(m.os || "—")],
+   ["المتصفح", esc(m.browser || "—")],
+   ["الشاشة", esc(m.screen || "—")],
+   ["اللغة", esc(m.lang || "—")],
+   ["المنطقة الزمنية", esc(m.tz || "—")]
+  ]);
+  var inviteCount = agg ? (agg.entries.invite || 0) : 0;
+  var codes = agg ? Object.keys(agg.inviteCodes || {}) : [];
+  html += kvBox("🚪 مصدر الدخول", [
+   ["آخر دخول", esc(m.entry === "invite" ? "دعوة غرفة" : m.entry === "direct" ? "مباشر" : "—")],
+   ["كود الدعوة", esc(m.room_code || "—")],
+   ["دخول بدعوة", inviteCount + " مرة"],
+   ["دخول مباشر", (agg ? (agg.entries.direct || 0) : 0) + " مرة"],
+   ["أكواد الدعوات", codes.length ? esc(codes.join("، ")) : "—"],
+   ["المُحيل", esc(m.referrer && m.referrer !== "direct" ? m.referrer : "مباشر")]
+  ]);
+  html += "</div>";
+
+  /* progress */
+  if (isGuest) {
+   html += '<div class="dbox" style="margin-bottom:14px"><h3>🏆 تقدمه</h3><p class="empty" style="padding:6px">مفيش تقدم محفوظ — الضيف بيلعب من غير حساب.</p></div>';
+  } else {
+   var starsHtml = "";
+   for (var lv = 1; lv <= 10; lv++) {
+    var st = (prog.levelStars && prog.levelStars[lv]) || 0;
+    var best = (prog.levelBest && prog.levelBest[lv] != null) ? prog.levelBest[lv] : null;
+    starsHtml += "م" + lv + ": ";
+    for (var k = 1; k <= 3; k++) starsHtml += k <= st ? "★" : '<span class="off">★</span>';
+    if (best != null) starsHtml += " (أفضل: " + best + ")";
+    starsHtml += " &nbsp;·&nbsp; ";
+   }
+   var skins = prog.unlockedSkins ? Object.keys(prog.unlockedSkins) : [];
+   var guns = prog.unlockedGuns ? Object.keys(prog.unlockedGuns) : [];
+   var achs = prog.achievements ? Object.keys(prog.achievements) : [];
+   var mp = prog.missionProgress ? Object.keys(prog.missionProgress).length : 0;
+   var mc = prog.missionClaimed ? Object.keys(prog.missionClaimed).length : 0;
+   html += '<div class="dbox" style="margin-bottom:14px"><h3>🏆 تقدمه بالتفصيل</h3>' +
+    '<div class="stars-line">' + starsHtml + '</div>' +
+    '<dl style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.9rem;margin-top:8px">' +
+    "<dt>أفضل سكور</dt><dd>" + (prog.bestScore != null ? prog.bestScore : (profile.best_score || 0)) + "</dd>" +
+    "<dt>أفضل موجة</dt><dd>" + (prog.bestWave != null ? prog.bestWave : (profile.best_wave || 0)) + "</dd>" +
+    "<dt>أفضل قتلات</dt><dd>" + (prog.bestKills != null ? prog.bestKills : "—") + "</dd>" +
+    "<dt>أفضل كومبو</dt><dd>" + (prog.bestComboAll != null ? prog.bestComboAll : "—") + "</dd>" +
+    "<dt>العملات</dt><dd>" + (prog.coins != null ? prog.coins : 0) + "</dd>" +
+    "<dt>السكنات</dt><dd>" + (skins.length ? esc(skins.join("، ")) : "—") + "</dd>" +
+    "<dt>أسلحة مفتوحة</dt><dd>" + (guns.length ? esc(guns.join("، ")) : "—") + "</dd>" +
+    "<dt>المهام</dt><dd>" + mp + " مهام بتتقدّم · " + mc + " اتسلّمت</dd>" +
+    "<dt>الإنجازات</dt><dd>" + (achs.length ? esc(achs.join("، ")) : "—") + "</dd>" +
+    "</dl></div>";
+  }
+
+  /* sessions */
+  html += '<div class="dbox" style="margin-bottom:14px"><h3>🕒 جلساته</h3>';
+  if (!sessList.length) html += '<p class="empty" style="padding:6px">مفيش جلسات مسجّلة بالبيانات الجديدة لسه — هتظهر من أول زيارة بعد التحديث.</p>';
+  else html += '<ul class="sess">' + sessList.map(function (sn) {
+   var dur = Math.max(0, Math.round((new Date(sn.last) - new Date(sn.first)) / 60000));
+   return "<li><span class=\"t\">" + fmtDateTime(sn.first) + "</span><span>جلسة " + esc(String(sn.id).slice(0, 8)) + "…</span><span>مدتها " + fmtMins(dur) + "</span><span class=\"meta\">" + sn.n + " حدث</span></li>";
+  }).join("") + "</ul>";
+  html += "</div>";
+
+  /* timeline */
+  html += '<div class="dbox"><h3>📜 خط زمني — آخر 50 حدث</h3><ul class="feed" id="detTimeline"><li class="empty">جاري التحميل…</li></ul></div>';
+  body.innerHTML = html;
+  fetchTimeline(uid);
+ }
+ function fetchTimeline(uid) {
+  var sel = "player_name,user_id,event,level,wave,score,created_at,meta";
+  function go(selStr) {
+   var q = sb.from("game_events").select(selStr).order("created_at", { ascending: false }).limit(50);
+   if (uid === "guest") q = q.is("user_id", null); else q = q.eq("user_id", uid);
+   q.then(function (r) {
+    if (r.error && selStr.indexOf("meta") >= 0) { go(selStr.replace(",meta", "")); return; }
+    renderTimeline(r.error ? [] : (r.data || []));
+   }).catch(function () { if (selStr.indexOf("meta") >= 0) go(selStr.replace(",meta", "")); else renderTimeline([]); });
+  }
+  go(sel);
+ }
+ function renderTimeline(rows) {
+  var ul = document.getElementById("detTimeline");
+  if (!ul) return;
+  if (!rows.length) { ul.innerHTML = '<li class="empty">مفيش أحداث مسجّلة للاعب ده.</li>'; return; }
+  ul.innerHTML = rows.map(function (r) {
+   var det = [];
+   if (r.level != null) det.push("مستوى " + r.level);
+   if (r.wave != null) det.push("موجة " + r.wave);
+   if (r.score != null) det.push(r.score + " نقطة");
+   if (r.meta && r.meta.device) det.push(DEV_AR[r.meta.device] || r.meta.device);
+   if (r.meta && r.meta.entry === "invite" && r.meta.room_code) det.push("دعوة " + r.meta.room_code);
+   return "<li><span class=\"t\">" + fmtDateTime(r.created_at) + "</span>" +
+    "<span class=\"ev " + esc(r.event || "") + "\">" + esc(EV_AR[r.event] || r.event || "") + "</span>" +
+    (det.length ? "<span class=\"det\">" + det.join(" · ") + "</span>" : "") + "</li>";
+  }).join("");
+ }
+
+ /* ---------- loading ---------- */
+ function fetchBulk(cb) {
+  var sel = "user_id,player_name,event,level,wave,score,created_at,meta";
+  sb.from("game_events").select(sel).order("created_at", { ascending: false }).limit(1000).then(function (r) {
+   if (r.error) {
+    sb.from("game_events").select("user_id,player_name,event,level,wave,score,created_at").order("created_at", { ascending: false }).limit(1000).then(function (r2) {
+     cb(r2.error ? [] : (r2.data || []), false, !!r2.error);
+    }).catch(function () { cb([], false, true); });
+    return;
+   }
+   cb(r.data || [], true, false);
+  }).catch(function () {
+   sb.from("game_events").select("user_id,player_name,event,level,wave,score,created_at").order("created_at", { ascending: false }).limit(1000).then(function (r2) {
+    cb(r2.error ? [] : (r2.data || []), false, !!r2.error);
+   }).catch(function () { cb([], false, true); });
+  });
  }
 
  function loadAll() {
@@ -182,20 +497,30 @@
    setText("stNow", n);
   }).catch(function () { setText("stNow", "—"); });
 
-  sb.from("player_profiles").select("username,display_name,best_score,best_wave,progress,updated_at").order("best_score", { ascending: false }).limit(100).then(function (r) {
-   if (r.error) { renderPlayers([]); showErr("تعذّر تحميل جدول اللاعبين: " + (r.error.message || "")); return; }
-   renderPlayers(r.data || []);
-  }).catch(function () { renderPlayers([]); });
+  sb.from("player_profiles").select("id,username,display_name,best_score,best_wave,progress,updated_at").order("best_score", { ascending: false }).limit(100).then(function (r) {
+   if (r.error) { DATA.profiles = []; renderPlayers(); showErr("تعذّر تحميل جدول اللاعبين: " + (r.error.message || "")); return; }
+   DATA.profiles = r.data || [];
+   renderPlayers();
+  }).catch(function () { DATA.profiles = []; renderPlayers(); });
 
-  sb.from("game_events").select("player_name,user_id,event,level,wave,score,created_at").order("created_at", { ascending: false }).limit(30).then(function (r) {
-   if (r.error) { renderFeed([]); showErr("تعذّر تحميل النشاطات — جدول الأحداث ممكن يكون لسه مش جاهز: " + (r.error.message || "")); return; }
-   renderFeed(r.data || []);
-  }).catch(function () { renderFeed([]); });
+  fetchBulk(function (events, hasMeta, failed) {
+   DATA.events = events;
+   DATA.hasMeta = hasMeta;
+   var built = buildAgg(events);
+   DATA.byUser = built.byUser;
+   DATA.guests = built.guests;
+   if (failed) showErr("تعذّر تحميل النشاطات — جدول الأحداث ممكن يكون لسه مش جاهز.");
+   renderPlayers();
+   renderFeed(events.slice(0, 30));
+   renderStats();
+   if (detailUid) renderDetail(detailUid);
+  });
 
   setText("lastUpdate", "آخر تحديث: " + now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
  }
 
  document.getElementById("refreshBtn").addEventListener("click", loadAll);
+ document.getElementById("detailBackBtn").addEventListener("click", closeDetail);
  loadAll();
  setInterval(loadAll, 30000);
 })();
