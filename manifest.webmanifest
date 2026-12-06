@@ -1,0 +1,21 @@
+{
+  "name": "فاير زون | Fire Zone",
+  "short_name": "فاير زون",
+  "description": "لعبة التصويب العربية — موجات أعداء و5 أسلحة، العب من المتصفح أو ثبّتها على جهازك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14161a",
+  "theme_color": "#e2481d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
