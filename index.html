@@ -647,6 +647,8 @@
   .menu-btn:hover{border-color:rgba(255,92,26,.7)}
   .menu-btn:active{transform:scale(.97)}
   .menu-btn .mi{flex:0 0 auto;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900;letter-spacing:.02em;color:#f2f2f2;background:#23262e;border:1px solid rgba(255,255,255,.08)}
+  .menu-btn .mi svg{width:26px;height:26px;display:block}
+  .btn svg.ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px}
   .menu-btn .mt{font-weight:900;font-size:1.12rem;line-height:1.35}
   .menu-btn .md{color:#b9b1a2;font-weight:700;font-size:.82rem;line-height:1.6}
   .menu-btn.primary{grid-column:1/-1;background:var(--accent);border-color:var(--accent);min-height:84px;box-shadow:0 10px 26px rgba(226,72,29,.45)}
@@ -882,12 +884,12 @@
    <p class="menu-sub">اختار هتلعب إزاي النهاردة — لوحدك، في المستويات، أو مع صحابك على نفس الجهاز أو في غرفة أونلاين.</p>
    <div class="menu-stats"><span id="menuStars">★ النجوم: 0/30</span><span id="menuBest"> أفضل سكور: 0</span><span id="menuLevels"> المستويات المفتوحة: 1/10</span><span id="menuCoins"> نقاط المكافآت: 0</span></div>
    <div class="menu-grid">
-    <button type="button" class="menu-btn primary" id="startBtn"><span class="mi">▶</span><span><span class="mt">العب منفرد</span><br /><span class="md">موجات لا نهائية — اصمد واجمع أعلى سكور</span></span></button>
-    <button type="button" class="menu-btn levels-btn" data-menu="levels"><span class="mi">◆</span><span><span class="mt">المستويات</span><br /><span class="md">10 مستويات ليها نهاية ونجوم وزعماء</span></span></button>
-    <button type="button" class="menu-btn duo-btn" data-menu="duo"><span class="mi">2P</span><span><span class="mt">العب مع صحابك</span><br /><span class="md">على نفس الجهاز أو غرف أونلاين بكود مع صحابك</span></span></button>
-    <button type="button" class="menu-btn how-btn" data-menu="how"><span class="mi">؟</span><span><span class="mt">كيف تلعب</span><br /><span class="md">شرح سريع في 6 خطوات</span></span></button>
-    <button type="button" class="menu-btn set-btn" data-menu="settings"><span class="mi">⚙</span><span><span class="mt">الإعدادات</span><br /><span class="md">الصعوبة والتحكم والمساعدات</span></span></button>
-    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi">✓</span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi">◐</span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi">★</span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button><button type="button" class="menu-btn auth-btn" data-menu="auth"><span class="mi">◆</span><span><span class="mt" id="authMenuTitle">تسجيل الدخول</span><br /><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span></span></button>
+    <button type="button" class="menu-btn primary" id="startBtn"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5"/></svg></span><span><span class="mt">العب منفرد</span><br /><span class="md">موجات لا نهائية — اصمد واجمع أعلى سكور</span></span></button>
+    <button type="button" class="menu-btn levels-btn" data-menu="levels"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><span class="mt">المستويات</span><br /><span class="md">10 مستويات ليها نهاية ونجوم وزعماء</span></span></button>
+    <button type="button" class="menu-btn duo-btn" data-menu="duo"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M3 19.5c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.7c2.5.2 4.4 1.9 4.9 4.3"/></svg></span><span><span class="mt">العب مع صحابك</span><br /><span class="md">على نفس الجهاز أو غرف أونلاين بكود مع صحابك</span></span></button>
+    <button type="button" class="menu-btn how-btn" data-menu="how"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.6 2.6 0 1 1 3.6 2.4c-.9.4-1.2 1-1.2 1.9"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></span><span><span class="mt">كيف تلعب</span><br /><span class="md">شرح سريع في 6 خطوات</span></span></button>
+    <button type="button" class="menu-btn set-btn" data-menu="settings"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8"/></svg></span><span><span class="mt">الإعدادات</span><br /><span class="md">الصعوبة والتحكم والمساعدات</span></span></button>
+    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 1.4-2.1-.7-1.3.2-2.9 1.7-2.9H17a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg></span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a2.6 2.6 0 0 0 2.7 3.2M17 6h2.5a2.6 2.6 0 0 1-2.7 3.2"/><path d="M12 14v3M8.5 20.5h7M9.5 17h5"/></svg></span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button><button type="button" class="menu-btn auth-btn" data-menu="auth"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span><span class="mt" id="authMenuTitle">تسجيل الدخول</span><br /><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span></span></button>
    </div>
    </div>
   </div>
@@ -911,7 +913,7 @@
     <div class="duo-feature"><h3> إنقاذ الصاحب</h3><p>لو صاحبك وقع، قرّب منه وافضل جنبه 3 ثواني عشان تقوّمه بـ 50 صحة قبل ما وقته يخلص.</p></div>
     <div class="duo-feature"><h3> تحدي مشترك</h3><p>كل ماتش فيه تحدي ليكوا انتوا الاتنين — خلّصوه وتاخدوا نقاط وقنابل هدية، وبعدين تحدي أصعب.</p></div>
    </div>
-   <button type="button" class="btn btn-play duo-start" id="duoStartBtn">▶ ابدأ الماتش على نفس الجهاز</button><button type="button" class="btn duo-start" id="openRoomsBtn" style="background:var(--accent);box-shadow:0 8px 20px rgba(226,72,29,.45)">غرف أونلاين — العب مع صحابك من أجهزة تانية</button><p class="sub-desc" style="margin-top:10px">في الغرف: واحد يعمل غرفة وياخد كود من 5 حروف، وصحابه (لحد 4 لاعبين) يدخلوا بالكود من نفس لينك اللعبة على أجهزتهم، وتلعبوا في نفس الساحة لحظياً مع رسائل سريعة وترتيب جلسة. الغرف محتاجة نت عند الكل، وباقي اللعبة شغال أوفلاين زي ما هو.</p>
+   <button type="button" class="btn btn-play duo-start" id="duoStartBtn">▶ ابدأ الماتش على نفس الجهاز</button><button type="button" class="btn duo-start" id="openRoomsBtn" style="background:var(--accent);box-shadow:0 8px 20px rgba(226,72,29,.45)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>غرف أونلاين — العب مع صحابك من أجهزة تانية</button><p class="sub-desc" style="margin-top:10px">في الغرف: واحد يعمل غرفة وياخد كود من 5 حروف، وصحابه (لحد 4 لاعبين) يدخلوا بالكود من نفس لينك اللعبة على أجهزتهم، وتلعبوا في نفس الساحة لحظياً مع رسائل سريعة وترتيب جلسة. الغرف محتاجة نت عند الكل، وباقي اللعبة شغال أوفلاين زي ما هو.</p>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -1008,10 +1010,10 @@
     <div class="room-row"><input id="playerNameInput" maxlength="14" placeholder="اكتب اسمك (مثلاً: مانا)" autocomplete="off" /></div>
     <h3 style="margin-top:14px"> اعمل غرفة جديدة</h3>
     <p>انت هتبقى المضيف، وصحابك يدخلوا بالكود اللي هيظهر لك.</p>
-    <div class="room-row"><button type="button" class="btn" id="createRoomBtn" style="flex:1"> إنشاء غرفة</button></div>
+    <div class="room-row"><button type="button" class="btn" id="createRoomBtn" style="flex:1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></svg> إنشاء غرفة</button></div>
     <h3 style="margin-top:16px"> ادخل غرفة صاحبك</h3>
     <p>اكتب الكود اللي صاحبك بعتهولك (5 حروف).</p>
-    <div class="room-row"><input id="joinCodeInput" class="code-in" maxlength="5" placeholder="ABCDE" autocomplete="off" /><button type="button" class="btn" id="joinRoomBtn" style="background:var(--accent);box-shadow:0 8px 20px rgba(226,72,29,.4)">دخول</button></div>
+    <div class="room-row"><input id="joinCodeInput" class="code-in" maxlength="5" placeholder="ABCDE" autocomplete="off" /><button type="button" class="btn" id="joinRoomBtn" style="background:var(--accent);box-shadow:0 8px 20px rgba(226,72,29,.4)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v16h-6"/><path d="M3 12h11M10 8l4 4-4 4"/></svg>دخول</button></div>
     <div class="room-status" id="roomStatus"></div>
    </div>
    <div class="room-box" id="roomLobby" hidden>
@@ -1400,6 +1402,7 @@
 
   /* Sound */
   var audioCtx = null, soundOn = true;
+  try { if (localStorage.getItem("firezone-sound-v1") === "off") soundOn = false; } catch (e) {}
   function ac() { if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
   function tone(freq, dur, type, vol, slideTo) { if (!soundOn) return; var c = ac(); if (!c) return; var o = c.createOscillator(), g = c.createGain(); o.type = type || "square"; o.frequency.setValueAtTime(freq, c.currentTime); if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), c.currentTime + dur); g.gain.setValueAtTime(vol || 0.12, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + dur); }
   function noiseBurst(dur, vol, freq) { if (!soundOn) return; var c = ac(); if (!c) return; var len = Math.floor(c.sampleRate * dur); var buf = c.createBuffer(1, len, c.sampleRate); var d = buf.getChannelData(0); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len); var src = c.createBufferSource(); src.buffer = buf; var g = c.createGain(); g.gain.value = vol; var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = freq || 900; src.connect(f); f.connect(g); g.connect(c.destination); src.start(); }
@@ -1410,7 +1413,16 @@
   function sfxPickup() { tone(760, 0.09, "sine", 0.14); setTimeout(function(){ tone(1140, 0.13, "sine", 0.13); }, 60); }
   function sfxWave() { tone(520, 0.12, "square", 0.1); setTimeout(function(){ tone(780, 0.16, "square", 0.1); }, 110); }
   function sfxEnd() { tone(660, .15, "sine", .15); setTimeout(function(){tone(520,.15,"sine",.15);},160); setTimeout(function(){tone(330,.35,"sine",.15);},330); }
-  document.getElementById("soundBtn").addEventListener("click", function () { soundOn = !soundOn; this.textContent = soundOn ? " الصوت: شغال" : " الصوت: مقفول"; this.setAttribute("aria-pressed", soundOn ? "true" : "false"); if (soundOn) ac(); });
+  function sfxClick() { tone(880, 0.05, "sine", 0.07); }
+  function sfxWin() { tone(523, .14, "sine", .14); setTimeout(function(){tone(659,.14,"sine",.14);},130); setTimeout(function(){tone(784,.14,"sine",.14);},260); setTimeout(function(){tone(1046,.3,"sine",.14);},390); }
+  function sfxStars() { tone(990, .1, "sine", .12); setTimeout(function(){tone(1320,.12,"sine",.12);},90); setTimeout(function(){tone(1760,.18,"sine",.12);},180); }
+  function sfxError() { tone(160, 0.14, "square", 0.09, 110); }
+  function sfxJoin() { tone(660, .1, "sine", .12); setTimeout(function(){tone(990,.14,"sine",.12);},90); }
+  function sfxBomb() { noiseBurst(0.35, 0.5, 500); tone(90, 0.35, "sawtooth", 0.18, 40); }
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { ac(); }, { once: true, passive: true }); });
+  document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("button")) sfxClick(); });
+  document.getElementById("soundBtn").addEventListener("click", function () { soundOn = !soundOn; try { localStorage.setItem("firezone-sound-v1", soundOn ? "on" : "off"); } catch (e) {} this.textContent = soundOn ? " الصوت: شغال" : " الصوت: مقفول"; this.setAttribute("aria-pressed", soundOn ? "true" : "false"); if (soundOn) ac(); });
+  (function () { var b = document.getElementById("soundBtn"); if (b) { b.textContent = soundOn ? " الصوت: شغال" : " الصوت: مقفول"; b.setAttribute("aria-pressed", soundOn ? "true" : "false"); } })();
   document.getElementById("diffGroup").addEventListener("click", function (e) { var btn = e.target.closest("button[data-diff]"); if (!btn) return; var btns = this.querySelectorAll("button"); for (var i = 0; i < btns.length; i++) btns[i].classList.remove("on"); btn.classList.add("on"); diffName = btn.getAttribute("data-diff"); diff = DIFFS[diffName]; });
 
   /* Mode */
@@ -1604,12 +1616,12 @@
   }
   function useBomb(p) {
    if (isNetGuest() && p === state.player) { NET.pendingBomb = true; return; }
-   if (!state.playing || state.paused || !p.alive || !(p.bombs > 0)) { if (p.bombs <= 0) tone(140, 0.12, "square", 0.07); return; }
+   if (!state.playing || state.paused || !p.alive || !(p.bombs > 0)) { if (p.bombs <= 0) sfxError(); return; }
    p.bombs--; var R = 195; var killed = 0;
    for (var i = state.enemies.length - 1; i >= 0; i--) { var e = state.enemies[i]; if (Math.hypot(e.x - p.x, e.y - p.y) <= R + e.r) { killEnemy(e, i, p); killed++; } }
    burst(p.x, p.y, "#ffd23e", 34, 300); burst(p.x, p.y, "#e2481d", 24, 220);
    floater(p.x, p.y - 44, killed ? " بوووم! وقّعت " + killed + " عدو" : " بوووم!", "#ffd23e"); if (p === state.player && killed) missionProgress("bombKills", killed); netEvent({kind:"feed", txt:" " + playerLabel(p) + " فجّر قنبلة ووقّع " + killed + " عدو"});
-   noiseBurst(0.35, 0.5, 500); tone(90, 0.35, "sawtooth", 0.18, 40); buzz(90);
+   sfxBomb(); buzz(90);
    arena.classList.remove("shake"); void arena.offsetWidth; arena.classList.add("shake");
    updateHUD();
   }
@@ -1793,7 +1805,7 @@
    if (p.score > (state.levelBest[state.level] || 0)) state.levelBest[state.level] = p.score;
    if (state.level < 10) state.unlockedLevel = Math.max(state.unlockedLevel, state.level + 1);
    recordRun(); state.coins += stars * 40; saveProgress(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
-   tone(660, .15, "sine", .15); setTimeout(function(){tone(880,.15,"sine",.15);},160); setTimeout(function(){tone(1180,.3,"sine",.15);},330);
+   sfxWin();
    document.getElementById("resultTitle").textContent = state.level >= 10 ? " بقيت ملك الساحة!" : " خلّصت المستوى " + state.level + ": " + cfg.name;
    var st = ""; for (var i = 1; i <= 3; i++) st += i <= stars ? "★" : '<span class="off">★</span>';
    document.getElementById("resultStars").innerHTML = st;
@@ -1806,7 +1818,7 @@
    var pb = document.getElementById("pauseBtn"); if (pb) pb.hidden = true;
    var bp = document.getElementById("bombPill"); if (bp) bp.hidden = true;
    updateObjective();
-   setTimeout(function () { document.getElementById("resultOverlay").hidden = false; spawnConfetti("resultCelebration"); }, 400);
+   setTimeout(function () { document.getElementById("resultOverlay").hidden = false; sfxStars(); spawnConfetti("resultCelebration"); }, 400);
   }
   /* Shared duo challenge */
   function newChallenge(idx) {
@@ -1958,7 +1970,7 @@
    if (e.code === "Space") state.player.spaceFire = true;
    if (e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Comma" || e.code === "Period") state.player2.spaceFire = true;
    if (e.code === "Digit1") setWeapon("pistol"); if (e.code === "Digit2") setWeapon("smg"); if (e.code === "Digit3") setWeapon("shotgun"); if (e.code === "Digit4") setWeapon("sniper");
-   if (e.code === "KeyQ" && !e.repeat) cycleFor(state.player); if ((e.code === "KeyP" || e.code === "Escape") && state.playing) togglePause(); if (e.code === "KeyF" && !e.repeat) { try { if (document.fullscreenElement) document.exitFullscreen(); else if (arena.requestFullscreen) arena.requestFullscreen(); } catch (err) {} } if (e.code === "KeyE" && !e.repeat) tryDash(state.player); if (e.code === "KeyB" && !e.repeat) useBomb(state.player); if (e.code === "KeyT" && !e.repeat) toggleAutoFire(); if (e.code === "KeyM" && !e.repeat && !isOnline()) useBomb(state.player2); if (e.code === "Numpad0" && !e.repeat && !isOnline()) tryDash(state.player2);
+   if (e.code === "KeyQ" && !e.repeat) cycleFor(state.player); if ((e.code === "KeyP" || e.code === "Escape") && state.playing) togglePause(); if (e.code === "KeyF" && !e.repeat) { try { if (document.fullscreenElement) document.exitFullscreen(); else if (arena.requestFullscreen) arena.requestFullscreen(); } catch (err) {} } if (e.code === "KeyE" && !e.repeat) tryDash(state.player); if (e.code === "KeyB" && !e.repeat) useBomb(state.player); if (e.code === "KeyM" && !e.repeat && !isOnline()) useBomb(state.player2); if (e.code === "Numpad0" && !e.repeat && !isOnline()) tryDash(state.player2);
    if ((e.code === "Slash" || e.code === "ShiftRight") && !e.repeat && !isOnline()) cycleFor(state.player2);
   });
   window.addEventListener("keyup", function (e) { delete state.keys[e.code]; if (e.code === "Space") state.player.spaceFire = false; if (e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Comma" || e.code === "Period") { if (!state.keys.Enter && !state.keys.NumpadEnter && !state.keys.Comma && !state.keys.Period) state.player2.spaceFire = false; } });
@@ -2444,12 +2456,12 @@
     NET.session = {}; ensureSessionEntry(1, myName());
     NET.conns = {}; NET.matchPlaying = false; NET.intentionalLeave = false;
     showLobbyUI(); lobbyChatLog("", "عملت الغرفة — ابعت الكود " + code + " لصحابك");
-    tone(880, 0.12, "sine", 0.12);
+    sfxJoin();
     });
     peer.on("connection", function (conn) { setupGuestConn(conn); });
     peer.on("error", function (err) {
     if (err && err.type === "unavailable-id" && tries < 5) { tries++; try { peer.destroy(); } catch (e) {} attempt(); return; }
-    if (!NET.active) setRoomStatus("✕ حصلت مشكلة في إنشاء الغرفة (" + (err && err.type ? err.type : "اتصال") + ") — حاول تاني.", true);
+    if (!NET.active) { setRoomStatus("✕ حصلت مشكلة في إنشاء الغرفة (" + (err && err.type ? err.type : "اتصال") + ") — حاول تاني.", true); sfxError(); }
     });
    })();
    }, peerFailMsg);
@@ -2458,7 +2470,7 @@
    if (NET.active) return;
    var inp = document.getElementById("joinCodeInput");
    var code = inp ? inp.value.trim().toUpperCase() : "";
-   if (!/^[A-Z0-9]{5}$/.test(code)) { setRoomStatus(" اكتب كود الغرفة: 5 حروف/أرقام زي ما صاحبك بعته.", true); return; }
+   if (!/^[A-Z0-9]{5}$/.test(code)) { setRoomStatus(" اكتب كود الغرفة: 5 حروف/أرقام زي ما صاحبك بعته.", true); sfxError(); return; }
    myName();
    loadPeerJS(function () {
    setRoomStatus("⏳ بندخل الغرفة " + code + "…");
@@ -2477,8 +2489,8 @@
     conn.on("error", function () { onHostDisconnect(); });
    });
    peer.on("error", function (err) {
-    if (err && err.type === "peer-unavailable") { setRoomStatus("✕ الكود ده مش موجود أو الغرفة اتقفلت — اتأكد من الكود وحاول تاني.", true); leaveRoom(true); showRoomSetupUI(); }
-    else if (!NET.active) setRoomStatus("✕ معرفناش ندخل الغرفة — اتأكد من النت والكود وحاول تاني.", true);
+    if (err && err.type === "peer-unavailable") { setRoomStatus("✕ الكود ده مش موجود أو الغرفة اتقفلت — اتأكد من الكود وحاول تاني.", true); sfxError(); leaveRoom(true); showRoomSetupUI(); }
+    else if (!NET.active) { setRoomStatus("✕ معرفناش ندخل الغرفة — اتأكد من النت والكود وحاول تاني.", true); sfxError(); }
    });
    }, peerFailMsg);
   }
@@ -2503,7 +2515,7 @@
    ensureSessionEntry(slot, name);
    try { conn.send({ t: "welcome", slot: slot, code: NET.code, roster: NET.roster, session: NET.session }); } catch (e) {}
    broadcastLobby();
-   lobbyChatLog("", name + " دخل الغرفة");
+   lobbyChatLog("", name + " دخل الغرفة"); sfxJoin();
    broadcast({ t: "chat", slot: 0, name: "", txt: name + " دخل الغرفة" });
    tone(760, 0.1, "sine", 0.1);
    return;
@@ -2676,12 +2688,12 @@
    if (msg.t === "welcome") {
    NET.mySlot = msg.slot; NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
    showLobbyUI();
-   lobbyChatLog("", "دخلت الغرفة " + msg.code + " — مستني المضيف يبدأ");
+   lobbyChatLog("", "دخلت الغرفة " + msg.code + " — مستني المضيف يبدأ"); sfxJoin();
    } else if (msg.t === "lobby") {
    NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
    if (!NET.matchPlaying) { showLobbyUI(); }
    } else if (msg.t === "reject") {
-   setRoomStatus("✕ " + (msg.why || "معرفناش ندخلك الغرفة"), true);
+   setRoomStatus("✕ " + (msg.why || "معرفناش ندخلك الغرفة"), true); sfxError();
    leaveRoom(true); showRoomSetupUI();
    setRoomStatus("✕ " + (msg.why || "معرفناش ندخلك الغرفة"), true);
    } else if (msg.t === "start") {
