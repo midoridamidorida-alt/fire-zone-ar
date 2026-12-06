@@ -657,8 +657,7 @@
   .menu-btn{display:flex;align-items:center;gap:12px;border:2px solid rgba(255,255,255,.16);background:#1e2127;color:#f6f1e7;border-radius:16px;padding:13px 15px;cursor:pointer;text-align:right;min-height:76px;transition:transform .08s,border-color .12s}
   .menu-btn:hover{border-color:rgba(255,92,26,.7)}
   .menu-btn:active{transform:scale(.97)}
-  .menu-btn .mi{flex:0 0 auto;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900;letter-spacing:.02em;color:#f2f2f2;background:#23262e;border:1px solid rgba(255,255,255,.08)}
-  .menu-btn .mi svg{width:26px;height:26px;display:block}
+  .menu-btn .mi{flex:0 0 auto;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;letter-spacing:.02em;color:#f2f2f2;background:#23262e;border:1px solid rgba(255,255,255,.08)}
   .btn svg.ic{width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px}
   .menu-btn .mt{font-weight:900;font-size:1.12rem;line-height:1.35}
   .menu-btn .md{color:#b9b1a2;font-weight:700;font-size:.82rem;line-height:1.6}
@@ -717,7 +716,7 @@
   @media(max-width:700px){
   .menu-overlay{padding:16px 12px 20px}
   .menu-btn{min-height:68px;padding:10px 11px;gap:9px;border-radius:14px}
-  .menu-btn .mi{width:42px;height:42px;font-size:1.3rem;border-radius:11px}
+  .menu-btn .mi{width:42px;height:42px;font-size:1.5rem;border-radius:11px}
   .menu-btn .mt{font-size:1rem}.menu-btn .md{font-size:.74rem}
   .menu-btn.primary{min-height:76px}.menu-btn.primary .mt{font-size:1.3rem}
   .how-steps,.duo-features{grid-template-columns:1fr}
@@ -839,7 +838,7 @@
   .info-box a,.menu-privacy a{color:#ffb27a;text-decoration:underline;font-weight:800}
   .info-box a:hover,.menu-privacy a:hover{color:#ffc79e}
   .menu-privacy{margin:14px 0 0;text-align:center;font-weight:800;font-size:.85rem}
- /* ===== Visual polish pass: focus, hover, depth, hierarchy — same palette, no new colors, no emoji ===== */
+ /* ===== Visual polish pass: focus, hover, depth, hierarchy — same palette, no new colors, curated emoji only (menu, skins, bomb, golden) ===== */
  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  .auth-field input:focus,.room-row input:focus,.online-card input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(226,72,29,.28)}
  .btn{transition:transform .08s ease,background .15s ease,box-shadow .15s ease}
@@ -957,7 +956,7 @@
   <div class="stage" id="stage">
   <div class="arena" id="arena" tabindex="0" aria-label="ساحة القتال — اتحرك بـ WASD أو الأسهم وصوّب بالماوس">
   <canvas id="game"></canvas>
-  <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="hud-btn" id="mapToggleBtn" type="button" title="إظهار / إخفاء الخريطة"> خريطة</button><button class="hud-btn" id="hudToggleBtn" type="button" title="إخفاء كل الواجهة لرؤية أوضح"> إخفاء الواجهة</button><div class="bomb-pill" id="bombPill" hidden> قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div><div class="arena-hud" id="arenaHud"><span>النقاط <b id="ahScore">0</b></span><span>الموجة <b id="ahWave">1</b></span><span>الصحة <b id="ahHp">100</b></span><span class="ah-weapon">السلاح <b id="ahWeapon">مسدس</b></span></div>
+  <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="hud-btn" id="mapToggleBtn" type="button" title="إظهار / إخفاء الخريطة">🗺️ خريطة</button><button class="hud-btn" id="hudToggleBtn" type="button" title="إخفاء كل الواجهة لرؤية أوضح">👁️ إخفاء الواجهة</button><div class="bomb-pill" id="bombPill" hidden>💣 قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div><div class="arena-hud" id="arenaHud"><span>🎯 النقاط <b id="ahScore">0</b></span><span>🌊 الموجة <b id="ahWave">1</b></span><span>❤ الصحة <b id="ahHp">100</b></span><span class="ah-weapon">السلاح <b id="ahWeapon">مسدس</b></span></div>
   <div class="edit-banner" id="editBanner"> وضع التعديل: اسحب أي جويستيك أو زر لمكانه الجديد، وبعدين دوس هنا للحفظ</div>
   <div class="mobile-controls" id="mobileControls" aria-label="تحكم اللمس داخل ساحة اللعب — التحكم شمال والأوامر يمين">
    <span class="side-cap left-cap">◀ التحكم — شمال</span><span class="side-cap right-cap">الأوامر — يمين ▶</span>
@@ -972,12 +971,12 @@
    </div>
    <div class="action-cluster" id="clusterMain" aria-label="أزرار الأوامر — على اليمين">
    <button class="act-btn fire" id="touchFireBtn" type="button"><span class="ic">◆</span>اضرب</button>
-   <button class="act-btn bombb" id="touchBombBtn" type="button"><span class="ic">●</span>قنبلة</button>
+   <button class="act-btn bombb" id="touchBombBtn" type="button"><span class="ic">💣</span>قنبلة</button>
    <button class="act-btn dashb" id="touchDashBtn" type="button"><span class="ic">»</span>داش</button>
    <button class="act-btn weapb" id="touchWeapBtn" type="button"><span class="ic">↻</span>سلاح</button>
    </div>
   </div>
-  <canvas class="minimap" id="minimap" width="264" height="168" aria-hidden="true"></canvas><div class="kill-feed" id="killFeed" aria-live="polite"></div><button type="button" class="chat-btn" id="chatBtn"> رسالة سريعة</button><div class="chat-panel" id="chatPanel" role="group" aria-label="رسائل سريعة وإيموجي"></div><div class="rotate-hint show-portrait" id="rotateHint"><span> العرضي أفضل</span><button type="button" id="rotateGoBtn">بالعرض ⛶</button><button type="button" id="rotateDismiss" aria-label="إخفاء التلميح">✕</button></div>
+  <canvas class="minimap" id="minimap" width="264" height="168" aria-hidden="true"></canvas><div class="kill-feed" id="killFeed" aria-live="polite"></div><button type="button" class="chat-btn" id="chatBtn">💬 رسالة سريعة</button><div class="chat-panel" id="chatPanel" role="group" aria-label="رسائل سريعة وإيموجي"></div><div class="rotate-hint show-portrait" id="rotateHint"><span> العرضي أفضل</span><button type="button" id="rotateGoBtn">بالعرض ⛶</button><button type="button" id="rotateDismiss" aria-label="إخفاء التلميح">✕</button></div>
   <div class="power-tag" id="powerTag">⚡ نار سريعة</div>
 
   <div class="overlay menu-overlay" id="startOverlay">
@@ -987,12 +986,12 @@
    <p class="menu-sub">اختار هتلعب إزاي النهاردة — لوحدك، في المستويات، أو مع صحابك على نفس الجهاز أو في غرفة أونلاين.</p>
    <div class="menu-stats"><span id="menuStars">★ النجوم: 0/30</span><span id="menuBest"> أفضل سكور: 0</span><span id="menuLevels"> المستويات المفتوحة: 1/10</span><span id="menuCoins"> نقاط المكافآت: 0</span></div>
    <div class="menu-grid">
-    <button type="button" class="menu-btn primary" id="startBtn"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5"/></svg></span><span><span class="mt">العب منفرد</span><br /><span class="md">موجات لا نهائية — اصمد واجمع أعلى سكور</span></span></button>
-    <button type="button" class="menu-btn levels-btn" data-menu="levels"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><span class="mt">المستويات</span><br /><span class="md">10 مستويات ليها نهاية ونجوم وزعماء</span></span></button>
-    <button type="button" class="menu-btn duo-btn" data-menu="duo"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M3 19.5c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M15.8 14.7c2.5.2 4.4 1.9 4.9 4.3"/></svg></span><span><span class="mt">العب مع صحابك</span><br /><span class="md">على نفس الجهاز أو غرف أونلاين بكود مع صحابك</span></span></button>
-    <button type="button" class="menu-btn how-btn" data-menu="how"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.6 2.6 0 1 1 3.6 2.4c-.9.4-1.2 1-1.2 1.9"/><circle cx="12" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></span><span><span class="mt">كيف تلعب</span><br /><span class="md">شرح سريع في 6 خطوات</span></span></button>
-    <button type="button" class="menu-btn set-btn" data-menu="settings"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8"/></svg></span><span><span class="mt">الإعدادات</span><br /><span class="md">الصعوبة والتحكم والمساعدات</span></span></button>
-    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 1.4-2.1-.7-1.3.2-2.9 1.7-2.9H17a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/></svg></span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a2.6 2.6 0 0 0 2.7 3.2M17 6h2.5a2.6 2.6 0 0 1-2.7 3.2"/><path d="M12 14v3M8.5 20.5h7M9.5 17h5"/></svg></span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button><button type="button" class="menu-btn lb-btn" data-menu="leaderboard"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20v-6M11 20V6M16 20v-9M21 20v-4"/></svg></span><span><span class="mt">المتصدرين</span><br /><span class="md">أحسن 10 لاعبين في العالم</span></span></button><button type="button" class="menu-btn ach-btn" data-menu="achievements"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="5"/><path d="M12 11.8l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z" fill="currentColor" stroke="none"/><path d="M9 9.5 7 3h4l1 4.5M15 9.5 17 3h-4l-1 4.5"/></svg></span><span><span class="mt">الإنجازات</span><br /><span class="md">7 إنجازات ورتبة حسب نجومك</span></span></button><button type="button" class="menu-btn daily-btn" data-menu="daily"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M12 10v10M4 14.5h16"/><path d="M12 10c-3.5.4-5-1.2-4.6-2.9C7.8 5.4 9.9 5 12 10zm0 0c3.5.4 5-1.2 4.6-2.9C16.2 5.4 14.1 5 12 10z"/></svg></span><span><span class="mt">المكافأة اليومية</span><br /><span class="md" id="dailyMenuDesc">استلم عملات كل يوم — سلسلة أيام متتالية</span></span></button><button type="button" class="menu-btn auth-btn" data-menu="auth"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span><span><span class="mt" id="authMenuTitle">تسجيل الدخول</span> <span class="lb-rank" id="lbRankTag"></span><br /><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span></span></button>
+    <button type="button" class="menu-btn primary" id="startBtn"><span class="mi">🎯</span><span><span class="mt">العب منفرد</span><br /><span class="md">موجات لا نهائية — اصمد واجمع أعلى سكور</span></span></button>
+    <button type="button" class="menu-btn levels-btn" data-menu="levels"><span class="mi">🗺️</span><span><span class="mt">المستويات</span><br /><span class="md">10 مستويات ليها نهاية ونجوم وزعماء</span></span></button>
+    <button type="button" class="menu-btn duo-btn" data-menu="duo"><span class="mi">👥</span><span><span class="mt">العب مع صحابك</span><br /><span class="md">على نفس الجهاز أو غرف أونلاين بكود مع صحابك</span></span></button>
+    <button type="button" class="menu-btn how-btn" data-menu="how"><span class="mi">❓</span><span><span class="mt">كيف تلعب</span><br /><span class="md">شرح سريع في 6 خطوات</span></span></button>
+    <button type="button" class="menu-btn set-btn" data-menu="settings"><span class="mi">⚙️</span><span><span class="mt">الإعدادات</span><br /><span class="md">الصعوبة والتحكم والمساعدات</span></span></button>
+    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi">📋</span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi">🎨</span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi">🏆</span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button><button type="button" class="menu-btn lb-btn" data-menu="leaderboard"><span class="mi">📊</span><span><span class="mt">المتصدرين</span><br /><span class="md">أحسن 10 لاعبين في العالم</span></span></button><button type="button" class="menu-btn ach-btn" data-menu="achievements"><span class="mi">🏅</span><span><span class="mt">الإنجازات</span><br /><span class="md">7 إنجازات ورتبة حسب نجومك</span></span></button><button type="button" class="menu-btn daily-btn" data-menu="daily"><span class="mi">🎁</span><span><span class="mt">المكافأة اليومية</span><br /><span class="md" id="dailyMenuDesc">استلم عملات كل يوم — سلسلة أيام متتالية</span></span></button><button type="button" class="menu-btn auth-btn" data-menu="auth"><span class="mi">👤</span><span><span class="mt" id="authMenuTitle">تسجيل الدخول</span> <span class="lb-rank" id="lbRankTag"></span><br /><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span></span></button>
    </div>
    <p class="menu-privacy"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>
    </div>
@@ -1301,31 +1300,31 @@
   </div><!-- /stage -->
   <div class="weapons" id="weapons" role="group" aria-label="الأسلحة">
   <button class="weapon on" data-weapon="pistol" type="button">
-   <div class="w-icon"></div>
+   <div class="w-icon">🔫</div>
    <div class="w-name">مسدس</div>
    <div class="w-desc">متوازن وسريع التصويب</div>
    <span class="w-key">1</span>
   </button>
   <button class="weapon" data-weapon="smg" type="button">
-   <div class="w-icon"></div>
+   <div class="w-icon">⚡</div>
    <div class="w-name">رشاش</div>
    <div class="w-desc">طلقات كتير بسرعة جنونية</div>
    <span class="w-key">2</span>
   </button>
   <button class="weapon" data-weapon="shotgun" type="button">
-   <div class="w-icon"></div>
+   <div class="w-icon">💥</div>
    <div class="w-name">شوتجن</div>
    <div class="w-desc">6 طلقات منتشرة — وحش من قريب</div>
    <span class="w-key">3</span>
   </button>
   <button class="weapon" data-weapon="sniper" type="button">
-   <div class="w-icon"></div>
+   <div class="w-icon">🔭</div>
    <div class="w-name">قناصة</div>
    <div class="w-desc">ضربة تقيلة وتخترق الأعداء</div>
    <span class="w-key">4</span>
   </button>
   <button class="weapon" data-weapon="launcher" type="button">
-   <div class="w-icon"></div>
+   <div class="w-icon">💣</div>
    <div class="w-name">قاذف قنابل</div>
    <div class="w-desc">انفجار بضرر منطقة — بطيء لكنه يمسح التجمعات</div>
    <span class="w-key">5</span>
@@ -1348,7 +1347,7 @@
    <b>اضرب:</b> صوّب بالماوس ودوس مطولاً — أو <span class="kbd">مسافة</span> لأقرب عدو · <b>بدّل السلاح:</b> <span class="kbd">1</span>–<span class="kbd">5</span> أو <span class="kbd">Q</span><br />
    <span id="p2Hints"><b> لاعب 2 — امشِ:</b> <span class="kbd">الأسهم ↑←↓→</span> · <b>اضرب:</b> <span class="kbd">Enter</span> أو <span class="kbd">,</span> أو <span class="kbd">.</span> (تصويب تلقائي على أقرب عدو) · <b>بدّل السلاح:</b> <span class="kbd">/</span> أو <span class="kbd">Shift أيمن</span></span>
   </div>
-  <button class="shoot-btn" id="shootBtn" type="button"> اضرب (1)</button><button class="dash-btn touch-only" id="dashBtn" type="button"> داش (1)</button><button class="dash-btn" id="bombBtn" type="button" style="background:#92400e"> قنبلة (B)</button>
+  <button class="shoot-btn" id="shootBtn" type="button">🔫 اضرب (1)</button><button class="dash-btn touch-only" id="dashBtn" type="button">💨 داش (1)</button><button class="dash-btn" id="bombBtn" type="button" style="background:#92400e">💣 قنبلة (B)</button>
   </div>
   <div class="move-bar p2bar" id="moveBar2" hidden aria-label="تحكم اللاعب 2 على الموبايل">
   <div class="dpad small" id="dpad2" role="group" aria-label="أزرار اتجاهات اللاعب 2">
@@ -1359,8 +1358,8 @@
    <button class="down" data-move2="down" aria-label="لاعب 2 لتحت">▼</button>
   </div>
   <div class="move-hints"><b> اللاعب 2 على الموبايل:</b> امشِ بالأزرار دي ودوس «اضرب (2)» — هيصوّب على أقرب عدو لوحده، و«بدّل سلاح (2)» بيقلّب بين الأسلحة الأربعة.</div>
-  <button class="shoot-btn" id="shootBtn2" type="button" style="background:#2563eb"> اضرب (2)</button>
-  <button class="weap-btn" id="weaponBtn2" type="button"> بدّل سلاح (2)</button>
+  <button class="shoot-btn" id="shootBtn2" type="button" style="background:#2563eb">🔫 اضرب (2)</button>
+  <button class="weap-btn" id="weaponBtn2" type="button">🔄 بدّل سلاح (2)</button>
   </div>
   </div>
 
@@ -1520,11 +1519,11 @@
   };
   var diff = DIFFS.normal, diffName = "normal";
   var WEAPONS = {
-   pistol: { name: "مسدس", rate: 200, dmg: 1, speed: 580, spread: 0.03, pellets: 1, life: 1.1, pierce: false, kick: 2 },
-   smg:  { name: "رشاش", rate: 88, dmg: 1, speed: 550, spread: 0.12, pellets: 1, life: 0.9, pierce: false, kick: 1 },
-   shotgun: { name: "شوتجن", rate: 760, dmg: 1, speed: 540, spread: 0.34, pellets: 6, life: 0.42, pierce: false, kick: 6 },
-   sniper: { name: "قناصة", rate: 950, dmg: 6, speed: 920, spread: 0.0, pellets: 1, life: 1.2, pierce: true, kick: 8 },
-   launcher: { name: "قاذف قنابل", rate: 1150, dmg: 3, speed: 380, spread: 0.02, pellets: 1, life: 1.6, pierce: false, kick: 7, aoe: 75, aoeDmg: 2 }
+   pistol: { name: "مسدس", icon: "🔫", rate: 200, dmg: 1, speed: 580, spread: 0.03, pellets: 1, life: 1.1, pierce: false, kick: 2 },
+   smg:  { name: "رشاش", icon: "⚡", rate: 88, dmg: 1, speed: 550, spread: 0.12, pellets: 1, life: 0.9, pierce: false, kick: 1 },
+   shotgun: { name: "شوتجن", icon: "💥", rate: 760, dmg: 1, speed: 540, spread: 0.34, pellets: 6, life: 0.42, pierce: false, kick: 6 },
+   sniper: { name: "قناصة", icon: "🔭", rate: 950, dmg: 6, speed: 920, spread: 0.0, pellets: 1, life: 1.2, pierce: true, kick: 8 },
+   launcher: { name: "قاذف قنابل", icon: "💣", rate: 1150, dmg: 3, speed: 380, spread: 0.02, pellets: 1, life: 1.6, pierce: false, kick: 7, aoe: 75, aoeDmg: 2 }
   };
   var WEAPON_ORDER = ["pistol", "smg", "shotgun", "sniper", "launcher"];
   var ENEMIES = {
@@ -1736,7 +1735,7 @@
    if(ahS) ahS.textContent = isDuo() ? (p.score + state.player2.score) : p.score;
    if(ahW) ahW.textContent = Math.max(1, state.wave);
    if(ahH) ahH.textContent = isDuo() ? (Math.max(0,Math.ceil(p.hp)) + " / " + Math.max(0,Math.ceil(state.player2.hp))) : Math.max(0, Math.ceil(p.hp));
-   if(ahWp) ahWp.textContent = WEAPONS[p.weapon].name;
+   if(ahWp) ahWp.textContent = WEAPONS[p.weapon].icon + " " + WEAPONS[p.weapon].name;
    killsEl.textContent = isDuo() ? (p.kills + state.player2.kills) : p.kills;
    comboEl.textContent = "×" + mult(p);
    comboEl.classList.toggle("hot", mult(p) >= 3);
@@ -1754,7 +1753,7 @@
     document.getElementById("p" + n + "HpFill").style.width = Math.max(0, pl.hp / pl.maxHp * 100) + "%";
     document.getElementById("p" + n + "HpBar").classList.toggle("low", pl.hp / pl.maxHp <= 0.3);
     document.getElementById("p" + n + "HpText").textContent = Math.max(0, Math.ceil(pl.hp));
-    document.getElementById("p" + n + "Weapon").textContent = WEAPONS[pl.weapon].name + (pl.shield>0 ? " +" : "");
+    document.getElementById("p" + n + "Weapon").textContent = WEAPONS[pl.weapon].icon + " " + WEAPONS[pl.weapon].name + (pl.shield>0 ? " +" : "");
     document.getElementById("p" + n + "Kills").textContent = pl.kills;
     document.getElementById("p" + n + "Combo").textContent = "×" + mult(pl);
     document.getElementById("p" + n + "Down").textContent = pl.alive ? "" : (pl.downed ? " — وقع! قرّب منه وأنقذه (" + Math.ceil(pl.downTimer) + ")" : " — وقع، هيرجع الموجة الجاية");
@@ -1776,7 +1775,7 @@
    var golden = type !== "boss" && state.wave >= 2 && Math.random() < 0.07;
    state.enemies.push({ id: (spawnEnemy._id = (spawnEnemy._id || 0) + 1), type: type, golden: golden, x: x, y: y, r: cfg.r, hp: hp, maxHp: hp, speed: cfg.speed * diff.speedMul * rand(0.9, 1.1) * (1 + (state.wave - 1) * 0.03) * (golden ? 1.35 : 1), dmg: cfg.dmg * diff.dmgMul, score: golden ? cfg.score * 5 : cfg.score, color: golden ? "#ffd23e" : cfg.color, dark: golden ? "#b8860b" : cfg.dark, atkTimer: 0, shootTimer: rand(1.2, 2.4), flash: 0, wob: rand(0, Math.PI * 2), lastHitBy: null, lastHitAt: -99, coopHits: 0, dashT: 0, dashCdE: rand(1.4, 2.4) });
    if (golden) floater(x, y - 24, "★ عدو ذهبي — نقاط ×5!", "#ffd23e");
-   if (type === "boss") { showWaveBanner(" الزعيم وصل! ركّز نارك عليه"); sfxWave(); }
+   if (type === "boss") { showWaveBanner("👹 الزعيم وصل! ركّز نارك عليه"); sfxWave(); }
    if (type === "splitter" && !spawnEnemy._splitSeen) { spawnEnemy._splitSeen = true; floater(x, y - 26, " المنقسم: بيتنقسم لاتنين لما يقع!", "#67e8f9"); }
    if (type === "dasher" && !spawnEnemy._dashSeen) { spawnEnemy._dashSeen = true; floater(x, y - 26, "⚡ الداشر: بينط عليك فجأة!", "#f9a8d4"); }
    if (type === "marksman" && !spawnEnemy._markSeen) { spawnEnemy._markSeen = true; floater(x, y - 26, "القنّاص: بيحافظ على مسافة بعيدة وبيضرب طلقات تقيلة — قرّب منه بسرعة!", "#c4b5fd"); }
@@ -1787,7 +1786,7 @@
    allPlayers().forEach(function (pl) { if (!pl.alive) { pl.alive = true; pl.downed = false; pl.reviveProgress = 0; pl.hp = 50; var s = arenaSize(); pl.x = s.w / 2 + (pl.num === 2 ? 60 : -60); pl.y = s.h / 2 + 40; } });
    var base = Math.round((4 + n * 3) * (diff === DIFFS.easy ? 0.8 : diff === DIFFS.hard ? 1.25 : 1));
    state.spawnQueue = isDuo() ? Math.round(base * 1.35) : base; state.waveTotal = state.spawnQueue;
-   state.spawnTimer = 0.4; showWaveBanner(" الموجة " + n); sfxWave(); missionProgress("wave", n, true); updateHUD();
+   state.spawnTimer = 0.4; showWaveBanner("🌊 الموجة " + n); sfxWave(); missionProgress("wave", n, true); updateHUD();
   }
   function burst(x, y, color, n, speed) { if (state.quality==="low") n = Math.ceil(n*0.45); for (var i = 0; i < n; i++) { var a = rand(0, Math.PI * 2), s = rand(speed * 0.3, speed); state.particles.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(0.25, 0.55), t: 0, color: color, r: rand(2, 4.5) }); } }
   function floater(x, y, txt, color) { state.floaters.push({ x: x, y: y, txt: txt, color: color || "#ffd23e", t: 0 }); }
@@ -1808,13 +1807,13 @@
    p.score += pts;
    if (p === state.player) { if (e.type === "boss") achUnlock("boss"); if (p.bestCombo >= 5) achUnlock("combo5"); if (p.score >= 10000) achUnlock("score10k"); }
    if (e.type === "splitter") { spawnEnemy("runner", e.x - 18, e.y); spawnEnemy("runner", e.x + 18, e.y); floater(e.x, e.y - e.r - 4, " انقسم!", "#67e8f9"); }
-   if (e.type === "boss") { burst(e.x, e.y, "#ffd23e", 46, 320); showWaveBanner(" الزعيم وقع! +" + pts); buzz(120); }
+   if (e.type === "boss") { burst(e.x, e.y, "#ffd23e", 46, 320); showWaveBanner("👹 الزعيم وقع! +" + pts); buzz(120); }
    checkChallenge(); addKillFeed(p, e, pts); if (p === state.player) { missionProgress("kills", 1); if (e.golden) missionProgress("golden", 1); if (e.type === "boss") missionProgress("boss", 1); missionProgress("scoreRun", p.score, true); } floater(e.x, e.y - e.r - 4, "+" + pts, p.num === 2 ? "#93c5fd" : "#ffd23e"); burst(e.x, e.y, e.color, e.type === "tank" ? 22 : 12, 170); sfxDie();
    var roll = Math.random(); if (roll < 0.14) state.pickups.push({ x: e.x, y: e.y, kind: "hp", r: 13, t: 0 }); else if (roll < 0.22) state.pickups.push({ x: e.x, y: e.y, kind: "rapid", r: 13, t: 0 }); else if (roll < 0.28) state.pickups.push({ x: e.x, y: e.y, kind: "shield", r: 13, t: 0 }); else if (roll < 0.34) state.pickups.push({ x: e.x, y: e.y, kind: "bomb", r: 13, t: 0 }); updateHUD();
   }
   function hurtPlayer(p, dmg) {
    if (!p.alive || p.hurtTimer > 0) return; if (p.shield > 0) { p.shield--; p.hurtTimer = 0.6; floater(p.x, p.y - 30, " الدرع صد الضربة!", "#93c5fd"); burst(p.x, p.y, "#93c5fd", 10, 150); sfxPickup(); updateHUD(); return; } p.hurtTimer = 0.45; p.hp -= dmg; buzz(60); p.combo = 0; p.streak = 0; p.comboTimer = 0; sfxHurt(); arena.classList.remove("hurt"); void arena.offsetWidth; arena.classList.add("hurt"); burst(p.x, p.y, "#d92c2c", 8, 140);
-   if (p.hp <= 0) { p.hp = 0; p.alive = false; if (p === state.player) state.diedThisRun = true; p.firing = false; p.spaceFire = false; burst(p.x, p.y, p.num === 2 ? "#2563eb" : "#e2481d", 24, 210); if (isMulti() && alivePlayers().length > 0) { p.downed = true; p.downTimer = 12; p.reviveProgress = 0; floater(p.x, p.y - 30, " " + playerLabel(p) + " وقع — صاحبه ينقذه!", "#ff8a8a"); showWaveBanner(" " + playerLabel(p) + " وقع! قرّب منه 3 ثواني للإنقاذ"); netEvent({kind:"banner", txt:" " + playerLabel(p) + " وقع! قرّب منه 3 ثواني للإنقاذ"}); } else floater(p.x, p.y - 30, p.num === 2 ? " اللاعب 2 وقع!" : " اللاعب 1 وقع!", "#ff8a8a"); if (alivePlayers().length === 0) { updateHUD(); endGame(); return; } }
+   if (p.hp <= 0) { p.hp = 0; p.alive = false; if (p === state.player) state.diedThisRun = true; p.firing = false; p.spaceFire = false; burst(p.x, p.y, p.num === 2 ? "#2563eb" : "#e2481d", 24, 210); if (isMulti() && alivePlayers().length > 0) { p.downed = true; p.downTimer = 12; p.reviveProgress = 0; floater(p.x, p.y - 30, "🆘 " + playerLabel(p) + " وقع — صاحبه ينقذه!", "#ff8a8a"); showWaveBanner("🆘 " + playerLabel(p) + " وقع! قرّب منه 3 ثواني للإنقاذ"); netEvent({kind:"banner", txt:"🆘 " + playerLabel(p) + " وقع! قرّب منه 3 ثواني للإنقاذ"}); } else floater(p.x, p.y - 30, p.num === 2 ? "🆘 اللاعب 2 وقع!" : "🆘 اللاعب 1 وقع!", "#ff8a8a"); if (alivePlayers().length === 0) { updateHUD(); endGame(); return; } }
    updateHUD();
   }
   function dirFor(p, name) {
@@ -1860,7 +1859,7 @@
    var mate = isOnline() ? (alivePlayers().filter(function (q) { return q !== pl; }).sort(function (a, b) { return Math.hypot(a.x - pl.x, a.y - pl.y) - Math.hypot(b.x - pl.x, b.y - pl.y); })[0] || state.player) : (pl.num === 1 ? state.player2 : state.player);
    if (mate.alive && Math.hypot(mate.x - pl.x, mate.y - pl.y) < 82) {
     pl.reviveProgress += dt;
-    if (pl.reviveProgress >= 3) { pl.downed = false; pl.alive = true; pl.hp = 50; pl.hurtTimer = 1; mate.score += 100; floater(pl.x, pl.y - 34, " اتنقذ! +100 لصاحبه", "#7be3a8"); showWaveBanner(" " + playerLabel(pl) + " رجع للمعركة!"); if (mate === state.player) missionProgress("revive", 1); sfxPickup(); updateHUD(); return; }
+    if (pl.reviveProgress >= 3) { pl.downed = false; pl.alive = true; pl.hp = 50; pl.hurtTimer = 1; mate.score += 100; floater(pl.x, pl.y - 34, "❤ اتنقذ! +100 لصاحبه", "#7be3a8"); showWaveBanner("❤ " + playerLabel(pl) + " رجع للمعركة!"); if (mate === state.player) missionProgress("revive", 1); sfxPickup(); updateHUD(); return; }
    } else pl.reviveProgress = Math.max(0, pl.reviveProgress - dt * 0.6);
    if (pl.downTimer <= 0 && pl.downed) { pl.downed = false; floater(pl.x, pl.y - 30, "⏰ هيرجع مع الموجة الجاية", "#ff8a8a"); updateHUD(); }
    });
@@ -1917,7 +1916,7 @@
   }
   function draw() {
    var size = arenaSize(); ctx.clearRect(0, 0, size.w, size.h); mapDrawObstacles(size);
-   for (var i = 0; i < state.pickups.length; i++) { var pk = state.pickups[i]; var bob = Math.sin(pk.t * 5) * 3; ctx.beginPath(); ctx.arc(pk.x, pk.y + bob, pk.r, 0, Math.PI * 2); ctx.fillStyle = pk.kind === "hp" ? "rgba(46,158,91,.25)" : pk.kind === "shield" ? "rgba(37,99,235,.25)" : pk.kind === "bomb" ? "rgba(146,64,14,.35)" : "rgba(245,166,35,.25)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = pk.kind === "hp" ? "#2e9e5b" : pk.kind === "shield" ? "#2563eb" : pk.kind === "bomb" ? "#ffd23e" : "#f5a623"; ctx.stroke(); ctx.font = "15px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(pk.kind === "hp" ? "❤" : pk.kind === "shield" ? "" : pk.kind === "bomb" ? "" : "⚡", pk.x, pk.y + bob + 1); }
+   for (var i = 0; i < state.pickups.length; i++) { var pk = state.pickups[i]; var bob = Math.sin(pk.t * 5) * 3; ctx.beginPath(); ctx.arc(pk.x, pk.y + bob, pk.r, 0, Math.PI * 2); ctx.fillStyle = pk.kind === "hp" ? "rgba(46,158,91,.25)" : pk.kind === "shield" ? "rgba(37,99,235,.25)" : pk.kind === "bomb" ? "rgba(146,64,14,.35)" : "rgba(245,166,35,.25)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = pk.kind === "hp" ? "#2e9e5b" : pk.kind === "shield" ? "#2563eb" : pk.kind === "bomb" ? "#ffd23e" : "#f5a623"; ctx.stroke(); ctx.font = "15px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(pk.kind === "hp" ? "❤" : pk.kind === "shield" ? "🛡️" : pk.kind === "bomb" ? "💣" : "⚡", pk.x, pk.y + bob + 1); }
    for (var eb = 0; eb < state.ebullets.length; eb++) { var ep = state.ebullets[eb]; ctx.beginPath(); ctx.arc(ep.x, ep.y, ep.r, 0, Math.PI * 2); ctx.fillStyle = "#7be3a8"; ctx.fill(); ctx.beginPath(); ctx.arc(ep.x, ep.y, ep.r + 3, 0, Math.PI * 2); ctx.strokeStyle = "rgba(123,227,168,.4)"; ctx.lineWidth = 2; ctx.stroke(); }
    var anchor = state.player.alive ? state.player : (state.player2.alive ? state.player2 : state.player);
    for (var j = 0; j < state.enemies.length; j++) {
@@ -1929,12 +1928,12 @@
    ctx.beginPath(); ctx.arc(e.x + ex + Math.cos(ea + Math.PI / 2) * eyeOff * 0.55, e.y + wobble * 0.3 + ey + Math.sin(ea + Math.PI / 2) * eyeOff * 0.55, eyeR + 1.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#14161a";
    ctx.beginPath(); ctx.arc(e.x + ex * 1.5 - Math.cos(ea + Math.PI / 2) * eyeOff * 0.55, e.y + wobble * 0.3 + ey * 1.5 - Math.sin(ea + Math.PI / 2) * eyeOff * 0.55, eyeR * 0.55, 0, Math.PI * 2); ctx.fill();
    ctx.beginPath(); ctx.arc(e.x + ex * 1.5 + Math.cos(ea + Math.PI / 2) * eyeOff * 0.55, e.y + wobble * 0.3 + ey * 1.5 + Math.sin(ea + Math.PI / 2) * eyeOff * 0.55, eyeR * 0.55, 0, Math.PI * 2); ctx.fill();
-   if (e.golden) { ctx.beginPath(); ctx.arc(e.x, e.y + wobble * 0.3, e.r + 6 + Math.sin(e.wob * 2) * 2, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,210,62,.9)"; ctx.lineWidth = 3; ctx.stroke(); ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("★", e.x, e.y - e.r - 20); }
+   if (e.golden) { ctx.beginPath(); ctx.arc(e.x, e.y + wobble * 0.3, e.r + 6 + Math.sin(e.wob * 2) * 2, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,210,62,.9)"; ctx.lineWidth = 3; ctx.stroke(); ctx.font = "15px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🌟", e.x, e.y - e.r - 20); }
    if (e.type === "tank") { ctx.beginPath(); ctx.arc(e.x, e.y + wobble * 0.3, e.r * 0.62, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 3; ctx.stroke(); }
-   if (e.type === "splitter") { ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("", e.x, e.y - e.r - 18); }
+   if (e.type === "splitter") { ctx.font = "15px sans-serif"; ctx.textAlign = "center"; ctx.fillText("✂️", e.x, e.y - e.r - 18); }
    if (e.type === "dasher") { ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("⚡", e.x, e.y - e.r - 18); }
    if (e.type === "marksman") { ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(tp.x, tp.y); ctx.strokeStyle = e.shootTimer < 1 ? "rgba(196,181,253,.55)" : "rgba(196,181,253,.14)"; ctx.lineWidth = 1.5; ctx.stroke(); ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText("◎", e.x, e.y - e.r - 18); }
-   if (e.type === "boss") { ctx.font = "24px sans-serif"; ctx.textAlign = "center"; ctx.fillText("", e.x, e.y - e.r - 26); ctx.beginPath(); ctx.arc(e.x, e.y + wobble * 0.3, e.r * 0.7, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,210,62,.5)"; ctx.lineWidth = 3; ctx.stroke(); }
+   if (e.type === "boss") { ctx.font = "24px sans-serif"; ctx.textAlign = "center"; ctx.fillText("👹", e.x, e.y - e.r - 26); ctx.beginPath(); ctx.arc(e.x, e.y + wobble * 0.3, e.r * 0.7, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,210,62,.5)"; ctx.lineWidth = 3; ctx.stroke(); }
    if (e.hp < e.maxHp) { var bw = e.r * 2; ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(e.x - bw / 2, e.y - e.r - 11, bw, 5); ctx.fillStyle = "#d92c2c"; ctx.fillRect(e.x - bw / 2, e.y - e.r - 11, bw * Math.max(0, e.hp / e.maxHp), 5); }
    }
    for (var b = 0; b < state.bullets.length; b++) { var bl = state.bullets[b]; ctx.beginPath(); ctx.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2); ctx.fillStyle = bl.aoe ? "#f97316" : (bl.owner && gunSkinColor(bl.owner.gunSkin)) || (bl.owner && bl.owner.color ? bl.owner.color : "#ffd23e"); ctx.fill(); if (bl.aoe) { ctx.beginPath(); ctx.arc(bl.x, bl.y, bl.r + 3, 0, Math.PI * 2); ctx.strokeStyle = "rgba(249,115,22,.5)"; ctx.lineWidth = 2; ctx.stroke(); } }
@@ -1971,10 +1970,10 @@
    if (state.runType === "level") {
    var cfg = LEVELS[state.level - 1];
    state.wave = state.level; state.spawnQueue = cfg.total; state.waveTotal = cfg.total + (cfg.boss ? 1 : 0); state.spawnTimer = 0.5;
-   showWaveBanner(" المستوى " + state.level + ": " + cfg.name); sfxWave();
+   showWaveBanner("🗺️ المستوى " + state.level + ": " + cfg.name); sfxWave();
    } else {
-   if (state.runType === "versus") { newChallenge(0); showWaveBanner(" الماتش بدأ — مين هيكسب؟"); }
-   if (state.runType === "online") showWaveBanner(" ماتش الغرفة بدأ — مين الـ MVP؟");
+   if (state.runType === "versus") { newChallenge(0); showWaveBanner("⚔️ الماتش بدأ — مين هيكسب؟"); }
+   if (state.runType === "online") showWaveBanner("⚔️ ماتش الغرفة بدأ — مين الـ MVP؟");
    startWave(1);
    }
    updateHUD(); draw(); state.lastTs = performance.now(); cancelAnimationFrame(state.raf); state.raf = requestAnimationFrame(loop);
@@ -2415,10 +2414,10 @@
    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3000);
   }
   function addKillFeed(p, e, pts) {
-   var en = e.golden ? "★ العدو الذهبي" : (ENEMY_NAMES[e.type] || "عدو");
-   pushFeedText(" " + playerLabel(p) + " قضى على " + en + " +" + pts);
+   var en = e.golden ? "🌟 العدو الذهبي" : (ENEMY_NAMES[e.type] || "عدو");
+   pushFeedText("💀 " + playerLabel(p) + " قضى على " + en + " +" + pts);
    var sz = arenaSize();
-   netEvent({ kind: "feed", txt: " " + playerLabel(p) + " قضى على " + en + " +" + pts });
+   netEvent({ kind: "feed", txt: "💀 " + playerLabel(p) + " قضى على " + en + " +" + pts });
    netEvent({ kind: "burst", x: sz.w ? e.x / sz.w : 0.5, y: sz.h ? e.y / sz.h : 0.5, color: e.color });
   }
   function showStreakTag(txt) {
@@ -2432,7 +2431,7 @@
    var title = STREAK_TITLES[p.streak];
    if (!title) return;
    var txt = title + " " + playerLabel(p) + " — " + p.streak + " قتلات ورا بعض من غير ما يتضرب";
-   if (p === state.player) { showStreakTag(title + " ×" + p.streak); tone(880, 0.14, "square", 0.1); setTimeout(function () { tone(1180, 0.16, "square", 0.1); }, 110); }
+   if (p === state.player) { showStreakTag("🔥 " + title + " ×" + p.streak); tone(880, 0.14, "square", 0.1); setTimeout(function () { tone(1180, 0.16, "square", 0.1); }, 110); }
    pushFeedText(" " + playerLabel(p) + " " + title + " ×" + p.streak);
    netEvent({ kind: "streak", slot: p.slot || p.num, txt: txt });
    netEvent({ kind: "feed", txt: " " + playerLabel(p) + " " + title + " ×" + p.streak });
@@ -2490,21 +2489,21 @@
   }
   /* Skins */
   var SKINS = [
-   { id: "default", name: "الأصلي", hat: "", color: null, cost: 0, stars: 0 },
-   { id: "blue", name: "الأزرق", hat: "", color: "#2563eb", cost: 150, stars: 0 },
-   { id: "orange", name: "الناري", hat: "", color: "#ea580c", cost: 200, stars: 0 },
-   { id: "pink", name: "الوردي", hat: "", color: "#db2777", cost: 250, stars: 0 },
-   { id: "ninja", name: "النينجا", hat: "", color: "#1f2937", cost: 400, stars: 0 },
-   { id: "robot", name: "الروبوت", hat: "", color: "#0e7490", cost: 500, stars: 0 },
-   { id: "gold", name: "الذهبي", hat: "", color: "#b8860b", cost: 0, stars: 10 },
-   { id: "king", name: "الملك", hat: "", color: "#7f1d1d", cost: 0, stars: 20 }
+   { id: "default", name: "الأصلي", hat: "🧑", color: null, cost: 0, stars: 0 },
+   { id: "blue", name: "الأزرق", hat: "💧", color: "#2563eb", cost: 150, stars: 0 },
+   { id: "orange", name: "الناري", hat: "🔥", color: "#ea580c", cost: 200, stars: 0 },
+   { id: "pink", name: "الوردي", hat: "🌸", color: "#db2777", cost: 250, stars: 0 },
+   { id: "ninja", name: "النينجا", hat: "🥷", color: "#1f2937", cost: 400, stars: 0 },
+   { id: "robot", name: "الروبوت", hat: "🤖", color: "#0e7490", cost: 500, stars: 0 },
+   { id: "gold", name: "الذهبي", hat: "✨", color: "#b8860b", cost: 0, stars: 10 },
+   { id: "king", name: "الملك", hat: "👑", color: "#7f1d1d", cost: 0, stars: 20 }
   ];
   var GUN_SKINS = [
-   { id: "default", name: "الأصلي", icon: "◆", color: null, cost: 0, stars: 0 },
-   { id: "fire", name: "نارية", icon: "◆", color: "#ff6b35", cost: 150, stars: 0 },
-   { id: "ice", name: "ثلجية", icon: "◆", color: "#38bdf8", cost: 200, stars: 0 },
-   { id: "neon", name: "نيون", icon: "◆", color: "#22ff88", cost: 300, stars: 0 },
-   { id: "goldgun", name: "ذهبية", icon: "◆", color: "#ffd23e", cost: 0, stars: 15 }
+   { id: "default", name: "الأصلي", icon: "🔫", color: null, cost: 0, stars: 0 },
+   { id: "fire", name: "نارية", icon: "🔥", color: "#ff6b35", cost: 150, stars: 0 },
+   { id: "ice", name: "ثلجية", icon: "❄️", color: "#38bdf8", cost: 200, stars: 0 },
+   { id: "neon", name: "نيون", icon: "⚡", color: "#22ff88", cost: 300, stars: 0 },
+   { id: "goldgun", name: "ذهبية", icon: "🥇", color: "#ffd23e", cost: 0, stars: 15 }
   ];
   function findSkin(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return SKINS[0]; }
   function findGunSkin(id) { for (var i = 0; i < GUN_SKINS.length; i++) if (GUN_SKINS[i].id === id) return GUN_SKINS[i]; return GUN_SKINS[0]; }
