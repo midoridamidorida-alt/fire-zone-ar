@@ -562,9 +562,6 @@
   button{touch-action:manipulation}
   .btn-play{width:min(340px,88vw);min-height:68px;font-size:1.55rem;padding:16px 40px;border-radius:18px;animation:playPulse 1.6s ease-in-out infinite}
   @keyframes playPulse{0%,100%{box-shadow:0 8px 20px rgba(226,72,29,.4)}50%{box-shadow:0 8px 34px rgba(226,72,29,.75)}}
-  .auto-fire-btn{position:absolute;left:12px;top:92px;z-index:8;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(16,17,20,.82);color:#fff;font-weight:900;padding:10px 16px;cursor:pointer;font-size:.88rem;min-height:44px;display:inline-flex;align-items:center;gap:6px}
-  .auto-fire-btn.on{background:#2e9e5b;border-color:#2e9e5b}
-  .auto-fire-btn:active{transform:scale(.95)}
   /* Small portrait hint (never forces rotation, never covers the controls) */
   .rotate-hint{inset:auto;left:12px;right:auto;bottom:auto;top:144px;transform:none;width:max-content;max-width:calc(100% - 24px);padding:4px 5px 4px 10px;border-radius:999px;font-size:.74rem;gap:5px;white-space:nowrap}
   body:not(.in-game) .rotate-hint{display:none!important}
@@ -634,7 +631,7 @@
   .hint-pill{position:absolute;left:50%;bottom:170px;transform:translateX(-50%);z-index:7;background:#ffd23e;color:#14161a;font-weight:900;font-size:.92rem;padding:8px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
   .hint-pill.show{opacity:1}
   @media(max-width:700px){.hint-pill{bottom:auto;top:178px;font-size:.82rem}.objective-pill{font-size:.78rem;top:140px}}
-  body:not(.in-game) .arena-fs-btn,body:not(.in-game) .auto-fire-btn{display:none!important}
+  body:not(.in-game) .arena-fs-btn{display:none!important}
   .menu-btn.rec-btn{grid-column:1/-1;min-height:64px}
   .level-card div{text-align:right}
   .menu-overlay{justify-content:flex-start;overflow-y:auto;background:radial-gradient(circle at 50% -10%,rgba(226,72,29,.35),transparent 55%),rgba(12,13,16,.93);padding:22px 18px 26px}
@@ -787,6 +784,36 @@
   .chat-panel{left:10px;transform:none;bottom:248px;width:min(340px,92vw)}
   .objective-pill{top:auto;bottom:150px;left:12px;transform:none;max-width:54vw}
   }
+
+  /* ===== Direct-to-game: link opens straight into the game — no outer chrome ===== */
+  .page-head,.device-bar,.stage-bar{display:none!important}
+  .wrap{padding:0!important;max-width:100%!important}
+  .hud,.wave-progress,.healthbar,.players-hud,.weapons{display:none!important}
+  .arena{height:100dvh!important;min-height:0!important;border-radius:0!important}
+  .wave-banner{top:48px}
+  .objective-pill{top:88px}
+  @media (orientation:landscape) and (max-height:560px){ .objective-pill{top:auto;bottom:150px;left:12px;transform:none;max-width:54vw} }
+  /* Compact in-arena HUD (score / wave / health / weapon) — lives inside the game view */
+  .arena-hud{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;display:none;gap:6px;pointer-events:none;max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:center}
+  body.in-game .arena-hud{display:flex}
+  .arena-hud span{background:rgba(16,17,20,.78);color:#fff;font-weight:900;font-size:.82rem;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+  .arena-hud span b{color:#ffd23e}
+  @media(max-width:700px){ .arena-hud span{font-size:.7rem;padding:3px 8px} .arena-hud .ah-weapon{display:none} }
+  /* Auth + info box in Settings */
+  .menu-btn.auth-btn{grid-column:1/-1;min-height:64px}
+  .menu-btn.auth-btn .mi{background:#23262e}
+  .auth-field{display:block;text-align:right;margin-bottom:10px}
+  .auth-field span{display:block;font-weight:900;font-size:.88rem;margin-bottom:4px;color:#cfc8ba}
+  .auth-field input{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#101216;color:#fff;font-family:inherit;font-weight:800;font-size:1rem}
+  .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  .auth-tabs .btn{margin:0}
+  .auth-google{width:100%;background:#fff!important;color:#14161a!important;margin-bottom:8px}
+  .auth-ghost{width:100%;background:rgba(255,255,255,.1)!important;color:#fff!important;margin-bottom:8px}
+  .auth-msg{min-height:1.5em;font-weight:800;color:#ffb4a2;margin:6px 0}
+  .auth-user{font-weight:900;color:#7be3a8;margin:6px 0}
+  .info-box{margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;text-align:right}
+  .info-box h3{margin:0 0 6px;font-size:1rem;font-weight:900}
+  .info-box p{margin:0;color:#cfc8ba;font-weight:700;font-size:.88rem;line-height:1.9}
  </style>
  </head>
  <body>
@@ -825,7 +852,7 @@
   <div class="stage" id="stage">
   <div class="arena" id="arena" tabindex="0" aria-label="ساحة القتال — اتحرك بـ WASD أو الأسهم وصوّب بالماوس">
   <canvas id="game"></canvas>
-  <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="hud-btn" id="mapToggleBtn" type="button" title="إظهار / إخفاء الخريطة"> خريطة</button><button class="hud-btn" id="hudToggleBtn" type="button" title="إخفاء كل الواجهة لرؤية أوضح"> إخفاء الواجهة</button><button class="auto-fire-btn" id="autoFireBtn" type="button" aria-pressed="false" title="الضرب التلقائي: بيضرب لوحده لما عدو يدخل المرمى"> ضرب تلقائي: مقفول</button><div class="bomb-pill" id="bombPill" hidden> قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div>
+  <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="hud-btn" id="mapToggleBtn" type="button" title="إظهار / إخفاء الخريطة"> خريطة</button><button class="hud-btn" id="hudToggleBtn" type="button" title="إخفاء كل الواجهة لرؤية أوضح"> إخفاء الواجهة</button><div class="bomb-pill" id="bombPill" hidden> قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div><div class="arena-hud" id="arenaHud"><span>النقاط <b id="ahScore">0</b></span><span>الموجة <b id="ahWave">1</b></span><span>الصحة <b id="ahHp">100</b></span><span class="ah-weapon">السلاح <b id="ahWeapon">مسدس</b></span></div>
   <div class="edit-banner" id="editBanner"> وضع التعديل: اسحب أي جويستيك أو زر لمكانه الجديد، وبعدين دوس هنا للحفظ</div>
   <div class="mobile-controls" id="mobileControls" aria-label="تحكم اللمس داخل ساحة اللعب — التحكم شمال والأوامر يمين">
    <span class="side-cap left-cap">◀ التحكم — شمال</span><span class="side-cap right-cap">الأوامر — يمين ▶</span>
@@ -860,7 +887,7 @@
     <button type="button" class="menu-btn duo-btn" data-menu="duo"><span class="mi">2P</span><span><span class="mt">العب مع صحابك</span><br /><span class="md">على نفس الجهاز أو غرف أونلاين بكود مع صحابك</span></span></button>
     <button type="button" class="menu-btn how-btn" data-menu="how"><span class="mi">؟</span><span><span class="mt">كيف تلعب</span><br /><span class="md">شرح سريع في 6 خطوات</span></span></button>
     <button type="button" class="menu-btn set-btn" data-menu="settings"><span class="mi">⚙</span><span><span class="mt">الإعدادات</span><br /><span class="md">الصعوبة والتحكم والمساعدات</span></span></button>
-    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi">✓</span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi">◐</span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi">★</span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button>
+    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi">✓</span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi">◐</span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi">★</span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button><button type="button" class="menu-btn auth-btn" data-menu="auth"><span class="mi">◆</span><span><span class="mt" id="authMenuTitle">تسجيل الدخول</span><br /><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span></span></button>
    </div>
    </div>
   </div>
@@ -895,7 +922,7 @@
    <p class="sub-desc">6 خطوات وتبقى جاهز للساحة.</p>
    <div class="how-steps">
     <div class="how-step"><span class="hi">1</span><div><h3>اتحرك</h3><p>على الموبايل بالجويستيك الشمال، وعلى الكمبيوتر بـ WASD وShift للجري. متقفش مكانك والأعداء بيحاصروك.</p></div></div>
-    <div class="how-step"><span class="hi">2</span><div><h3>اضرب</h3><p>الضرب التلقائي ومساعدة التصويب شغالين على الموبايل — حرّك بس. أو صوّب بالجويستيك اليمين / الماوس ودوس.</p></div></div>
+    <div class="how-step"><span class="hi">2</span><div><h3>اضرب</h3><p>مساعدة التصويب شغالة على الموبايل — صوّب بالجويستيك اليمين ودوس «اضرب»، أو بالماوس على الكمبيوتر.</p></div></div>
     <div class="how-step"><span class="hi">3</span><div><h3>بدّل سلاحك</h3><p>مسدس ورشاش وشوتجن وقناصة — زر «سلاح» على الموبايل أو مفاتيح 1–4 وQ. الشوتجن وحش من قريب، والقناصة للمدرّع والزعيم.</p></div></div>
     <div class="how-step"><span class="hi">4</span><div><h3>القنبلة والداش</h3><p>القنبلة بتمسح كل عدو حواليك لما تتحاصر، والداش بينطّ بيك بعيد عن الضربة. بتاخد قنبلة زيادة كل موجة.</p></div></div>
     <div class="how-step"><span class="hi">★</span><div><h3>العدو الذهبي</h3><p>سريع ونقاطه ×5 — خلّص عليه أول ما تشوفه. واجمع اللي بيقع من الأعداء: ❤ علاج و⚡ نار سريعة و درع.</p></div></div>
@@ -912,11 +939,11 @@
    <div class="menu-set-list">
     <button type="button" id="msDiff"><span> مستوى الصعوبة</span><b>متوسط</b></button>
     <button type="button" id="msControl"><span> طريقة التحكم</span><b>جويستيك</b></button>
-    <button type="button" id="msAuto"><span> الضرب التلقائي</span><b>مقفول</b></button>
     <button type="button" id="msAim"><span> مساعدة التصويب</span><b>شغالة</b></button>
     <button type="button" id="msSound"><span> الصوت</span><b>شغال</b></button>
     <button type="button" id="msCustomize"><span> تخصيص أماكن الزراير</span><b>اسحب وحطها مكانك</b></button>
    </div>
+   <div class="info-box"><h3>معلومات</h3><p id="settingsInfo">جاري التعرف على جهازك…</p></div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -948,6 +975,26 @@
    <div class="skin-grid" id="skinGrid"></div>
    <h3 style="margin:16px 0 8px;font-weight:900"> لون السلاح والطلقات</h3>
    <div class="skin-grid" id="gunSkinGrid"></div>
+   <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
+   </div>
+  </div>
+
+
+  <div class="overlay menu-overlay" id="authOverlay" hidden>
+   <div class="sub-panel">
+   <h2>تسجيل الدخول</h2>
+   <p class="sub-desc">سجّل دخولك عشان تقدّمك يتحفظ على حسابك ومتبدأش من الأول. تقدر تدخل بإيميل، أو باسم لاعب، أو كضيف.</p>
+   <div class="auth-box">
+    <label class="auth-field"><span>اسم اللاعب</span><input id="authName" maxlength="20" placeholder="مثلاً: مانا" autocomplete="off" /></label>
+    <label class="auth-field"><span>الإيميل (أو سيبه فاضي لو هتدخل باسم لاعب)</span><input id="authEmail" type="email" placeholder="name@email.com" autocomplete="email" /></label>
+    <label class="auth-field"><span>كلمة السر</span><input id="authPass" type="password" placeholder="6 حروف على الأقل" autocomplete="current-password" /></label>
+    <div class="auth-tabs"><button type="button" class="btn" id="authSignIn">دخول</button><button type="button" class="btn" id="authSignUp">إنشاء حساب</button></div>
+    <button type="button" class="btn auth-google" id="authGoogle">دخول بجوجل</button>
+    <button type="button" class="btn auth-ghost" id="authGuest">العب كضيف (من غير حساب)</button>
+    <button type="button" class="btn auth-ghost" id="authLogout" hidden>تسجيل الخروج</button>
+    <p class="auth-msg" id="authMsg"></p>
+    <p class="auth-user" id="authUser" hidden></p>
+   </div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -1073,7 +1120,6 @@
     <div class="lbl2"> مساعدات اللعب</div>
     <div class="toggles">
     <button type="button" id="pauseAimBtn" class="on"> مساعدة التصويب: شغالة</button>
-    <button type="button" id="pauseAutoBtn"> الضرب التلقائي: مقفول</button>
     <button type="button" id="pauseVibBtn" class="on"> الاهتزاز: شغال</button>
     <button type="button" id="pauseSoundBtn"> الصوت: شغال</button>
     <button type="button" id="pauseQualityBtn"> الرسوم: عالية</button>
@@ -1177,7 +1223,6 @@
    <label class="set-row"><span>جودة الرسوم</span><select id="setQuality"><option value="auto">تلقائي (حسب الجهاز)</option><option value="high">عالية</option><option value="low">خفيفة — أسرع على الموبايلات الضعيفة</option></select></label>
    <label class="set-row"><span>حجم أزرار اللمس</span><select id="setPadSize"><option value="normal">عادي</option><option value="large">كبير</option></select></label>
    <label class="set-row"><span>مساعدة التصويب (موبايل)</span><select id="setAimAssist"><option value="on">شغالة — تصويب تلقائي</option><option value="off">مقفولة — لمس حر</option></select></label>
-   <label class="set-row"><span>الضرب التلقائي (موبايل — لعب بصوباع واحد)</span><select id="setAutoFire"><option value="on">شغال — يضرب لوحده لما الهدف في المرمى</option><option value="off">مقفول — اضرب بنفسك</option></select></label>
    <label class="set-row"><span>الاهتزاز عند الإصابة</span><select id="setVibrate"><option value="on">شغال</option><option value="off">مقفول</option></select></label>
    <label class="set-row"><span>الجويستيك وأزرار اللمس فوق الساحة</span><select id="setJoystick"><option value="on">ظاهرة</option><option value="off">مخفية — أزرار تحت بس</option></select></label>
    <label class="set-row"><span>طريقة التحكم (أو من ⚙ الإعدادات بعد الإيقاف ⏸)</span><select id="setControlMode"><option value="joystick"> جويستيك</option><option value="buttons"> زراير اتجاهات بدل الجويستيك</option><option value="hybrid"> الاتنين مع بعض</option></select></label>
@@ -1204,7 +1249,7 @@
   <details class="howto">
   <summary>؟ إزاي تلعب؟ — الشرح الكامل (دوس للفتح)</summary>
   <ul>
-   <li><b> على الموبايل — ضغطة واحدة وابدأ:</b> اللعبة بتتعرف على موبايلك وبتفتح على <b>القائمة الرئيسية</b>، وضغطة واحدة على «العب منفرد» بتبدأ الجولة فوراً بأفضل إعدادات للموبايل: <b>مساعدة التصويب والضرب التلقائي شغالين</b> (الضرب التلقائي بيضرب لوحده لما عدو يدخل المرمى، فتقدر تلعب بصوباع واحد على جويستيك الحركة بس — وتقدر تقفله وتفتحه من زرار جوه الساحة أو من إعدادات الإيقاف). الشاشة <b>مش هتطفي</b> طول الجولة، واللعبة شغالة <b>بالطولي والعرضي</b> (العرضي أفضل بس مش إجباري)، وملف واحد خفيف بيفتح بسرعة على نت ضعيف، واللعب المنفرد والمستويات بيشتغلوا أوفلاين بعد أول تحميل (الغرف الأونلاين بس بتحمّل مكتبتها عند دخولها ومحتاجة نت).</li>
+   <li><b> على الموبايل — ضغطة واحدة وابدأ:</b> اللعبة بتتعرف على موبايلك وبتفتح على <b>القائمة الرئيسية</b>، وضغطة واحدة على «العب منفرد» بتبدأ الجولة فوراً بأفضل إعدادات للموبايل: <b>مساعدة التصويب شغالة</b> (صوّب بالجويستيك اليمين ودوس «اضرب» — اللعب كله بإيدك زي الألعاب العالمية). الشاشة <b>مش هتطفي</b> طول الجولة، واللعبة شغالة <b>بالطولي والعرضي</b> (العرضي أفضل بس مش إجباري)، وملف واحد خفيف بيفتح بسرعة على نت ضعيف، واللعب المنفرد والمستويات بيشتغلوا أوفلاين بعد أول تحميل (الغرف الأونلاين بس بتحمّل مكتبتها عند دخولها ومحتاجة نت).</li>
    <li><b>الهدف:</b> اصمد قدام موجات الأعداء أطول وقت ممكن واجمع أعلى نقاط — اللعبة بتخلص لما صحتك تخلص.</li>
    <li><span class="dot grunt"></span> <b>العدو العادي:</b> بيجري وراك ويضربك لما يوصلك — 10 نقاط.</li>
    <li><span class="dot runner"></span> <b>السريع:</b> صغير وخفيف، صحته قليلة بس سريع جداً — 15 نقطة، بيظهر من الموجة التانية.</li>
@@ -1343,7 +1388,7 @@
    elapsed: 0, lastTs: 0, raf: null, seed: null,
    enemies: [], bullets: [], ebullets: [], particles: [], pickups: [], floaters: [],
    player: makePlayer(1), player2: makePlayer(2),
-   paused: false, bestScore: 0, bestWave: 0, waveTotal: 1, quality: 'high', aimAssist: true, autoFire: false, vibrate: true, controlMode: 'joystick', runType: 'endless', level: 1, unlockedLevel: 1, levelStars: {}, levelBest: {}, levelKills: 0, bossSpawned: false, teamCombo: 0, teamComboTimer: 0, coopHitsTotal: 0, challenge: null, challengeIdx: 0, hintsShown: false, recordedEnd: false, bestKills: 0, bestComboAll: 0, duoWins: {1: 0, 2: 0}, netPlayers: null, coins: 0, skin: 'default', gunSkin: 'default', unlockedSkins: {default: true}, unlockedGuns: {default: true}, missionProgress: {}, missionClaimed: {}, diedThisRun: false, hudMap: true, hudFeed: true, hudClean: false
+   paused: false, bestScore: 0, bestWave: 0, waveTotal: 1, quality: 'high', aimAssist: true, vibrate: true, controlMode: 'joystick', runType: 'endless', level: 1, unlockedLevel: 1, levelStars: {}, levelBest: {}, levelKills: 0, bossSpawned: false, teamCombo: 0, teamComboTimer: 0, coopHitsTotal: 0, challenge: null, challengeIdx: 0, hintsShown: false, recordedEnd: false, bestKills: 0, bestComboAll: 0, duoWins: {1: 0, 2: 0}, netPlayers: null, coins: 0, skin: 'default', gunSkin: 'default', unlockedSkins: {default: true}, unlockedGuns: {default: true}, missionProgress: {}, missionClaimed: {}, diedThisRun: false, hudMap: true, hudFeed: true, hudClean: false
   };
   function isDuo() { return state.mode === "duo"; }
   function allPlayers() { if (state.netPlayers) return state.netPlayers; return isDuo() ? [state.player, state.player2] : [state.player]; }
@@ -1406,7 +1451,7 @@
    var q=document.getElementById("setQuality");
    if(DEVICE.isMobile && DEVICE.smallCores){ state.quality="low"; if(q) q.value="low"; }
    var hint=document.getElementById("settingsHint");
-   if(hint) hint.textContent = DEVICE.isMobile ? "اتعرفنا إنك على موبايل: كبّرنا أزرار اللمس، فعّلنا مساعدة التصويب والضرب التلقائي والاهتزاز، وخففنا الرسوم لو جهازك إمكانياته محدودة. تقدر تغيّر أي حاجة من هنا." : DEVICE.isTablet ? "اتعرفنا إنك على تابلت: أزرار لمس كبيرة وتصويب تلقائي شغال، والكيبورد شغال كمان لو موصّل واحد." : "اتعرفنا إنك على كمبيوتر: التحكم الأساسي بالماوس والكيبورد (WASD + 1-4 + Q + مسافة)، ودوس F لملء الشاشة.";
+   if(hint) hint.textContent = DEVICE.isMobile ? "اتعرفنا إنك على موبايل: كبّرنا أزرار اللمس، فعّلنا مساعدة التصويب والاهتزاز، وخففنا الرسوم لو جهازك إمكانياته محدودة. تقدر تغيّر أي حاجة من هنا." : DEVICE.isTablet ? "اتعرفنا إنك على تابلت: أزرار لمس كبيرة وتصويب تلقائي شغال، والكيبورد شغال كمان لو موصّل واحد." : "اتعرفنا إنك على كمبيوتر: التحكم الأساسي بالماوس والكيبورد (WASD + 1-4 + Q + مسافة)، ودوس F لملء الشاشة.";
   }
   function setNetUI(){ var on=navigator.onLine; [["netDot","netText"],["netDotTop","netTextTop"]].forEach(function(pair){ var d=document.getElementById(pair[0]), tx=document.getElementById(pair[1]); if(d) d.classList.toggle("off",!on); if(tx) tx.textContent = pair[0]==="netDot" ? (on?"حالة النت: متصل — اللينك يفتح عند أي حد":"حالة النت: أوفلاين — اللعب شغال عادي") : (on?"النت: متصل":"النت: أوفلاين — اللعب شغال"); }); }
   window.addEventListener("online", setNetUI); window.addEventListener("offline", setNetUI);
@@ -1415,8 +1460,7 @@
    var ps=document.getElementById("setPadSize"); if(ps) ps.addEventListener("change",function(){ document.body.classList.toggle("is-mobile", this.value==="large"||DEVICE.isMobile||DEVICE.isTablet); });
    var aa=document.getElementById("setAimAssist"); if(aa) aa.addEventListener("change",function(){ state.aimAssist = this.value==="on"; });
    var vb=document.getElementById("setVibrate"); if(vb) vb.addEventListener("change",function(){ state.vibrate = this.value==="on"; });
-   var af=document.getElementById("setAutoFire"); if(af) af.addEventListener("change",function(){ state.autoFire = this.value==="on"; syncAutoFireUI(); });
-   if(DEVICE.isMobile || DEVICE.isTablet){ state.aimAssist = true; state.autoFire = true; if(ps) ps.value="large"; if(aa) aa.value="on"; if(af) af.value="on"; }
+   if(DEVICE.isMobile || DEVICE.isTablet){ state.aimAssist = true; if(ps) ps.value="large"; if(aa) aa.value="on"; }
   }
   /* Wake Lock: keep the phone screen on for the whole round */
   var wakeLock = null, wakeLockWanted = false;
@@ -1436,16 +1480,6 @@
    wakeLockWanted = false;
    if(wakeLock){ var l = wakeLock; wakeLock = null; try{ var p = l.release(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
   }
-  function syncAutoFireUI(){
-   var on = !!state.autoFire;
-   var b = document.getElementById("autoFireBtn");
-   if(b){ b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? " ضرب تلقائي: شغال" : " ضرب تلقائي: مقفول"; }
-   var pb = document.getElementById("pauseAutoBtn");
-   if(pb){ pb.classList.toggle("on", on); pb.textContent = on ? " الضرب التلقائي: شغال" : " الضرب التلقائي: مقفول"; }
-   var sel = document.getElementById("setAutoFire");
-   if(sel && sel.value !== (on ? "on" : "off")) sel.value = on ? "on" : "off";
-  }
-  function toggleAutoFire(){ state.autoFire = !state.autoFire; syncAutoFireUI(); showWaveBanner(state.autoFire ? " الضرب التلقائي شغال — حرّك بس وهو يضرب" : " الضرب التلقائي مقفول"); }
   function angleDiff(a, b){ var d = a - b; while(d > Math.PI) d -= Math.PI * 2; while(d < -Math.PI) d += Math.PI * 2; return Math.abs(d); }
   function buzz(ms){ if(state.vibrate && navigator.vibrate){ try{navigator.vibrate(ms||30);}catch(e){} } }
   function syncPauseOverlay(){
@@ -1463,7 +1497,7 @@
   }
   document.addEventListener("visibilitychange", function(){ if(document.hidden && state.playing && !state.paused) togglePause(true); else if(!document.hidden && state.playing) requestWakeLock(); });
   var pb=document.getElementById("pauseBtn"); if(pb) pb.addEventListener("click", function(){ togglePause(); });
-  applyDevice(); setNetUI(); bindSettings(); syncAutoFireUI();
+  applyDevice(); setNetUI(); bindSettings(); 
 
   /* Weapons UI (P1) */
   var weaponBtns = document.querySelectorAll("#weapons .weapon");
@@ -1479,6 +1513,11 @@
    var p = state.player;
    scoreEl.textContent = isDuo() ? (p.score + state.player2.score) : p.score;
    waveEl.textContent = Math.max(1, state.wave);
+   var ahS=document.getElementById("ahScore"), ahW=document.getElementById("ahWave"), ahH=document.getElementById("ahHp"), ahWp=document.getElementById("ahWeapon");
+   if(ahS) ahS.textContent = isDuo() ? (p.score + state.player2.score) : p.score;
+   if(ahW) ahW.textContent = Math.max(1, state.wave);
+   if(ahH) ahH.textContent = isDuo() ? (Math.max(0,Math.ceil(p.hp)) + " / " + Math.max(0,Math.ceil(state.player2.hp))) : Math.max(0, Math.ceil(p.hp));
+   if(ahWp) ahWp.textContent = WEAPONS[p.weapon].name;
    killsEl.textContent = isDuo() ? (p.kills + state.player2.kills) : p.kills;
    comboEl.textContent = "×" + mult(p);
    comboEl.classList.toggle("hot", mult(p) >= 3);
@@ -1591,16 +1630,6 @@
    else if (p.moving) { p.aim = Math.atan2(dy, dx); }
    for (var i = state.pickups.length - 1; i >= 0; i--) { var pk = state.pickups[i]; if (Math.hypot(pk.x - p.x, pk.y - p.y) < pk.r + p.r + 4) { if (pk.kind === "hp") { p.hp = Math.min(p.maxHp, p.hp + 30); floater(p.x, p.y - 26, "+30 صحة ❤", "#7be3a8"); } else if (pk.kind === "shield") { p.shield = Math.min(2, p.shield + 1); floater(p.x, p.y - 26, " درع!", "#93c5fd"); } else if (pk.kind === "bomb") { p.bombs = Math.min(3, (p.bombs || 0) + 1); floater(p.x, p.y - 26, " قنبلة +1!", "#ffd23e"); if (p === state.player) missionProgress("bombs", 1); } else { p.rapidTimer = 8; floater(p.x, p.y - 26, "⚡ نار سريعة!", "#7be3a8"); } sfxPickup(); state.pickups.splice(i, 1); updateHUD(); } }
   }
-  function autoFireTick(p) {
-   if (!p.alive) return false;
-   var n = nearestEnemyFrom(p, 480);
-   if (!n) return false;
-   var want = Math.atan2(n.y - p.y, n.x - p.x);
-   if (p.aimActive) { if (angleDiff(p.aim, want) > 0.45) return false; }
-   else p.aim = want;
-   fireWeapon(p);
-   return true;
-  }
   function update(dt) {
    state.elapsed += dt;
    if (state.teamComboTimer > 0) { state.teamComboTimer -= dt; if (state.teamComboTimer <= 0) state.teamCombo = 0; }
@@ -1614,7 +1643,7 @@
    } else pl.reviveProgress = Math.max(0, pl.reviveProgress - dt * 0.6);
    if (pl.downTimer <= 0 && pl.downed) { pl.downed = false; floater(pl.x, pl.y - 30, "⏰ هيرجع مع الموجة الجاية", "#ff8a8a"); updateHUD(); }
    });
-   allPlayers().forEach(function (p) { if (p.fireTimer > 0) p.fireTimer -= dt; if (p.rapidTimer > 0) { p.rapidTimer -= dt; if (p.rapidTimer <= 0) updateHUD(); } if (p.hurtTimer > 0) p.hurtTimer -= dt; if (p.dashCd > 0) { p.dashCd -= dt; if (p.dashCd <= 0) updateHUD(); } if (p.comboTimer > 0) { p.comboTimer -= dt; if (p.comboTimer <= 0) { p.combo = 0; updateHUD(); } } movePlayer(p, dt); var autoFired = ((p === state.player && state.autoFire) || p.netAuto) ? autoFireTick(p) : false; if (!autoFired && p.alive && (p.firing || p.spaceFire)) fireWeapon(p); });
+   allPlayers().forEach(function (p) { if (p.fireTimer > 0) p.fireTimer -= dt; if (p.rapidTimer > 0) { p.rapidTimer -= dt; if (p.rapidTimer <= 0) updateHUD(); } if (p.hurtTimer > 0) p.hurtTimer -= dt; if (p.dashCd > 0) { p.dashCd -= dt; if (p.dashCd <= 0) updateHUD(); } if (p.comboTimer > 0) { p.comboTimer -= dt; if (p.comboTimer <= 0) { p.combo = 0; updateHUD(); } } movePlayer(p, dt); if (p.alive && (p.firing || p.spaceFire)) fireWeapon(p); });
    if (!state.playing) return;
    if (state.spawnQueue > 0) { state.spawnTimer -= dt; if (state.spawnTimer <= 0) { spawnEnemy(); state.spawnQueue--; state.spawnTimer = Math.max(0.32, 1.15 * diff.spawnMul - state.wave * 0.05) * rand(0.7, 1.2); } }
    else if (state.runType === "level" && LEVELS[state.level - 1].boss && !state.bossSpawned) { state.bossSpawned = true; spawnEnemy("boss"); updateHUD(); }
@@ -1699,7 +1728,7 @@
    else if (state.runType === "versus") setMode("duo");
    else if (state.runType === "online") { state.mode = "online"; document.body.classList.remove("duo"); document.body.classList.add("online"); if (playersHud) playersHud.hidden = true; }
    else setMode("solo");
-   ac(); requestWakeLock(); syncAutoFireUI();
+   ac(); requestWakeLock(); 
    var rh0 = document.getElementById("rotateHint"); if (rh0 && rh0.classList.contains("show-portrait")) setTimeout(function () { rh0.classList.remove("show-portrait"); }, 6000);
    document.body.classList.add("in-game"); state.paused = false; state.recordedEnd = false;
    ["pauseOverlay","startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay"].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
@@ -1727,15 +1756,16 @@
    if (!state.hintsShown) {
    state.hintsShown = true;
    var hints = (DEVICE.isMobile || DEVICE.isTablet)
-    ? [" حرّك بالجويستيك الشمال — والضرب التلقائي شغال", " بدّل سلاحك من زر «سلاح» على اليمين", " اتحاصرت؟ دوس القنبلة ومسح اللي حواليك"]
+    ? [" حرّك بالجويستيك الشمال وصوّب باليمين", " بدّل سلاحك من زر «سلاح» على اليمين", " اتحاصرت؟ دوس القنبلة ومسح اللي حواليك"]
     : ["⌨ اتحرك بـ WASD وصوّب بالماوس ودوس للضرب", " بدّل سلاحك بمفاتيح 1–4 أو Q", " اتحاصرت؟ دوس B للقنبلة"];
-   hints.forEach(function (h, i) { setTimeout(function () { if (state.playing) showHint(h); }, 700 + i * 4200); });
+   /* hints disabled: keep the view clean — the how-to screen explains the controls */
    }
   }
   function startGame() { startRun(state.runType, state.level); }
   function showHint(txt) { var hp = document.getElementById("hintPill"); if (!hp) return; hp.textContent = txt; hp.classList.add("show"); clearTimeout(showHint._t); showHint._t = setTimeout(function () { hp.classList.remove("show"); }, 3600); }
   function fmtTime(sec) { var m = Math.floor(sec / 60), ss = Math.floor(sec % 60); return m + ":" + (ss < 10 ? "0" : "") + ss; }
   function recordRun() {
+   saveProgress();
    var p = state.player, p2 = state.player2;
    var tot = isDuo() ? p.score + p2.score : p.score;
    if (tot > state.bestScore) state.bestScore = tot;
@@ -1762,7 +1792,7 @@
    if (stars > (state.levelStars[state.level] || 0)) state.levelStars[state.level] = stars;
    if (p.score > (state.levelBest[state.level] || 0)) state.levelBest[state.level] = p.score;
    if (state.level < 10) state.unlockedLevel = Math.max(state.unlockedLevel, state.level + 1);
-   recordRun(); state.coins += stars * 40; if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
+   recordRun(); state.coins += stars * 40; saveProgress(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
    tone(660, .15, "sine", .15); setTimeout(function(){tone(880,.15,"sine",.15);},160); setTimeout(function(){tone(1180,.3,"sine",.15);},330);
    document.getElementById("resultTitle").textContent = state.level >= 10 ? " بقيت ملك الساحة!" : " خلّصت المستوى " + state.level + ": " + cfg.name;
    var st = ""; for (var i = 1; i <= 3; i++) st += i <= stars ? "★" : '<span class="off">★</span>';
@@ -1831,7 +1861,7 @@
    pill.classList.add("show");
   }
   /* Menu navigation */
-  var MENU_SCREENS = ["startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","endOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay"];
+  var MENU_SCREENS = ["startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","endOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","authOverlay"];
   function showMenu(screenId) {
    if (typeof NET !== "undefined" && NET.active && screenId !== "roomsOverlay" && screenId !== "mvpOverlay") leaveRoom(true);
    state.playing = false; state.paused = false; releaseWakeLock();
@@ -1864,7 +1894,7 @@
    var st = ""; for (var k = 1; k <= 3; k++) st += k <= stars ? "★" : '<span class="off">★</span>';
    btn.innerHTML = '<div class="lv-num">' + (locked ? " مقفول" : "المستوى " + n) + (cfg.boss ? " · زعيم" : "") + '</div><div class="lv-name">' + cfg.name + '</div><div class="lv-goal"> ' + cfg.goal + (state.levelBest[n] ? " · أفضل سكور: " + state.levelBest[n] : "") + '</div><div class="lv-stars">' + st + '</div>';
    btn.addEventListener("click", function () {
-    if (locked) { tone(140, 0.12, "square", 0.07); showWaveBanner(" خلّص المستوى " + (n - 1) + " الأول عشان تفتح ده"); return; }
+    if (locked) { tone(140, 0.12, "square", 0.07); return; }
     startRun("level", n);
    });
    grid.appendChild(btn);
@@ -1892,9 +1922,9 @@
    var cm = { joystick: "جويستيك", buttons: "زراير اتجاهات", hybrid: "الاتنين" };
    function set(id, txt) { var b = document.querySelector("#" + id + " b"); if (b) b.textContent = txt; }
    set("msDiff", names[diffName]); set("msControl", cm[state.controlMode]);
-   set("msAuto", state.autoFire ? "شغال" : "مقفول");
    set("msAim", state.aimAssist ? "شغالة" : "مقفولة");
    set("msSound", soundOn ? "شغال" : "مقفول");
+   var si=document.getElementById("settingsInfo"); if(si) si.textContent = "الجهاز: " + (DEVICE.isMobile ? "موبايل" : DEVICE.isTablet ? "تابلت" : "كمبيوتر") + " · المصدر: رابط ويب — فاير زون · النت: " + (navigator.onLine ? "متصل" : "أوفلاين — اللعب شغال عادي") + " · اللعبة بتفتح على القائمة الرئيسية على طول من غير ما تدوس ملء الشاشة.";
   }
   function endGame() {
    if (isNetHost() && state.runType === "online") { finishOnlineMatch(); return; }
@@ -1992,7 +2022,7 @@
    document.querySelectorAll("#controlModeSeg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-cmode") === mode); });
    var sel = document.getElementById("setControlMode"); if (sel && sel.value !== mode) sel.value = mode;
    var hint = document.getElementById("controlModeHint"); if (hint) hint.textContent = CM_HINTS[mode];
-   if (!silent) showWaveBanner(mode === "buttons" ? " التحكم بقى زراير اتجاهات" : mode === "hybrid" ? " التحكم: جويستيك + زراير" : " التحكم بقى جويستيك");
+   if (!silent) tone(880, 0.08, "square", 0.06);
    setTimeout(fitCanvas, 60);
   }
   var cmSeg = document.getElementById("controlModeSeg"); if (cmSeg) cmSeg.addEventListener("click", function (e) { var b = e.target.closest("button[data-cmode]"); if (b) applyControlMode(b.getAttribute("data-cmode")); });
@@ -2019,7 +2049,7 @@
    if (setBtn && setPanel) setBtn.addEventListener("click", function () { var open = setPanel.hidden; setPanel.hidden = !open; setBtn.setAttribute("aria-expanded", open ? "true" : "false"); setBtn.textContent = open ? "⚙ اقفل الإعدادات" : "⚙ الإعدادات"; });
    var rst = document.getElementById("pauseRestartBtn"); if (rst) rst.addEventListener("click", function () { startGame(); });
    var pfs = document.getElementById("pauseFsBtn"); if (pfs) pfs.addEventListener("click", function () { enterFullMobile(); });
-   function goCustomize() { var ov = document.getElementById("pauseOverlay"); if (ov) ov.hidden = true; setEditMode(true); showWaveBanner(" اسحب الزراير لأماكنها وبعدين دوس حفظ"); }
+   function goCustomize() { var ov = document.getElementById("pauseOverlay"); if (ov) ov.hidden = true; setEditMode(true); }
    var pc = document.getElementById("pauseCustomizeBtn"); if (pc) pc.addEventListener("click", goCustomize);
    var pe = document.getElementById("pauseEditLayoutBtn"); if (pe) pe.addEventListener("click", goCustomize);
    function syncRange(pauseId, mainId, valId) {
@@ -2031,14 +2061,12 @@
    }
    syncRange("pauseCtrlSize", "setCtrlSize", "pauseCtrlSizeVal");
    syncRange("pauseCtrlOpacity", "setCtrlOpacity", "pauseCtrlOpVal");
-   var afBtn = document.getElementById("autoFireBtn"); if (afBtn) afBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleAutoFire(); });
    function applyHUD(){ document.body.classList.toggle("map-hidden", !state.hudMap); document.body.classList.toggle("hud-clean", !!state.hudClean); var mt=document.getElementById("mapToggleBtn"); if(mt) mt.textContent = state.hudMap ? " خريطة" : " خريطة: مخفية"; var ht=document.getElementById("hudToggleBtn"); if(ht) ht.textContent = state.hudClean ? " إظهار الواجهة" : " إخفاء الواجهة"; try{ localStorage.setItem("firezone-hud-v1", JSON.stringify({map:state.hudMap, feed:state.hudFeed, clean:!!state.hudClean})); }catch(e){} }
    function loadHUD(){ try{ var h=JSON.parse(localStorage.getItem("firezone-hud-v1")||"null"); if(h){ if(typeof h.map==="boolean") state.hudMap=h.map; if(typeof h.feed==="boolean") state.hudFeed=h.feed; if(typeof h.clean==="boolean") state.hudClean=h.clean; } }catch(e){} applyHUD(); }
    var mapBtn = document.getElementById("mapToggleBtn"); if (mapBtn) mapBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudMap = !state.hudMap; applyHUD(); });
    var hudBtn = document.getElementById("hudToggleBtn"); if (hudBtn) hudBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudClean = !state.hudClean; applyHUD(); });
    loadHUD();
-   var pAutoB = document.getElementById("pauseAutoBtn"); if (pAutoB) pAutoB.addEventListener("click", function () { toggleAutoFire(); });
-   var aimB = document.getElementById("pauseAimBtn");
+      var aimB = document.getElementById("pauseAimBtn");
    function syncAim() { if (aimB) { aimB.classList.toggle("on", state.aimAssist); aimB.textContent = state.aimAssist ? " مساعدة التصويب: شغالة" : " مساعدة التصويب: مقفولة"; } }
    if (aimB) aimB.addEventListener("click", function () { state.aimAssist = !state.aimAssist; var s = document.getElementById("setAimAssist"); if (s) s.value = state.aimAssist ? "on" : "off"; syncAim(); }); syncAim();
    var vibB = document.getElementById("pauseVibBtn");
@@ -2088,8 +2116,8 @@
   }
   var elb = document.getElementById("editLayoutBtn"); if (elb) elb.addEventListener("click", function () { setEditMode(true); });
   var etb = document.getElementById("editLayoutBtnTop"); if (etb) etb.addEventListener("click", function () { setEditMode(true); });
-  var svb = document.getElementById("saveLayoutBtn"); if (svb) svb.addEventListener("click", function () { setEditMode(false); showWaveBanner("✓ اتحفظت أماكن الأزرار"); if (state.playing && state.paused) syncPauseOverlay(); });
-  var ebanner = document.getElementById("editBanner"); if (ebanner) { ebanner.style.cursor = "pointer"; ebanner.title = "دوس هنا لحفظ الأماكن"; ebanner.addEventListener("click", function () { if (editLayout) { setEditMode(false); showWaveBanner("✓ اتحفظت أماكن الأزرار"); if (state.playing && state.paused) syncPauseOverlay(); } }); }
+  var svb = document.getElementById("saveLayoutBtn"); if (svb) svb.addEventListener("click", function () { setEditMode(false); if (state.playing && state.paused) syncPauseOverlay(); });
+  var ebanner = document.getElementById("editBanner"); if (ebanner) { ebanner.style.cursor = "pointer"; ebanner.title = "دوس هنا لحفظ الأماكن"; ebanner.addEventListener("click", function () { if (editLayout) { setEditMode(false); if (state.playing && state.paused) syncPauseOverlay(); } }); }
   draggables.forEach(function (id) {
    var el = document.getElementById(id); if (!el) return;
    var dragPid = null, sx = 0, sy = 0, sl = 0, st = 0;
@@ -2117,7 +2145,7 @@
   document.getElementById("duoStartBtn").addEventListener("click", function () { startRun("versus"); });
   document.querySelectorAll("[data-menu]").forEach(function (b) {
    b.addEventListener("click", function () {
-   var map = { levels: "levelsOverlay", duo: "duoOverlay", how: "howOverlay", settings: "menuSettingsOverlay", records: "recordsOverlay", missions: "missionsOverlay", skins: "skinsOverlay" };
+   var map = { levels: "levelsOverlay", duo: "duoOverlay", how: "howOverlay", settings: "menuSettingsOverlay", records: "recordsOverlay", missions: "missionsOverlay", skins: "skinsOverlay", auth: "authOverlay" };
    tone(660, 0.05, "square", 0.04);
    showMenu(map[b.getAttribute("data-menu")]);
    });
@@ -2140,12 +2168,11 @@
    var modes = ["joystick", "buttons", "hybrid"];
    applyControlMode(modes[(modes.indexOf(state.controlMode) + 1) % 3], true); syncMenuSettings();
    });
-   var ma = document.getElementById("msAuto"); if (ma) ma.addEventListener("click", function () { state.autoFire = !state.autoFire; syncAutoFireUI(); syncMenuSettings(); });
    var mi = document.getElementById("msAim"); if (mi) mi.addEventListener("click", function () { state.aimAssist = !state.aimAssist; var sel = document.getElementById("setAimAssist"); if (sel) sel.value = state.aimAssist ? "on" : "off"; syncMenuSettings(); });
    var mso = document.getElementById("msSound"); if (mso) mso.addEventListener("click", function () { document.getElementById("soundBtn").click(); syncMenuSettings(); });
    var mcu = document.getElementById("msCustomize"); if (mcu) mcu.addEventListener("click", function () {
    MENU_SCREENS.forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
-   setEditMode(true); showWaveBanner(" اسحب الزراير لأماكنها وبعدين دوس حفظ");
+   setEditMode(true);
    });
   })();
     /* ===== Famous-game extras: daily missions, skins, kill feed/streak, minimap, quick chat ===== */
@@ -2212,8 +2239,7 @@
    cur = absolute ? Math.max(cur, amt) : cur + amt;
    state.missionProgress[m.id] = cur;
    if (cur >= m.target) {
-    state.missionClaimed[m.id] = true; state.coins += m.reward;
-    showWaveBanner(" مهمة خلصت: " + m.title + " — +" + m.reward + " نقطة مكافآت");
+    state.missionClaimed[m.id] = true; state.coins += m.reward; saveProgress();
     pushFeedText(" مهمة " + m.title + " خلصت — +" + m.reward);
     tone(990, 0.14, "sine", 0.14); setTimeout(function () { tone(1320, 0.18, "sine", 0.13); }, 120);
     var mc = document.getElementById("menuCoins"); if (mc) mc.textContent = " نقاط المكافآت: " + state.coins;
@@ -2276,19 +2302,18 @@
     btn.addEventListener("click", function () {
     if (!open) {
      if (it.stars) {
-     if (totalStars() < it.stars) { showWaveBanner(" محتاج ★ " + it.stars + " نجمة — معاك " + totalStars()); tone(140, 0.12, "square", 0.07); return; }
+     if (totalStars() < it.stars) { tone(140, 0.12, "square", 0.07); return; }
      } else {
-     if (state.coins < it.cost) { showWaveBanner(" محتاج " + it.cost + " — معاك " + state.coins + "، خلّص مهام اليوم"); tone(140, 0.12, "square", 0.07); return; }
+     if (state.coins < it.cost) { tone(140, 0.12, "square", 0.07); return; }
      state.coins -= it.cost;
      }
      unlocked[it.id] = true;
-     showWaveBanner(" اتفتح سكن: " + it.name);
     }
     if (isGun) { state.gunSkin = it.id; state.player.gunSkin = it.id; }
     else { state.skin = it.id; state.player.skin = it.id; applySkinToPlayer(state.player); }
     tone(880, 0.1, "sine", 0.12);
     if (NET.active) sendProfile();
-    renderSkins(); draw();
+    renderSkins(); draw(); saveProgress();
     });
     grid.appendChild(btn);
    });
@@ -2730,7 +2755,7 @@
    var aim = null;
    if (p.aimActive) aim = Math.atan2(p.aimY, p.aimX);
    else if (p.mouseIn) aim = Math.atan2(p.mouseY - p.y, p.mouseX - p.x);
-   var msg = { t: "in", mx: mx, my: my, aim: aim, fire: !!(p.spaceFire || p.firing), weapon: p.weapon, bomb: NET.pendingBomb, dash: NET.pendingDash, auto: !!state.autoFire, aimAssist: !!state.aimAssist, skin: state.skin, gunSkin: state.gunSkin };
+   var msg = { t: "in", mx: mx, my: my, aim: aim, fire: !!(p.spaceFire || p.firing), weapon: p.weapon, bomb: NET.pendingBomb, dash: NET.pendingDash, aimAssist: !!state.aimAssist, skin: state.skin, gunSkin: state.gunSkin };
    NET.pendingBomb = false; NET.pendingDash = false;
    return msg;
   }
@@ -2738,7 +2763,7 @@
    var lp = state.player;
    if (lp.aimActive) lp.aim = Math.atan2(lp.aimY, lp.aimX);
    else if (lp.mouseIn) lp.aim = Math.atan2(lp.mouseY - lp.y, lp.mouseX - lp.x);
-   else if (state.autoFire || lp.spaceFire || lp.firing) { var ne = nearestEnemyFrom(lp, 560); if (ne) lp.aim = Math.atan2(ne.y - lp.y, ne.x - lp.x); }
+   else if (lp.spaceFire || lp.firing) { var ne = nearestEnemyFrom(lp, 560); if (ne) lp.aim = Math.atan2(ne.y - lp.y, ne.x - lp.x); }
    if (ts - NET.lastInput >= 50 && NET.hostConn && NET.hostConn.open) {
    NET.lastInput = ts;
    try { NET.hostConn.send(guestInputMsg()); } catch (e) {}
@@ -2857,6 +2882,34 @@
    var chatBtn = document.getElementById("chatBtn");
    if (chatBtn && chatPanel) chatBtn.addEventListener("click", function (e) { e.stopPropagation(); chatPanel.classList.toggle("open"); });
   })();
+  /* ===== Login + cloud save (Supabase) — progress is saved on the account ===== */
+  var SUPABASE_URL = "https://wihuiaqjyerfwzrlgrca.supabase.co";
+  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpaHVpYXFqeWVyZnd6cmxncmNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MTQ2MDIsImV4cCI6MjExMjA5MDYwMn0.ergdexOUYzxGGKedQVXDIZf9zYEsxeRWwbh8qIBP7Es";
+  var sb = null, sbUser = null, sbLoading = false;
+  function loadSupabase(cb){ if(window.supabase && window.supabase.createClient){ try{ if(!sb) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); }catch(e){} if(cb) cb(); return; } if(sbLoading){ return; } sbLoading = true; var sc=document.createElement("script"); sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; sc.onload=function(){ sbLoading=false; try{ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); }catch(e){} if(cb) cb(); }; sc.onerror=function(){ sbLoading=false; authMsg("مش قادرين نوصل لخدمة الدخول دلوقتي — جرّب تاني أو العب من غير دخول."); }; document.head.appendChild(sc); }
+  function authMsg(t){ var m=document.getElementById("authMsg"); if(m) m.textContent = t||""; }
+  function authEmailFor(){ var em=(document.getElementById("authEmail").value||"").trim(); var nm=(document.getElementById("authName").value||"").trim(); if(em) return {email:em, name:nm||em.split("@")[0]}; if(nm) return {email:nm.toLowerCase().replace(/[^a-z0-9_-]/g,"")+"@fire-zone.player", name:nm}; return null; }
+  function collectProgress(){ return {unlockedLevel:state.unlockedLevel, levelStars:state.levelStars, levelBest:state.levelBest, bestScore:state.bestScore, bestWave:state.bestWave, bestKills:state.bestKills, bestComboAll:state.bestComboAll, coins:state.coins, skin:state.skin, gunSkin:state.gunSkin, unlockedSkins:state.unlockedSkins, unlockedGuns:state.unlockedGuns, missionProgress:state.missionProgress, missionClaimed:state.missionClaimed, duoWins:state.duoWins, controlMode:state.controlMode, aimAssist:state.aimAssist, quality:state.quality}; }
+  function applyProgress(pr){ if(!pr) return; ["unlockedLevel","levelStars","levelBest","bestScore","bestWave","bestKills","bestComboAll","coins","skin","gunSkin","unlockedSkins","unlockedGuns","missionProgress","missionClaimed","duoWins","controlMode","aimAssist","quality"].forEach(function(k){ if(pr[k]!==undefined && pr[k]!==null) state[k]=pr[k]; }); state.unlockedLevel=Math.max(1,Math.min(10,state.unlockedLevel||1)); }
+  function saveProgressLocal(){ try{ localStorage.setItem("firezone-save-v1", JSON.stringify({v:1, at:Date.now(), progress:collectProgress()})); }catch(e){} }
+  function loadProgressLocal(){ try{ var raw=localStorage.getItem("firezone-save-v1"); if(!raw) return null; var d=JSON.parse(raw); return d.progress||null; }catch(e){ return null; } }
+  function refreshMenuStats(){ var ms=document.getElementById("menuStars"), mb=document.getElementById("menuBest"), ml=document.getElementById("menuLevels"), mc=document.getElementById("menuCoins"); if(ms) ms.textContent="★ النجوم: "+totalStars()+"/30"; if(mb) mb.textContent=" أفضل سكور: "+state.bestScore; if(ml) ml.textContent=" المستويات المفتوحة: "+state.unlockedLevel+"/10"; if(mc) mc.textContent=" نقاط المكافآت: "+state.coins; }
+  var saveCloudTimer=null;
+  function saveProgressCloud(){ if(!sb || !sbUser) return; clearTimeout(saveCloudTimer); saveCloudTimer=setTimeout(function(){ var prog=collectProgress(); sb.from("player_profiles").upsert({id:sbUser.id, username:(sbUser.user_metadata&&sbUser.user_metadata.username)||sbUser.email, display_name:(sbUser.user_metadata&&sbUser.user_metadata.display_name)||null, progress:prog, best_score:state.bestScore||0, best_wave:state.bestWave||0, updated_at:new Date().toISOString()}).then(function(r){ if(r.error) console.warn("cloud save failed", r.error.message); }); }, 800); }
+  function saveProgress(){ saveProgressLocal(); saveProgressCloud(); }
+  function refreshAuthUI(){ var t=document.getElementById("authMenuTitle"), d=document.getElementById("authMenuDesc"), u=document.getElementById("authUser"), lo=document.getElementById("authLogout"); if(sbUser){ var nm=(sbUser.user_metadata&&sbUser.user_metadata.username)||(sbUser.email||"لاعب"); if(t) t.textContent="مسجّل: "+nm; if(d) d.textContent="تقدّمك بيتحفظ على حسابك — دوس للخروج أو تغيير الحساب"; if(u){ u.hidden=false; u.textContent="مسجّل دخول باسم: "+nm; } if(lo) lo.hidden=false; } else { if(t) t.textContent="تسجيل الدخول"; if(d) d.textContent="احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف"; if(u) u.hidden=true; if(lo) lo.hidden=true; } }
+  function afterLogin(user){ sbUser=user; refreshAuthUI(); var local=loadProgressLocal(); if(sb){ sb.from("player_profiles").select("progress").eq("id", user.id).maybeSingle().then(function(r){ var cloud=r.data&&r.data.progress; var cloudScore=(cloud&&((cloud.unlockedLevel||1)*10+Object.keys(cloud.levelStars||{}).length))||0, localScore=((local&&local.unlockedLevel)||1)*10+Object.keys((local&&local.levelStars)||{}).length; if(cloud && cloudScore>=localScore) applyProgress(cloud); else if(local) applyProgress(local); saveProgress(); refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
+  function bindAuth(){
+   var si=document.getElementById("authSignIn"), su=document.getElementById("authSignUp"), gg=document.getElementById("authGoogle"), gu=document.getElementById("authGuest"), lo=document.getElementById("authLogout");
+   if(si) si.addEventListener("click", function(){ var e=authEmailFor(); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري الدخول…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInWithPassword({email:e.email, password:pw}).then(function(r){ if(r.error){ authMsg("الدخول فشل: " + (r.error.message==="Invalid login credentials" ? "الإيميل أو كلمة السر غلط." : "جرّب تاني.")); return; } afterLogin(r.data.user); authMsg("أهلاً بيك تاني!"); showMenu(); }); }); });
+   if(su) su.addEventListener("click", function(){ var e=authEmailFor(); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري إنشاء الحساب…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signUp({email:e.email, password:pw, options:{data:{username:e.name, display_name:e.name}}}).then(function(r){ if(r.error){ authMsg("إنشاء الحساب فشل: " + (r.error.message.indexOf("already")>=0 ? "الحساب ده موجود — دوس دخول." : "جرّب إيميل تاني.")); return; } if(r.data.user){ afterLogin(r.data.user); authMsg("حسابك اتعمل!"); showMenu(); } else { authMsg("اتعمل الحساب — افتح إيميلك للتأكيد لو طلب منك."); } }); }); });
+   if(gg) gg.addEventListener("click", function(){ authMsg("جاري فتح جوجل…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInWithOAuth({provider:"google", options:{redirectTo:location.href}}).then(function(r){ if(r.error) authMsg("دخول جوجل لسه بيتظبط — استخدم الإيميل أو الضيف لحد ما نخلّصه."); }); }); });
+   if(gu) gu.addEventListener("click", function(){ authMsg("جاري الدخول كضيف…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInAnonymously().then(function(r){ if(r.error){ authMsg("الضيف مش شغال دلوقتي — جرّب الإيميل."); return; } afterLogin(r.data.user); authMsg(""); showMenu(); }); }); });
+   if(lo) lo.addEventListener("click", function(){ if(sb) sb.auth.signOut(); sbUser=null; refreshAuthUI(); authMsg("خرجت من حسابك — تقدّمك على الجهاز ده لسه محفوظ."); });
+   var ab=document.querySelector('[data-menu="auth"]'); if(ab) ab.addEventListener("click", function(){ loadSupabase(function(){ if(!sb) return; sb.auth.getSession().then(function(r){ if(r.data && r.data.session && r.data.session.user){ afterLogin(r.data.session.user); } }); }); });
+  }
+  bindAuth(); refreshAuthUI();
+  var _savedLocal=loadProgressLocal(); if(_savedLocal) applyProgress(_savedLocal);
   state.player.skin = state.skin; state.player.gunSkin = state.gunSkin; applySkinToPlayer(state.player);
   applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fitCanvas(); resetPlayers(); setMode("solo"); updateHUD(); draw(); showMenu();
   })();
