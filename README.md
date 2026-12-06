@@ -1,8 +1,10 @@
-# لعبة التصويب — Shooting Game
+# فاير زون | Fire Zone — Shooting Game
 
 لعبة أكشن وشوتينج عربية مجانية أونلاين: موجات أعداء، 4 أسلحة، مستويات، وغرف أونلاين مع صحابك.
 
-**اللينك الحالي:** https://luminous-bienenstitch-5bb4f3.netlify.app
+**اللينك الحالي:** https://fire-zone-ar.netlify.app
+
+اللينك التاني (GitHub Pages): https://midoridamidorida-alt.github.io/shooting-game/
 
 ## اللي فيها
 - منيو رئيسي زي الألعاب العالمية: العب منفرد، المستويات، العب مع صحابك، كيف تلعب، الإعدادات، الأرقام القياسية
