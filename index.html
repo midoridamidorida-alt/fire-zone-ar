@@ -2569,7 +2569,7 @@
    allPlayers().forEach(function (pl) { if (pl.alive || pl.downed) dot(pl.x, pl.y, pl === state.player ? 7 : 6, pl.color || "#1f7a5a", true); });
   }
   /* ===== Online rooms (PeerJS / WebRTC, lazy-loaded only when entering rooms) ===== */
-  var NET = { active: false, role: null, peer: null, code: "", mySlot: 1, myName: "", roster: [], conns: {}, hostConn: null, session: {}, eventQueue: [], lastSnap: 0, lastInput: 0, pendingBomb: false, pendingDash: false, matchPlaying: false, intentionalLeave: false, pausedShown: false };
+  var NET = { active: false, role: null, peer: null, code: "", mySlot: 1, myName: "", roster: [], conns: {}, hostConn: null, session: {}, eventQueue: [], lastSnap: 0, lastInput: 0, pendingBomb: false, pendingDash: false, matchPlaying: false, intentionalLeave: false, pausedShown: false, joinTimer: null, welcomeTimer: null, brokerRetries: 0 };
   function isNetHost() { return NET.active && NET.role === "host"; }
   function isNetGuest() { return NET.active && NET.role === "guest"; }
   function netEvent(ev) { if (isNetHost() && NET.matchPlaying) NET.eventQueue.push(ev); }
@@ -2611,6 +2611,21 @@
    return out;
   }
   function peerIdFor(code) { return "lbtasweeb-arena-" + code.toLowerCase(); }
+  /* Explicit ICE servers: PeerJS 1.5.4 defaults to a single Google STUN server and no TURN
+     relay. On networks where UDP/STUN is blocked or flaky, ICE then never finds a working
+     candidate pair and the guest's data connection never opens (silent hang). Extra STUN
+     servers give more candidates, and the public TURN relay gives a TCP/443 fallback path. */
+  var PEER_CONFIG = { iceServers: [
+   { urls: "stun:stun.l.google.com:19302" },
+   { urls: "stun:stun1.l.google.com:19302" },
+   { urls: "stun:stun2.l.google.com:19302" },
+   { urls: "stun:stun3.l.google.com:19302" },
+   { urls: "stun:stun4.l.google.com:19302" },
+   { urls: "stun:global.stun.twilio.com:3478" },
+   { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
+   { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
+   { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
+  ]};
   function showLobbyUI() {
    var setup = document.getElementById("roomSetup"), lobby = document.getElementById("roomLobby");
    if (setup) setup.hidden = true; if (lobby) lobby.hidden = false;
@@ -2672,8 +2687,11 @@
    var tries = 0;
    (function attempt() {
     var code = genCode();
-    var peer = new window.Peer(peerIdFor(code), { debug: 0 });
+    var peer = new window.Peer(peerIdFor(code), { debug: 0, config: PEER_CONFIG });
     peer.on("open", function () {
+    NET.brokerRetries = 0;
+    /* Reconnect after a dropped broker socket: keep the room, don't reset the roster. */
+    if (NET.active && NET.role === "host" && NET.peer === peer) { renderLobby(); return; }
     NET.active = true; NET.role = "host"; NET.peer = peer; NET.code = code; NET.mySlot = 1;
     NET.roster = [{ slot: 1, name: myName(), skin: state.skin, gunSkin: state.gunSkin }];
     NET.session = {}; ensureSessionEntry(1, myName());
@@ -2682,6 +2700,15 @@
     sfxJoin();
     });
     peer.on("connection", function (conn) { setupGuestConn(conn); });
+    peer.on("disconnected", function () {
+    if (NET.intentionalLeave) return;
+    if (NET.active && NET.role === "host") setRoomStatus("⏳ انقطع الاتصال بسيرفر الغرف — بنحاول نرجع…");
+    if (NET.brokerRetries < 3) { NET.brokerRetries++; try { peer.reconnect(); } catch (e) {} }
+    else if (NET.active && NET.role === "host") setRoomStatus("✕ اتقطع الاتصال بسيرفر الغرف — اخرج واعمل غرفة جديدة.", true);
+    });
+    peer.on("close", function () {
+    if (!NET.intentionalLeave && NET.active && NET.role === "host") setRoomStatus("✕ اتقفل الاتصال بسيرفر الغرف — اخرج واعمل غرفة جديدة.", true);
+    });
     peer.on("error", function (err) {
     if (err && err.type === "unavailable-id" && tries < 5) { tries++; try { peer.destroy(); } catch (e) {} attempt(); return; }
     if (!NET.active) { setRoomStatus("✕ حصلت مشكلة في إنشاء الغرفة (" + (err && err.type ? err.type : "اتصال") + ") — حاول تاني.", true); sfxError(); }
@@ -2697,23 +2724,44 @@
    myName();
    loadPeerJS(function () {
    setRoomStatus("⏳ بندخل الغرفة " + code + "…");
-   var peer = new window.Peer({ debug: 0 });
+   var peer = new window.Peer({ debug: 0, config: PEER_CONFIG });
+   var joinDone = false;
+   /* Join must never hang silently: if the data connection hasn't opened in 12s,
+      give up with a clear error instead of "بندخل الغرفة…" forever. */
+   NET.joinTimer = setTimeout(function () {
+    if (joinDone || NET.active) return;
+    joinDone = true;
+    try { peer.destroy(); } catch (e) {}
+    NET.peer = null; NET.hostConn = null; NET.joinTimer = null;
+    setRoomStatus("✕ معرفناش نوصل للمضيف — اتأكد من الكود والنت وحاول تاني.", true); sfxError();
+    showRoomSetupUI();
+   }, 12000);
    peer.on("open", function () {
-    var conn = peer.connect(peerIdFor(code), { reliable: true });
+    var conn = peer.connect(peerIdFor(code));
     NET.peer = peer; NET.hostConn = conn; NET.code = code; NET.intentionalLeave = false;
     conn.on("open", function () {
+    joinDone = true;
+    if (NET.joinTimer) { clearTimeout(NET.joinTimer); NET.joinTimer = null; }
     NET.active = true; NET.role = "guest";
     var prof = myProfile();
     conn.send({ t: "hello", name: prof.name, skin: prof.skin, gunSkin: prof.gunSkin });
     showLobbyUI(); setRoomStatus("⏳ وصلنا للمضيف — مستنيين تأكيد الدخول…");
+    /* If the host never confirms the join, fail visibly instead of waiting forever. */
+    NET.welcomeTimer = setTimeout(function () {
+     if (!NET.active || NET.role !== "guest" || (NET.roster && NET.roster.length)) return;
+     leaveRoom(true); showRoomSetupUI();
+     setRoomStatus("✕ المضيف مردّش على الدخول — حاول تاني.", true); sfxError();
+    }, 10000);
     });
     conn.on("data", function (msg) { onGuestData(msg); });
     conn.on("close", function () { onHostDisconnect(); });
     conn.on("error", function () { onHostDisconnect(); });
    });
    peer.on("error", function (err) {
-    if (err && err.type === "peer-unavailable") { setRoomStatus("✕ الكود ده مش موجود أو الغرفة اتقفلت — اتأكد من الكود وحاول تاني.", true); sfxError(); leaveRoom(true); showRoomSetupUI(); }
-    else if (!NET.active) { setRoomStatus("✕ معرفناش ندخل الغرفة — اتأكد من النت والكود وحاول تاني.", true); sfxError(); }
+    if (joinDone) return;
+    if (NET.joinTimer) { clearTimeout(NET.joinTimer); NET.joinTimer = null; }
+    if (err && err.type === "peer-unavailable") { joinDone = true; setRoomStatus("✕ الكود ده مش موجود أو الغرفة اتقفلت — اتأكد من الكود وحاول تاني.", true); sfxError(); leaveRoom(true); showRoomSetupUI(); }
+    else if (!NET.active) { joinDone = true; setRoomStatus("✕ معرفناش ندخل الغرفة — اتأكد من النت والكود وحاول تاني.", true); sfxError(); try { peer.destroy(); } catch (e) {} showRoomSetupUI(); }
    });
    }, peerFailMsg);
   }
@@ -2784,6 +2832,8 @@
    showWaveBanner(wasPlaying ? "✕ الاتصال بالمضيف اتقطع — الماتش وقف" : "✕ المضيف قفل الغرفة");
   }
   function leaveRoom(silent) {
+   if (NET.joinTimer) { clearTimeout(NET.joinTimer); NET.joinTimer = null; }
+   if (NET.welcomeTimer) { clearTimeout(NET.welcomeTimer); NET.welcomeTimer = null; }
    NET.intentionalLeave = true;
    try { Object.keys(NET.conns).forEach(function (k) { try { NET.conns[k].conn.close(); } catch (e) {} }); } catch (e) {}
    try { if (NET.hostConn) NET.hostConn.close(); } catch (e) {}
@@ -2909,12 +2959,14 @@
   function onGuestData(msg) {
    if (!msg || !msg.t) return;
    if (msg.t === "welcome") {
+   if (NET.welcomeTimer) { clearTimeout(NET.welcomeTimer); NET.welcomeTimer = null; }
    NET.mySlot = msg.slot; NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
    var _me = (msg.roster || []).filter(function (r) { return r.slot === msg.slot; })[0];
    if (_me && _me.name) { NET.myName = _me.name; var _ni = document.getElementById("playerNameInput"); if (_ni) _ni.value = _me.name; }
    showLobbyUI();
    lobbyChatLog("", "دخلت الغرفة " + msg.code + " — مستني المضيف يبدأ"); sfxJoin();
    } else if (msg.t === "lobby") {
+   if (NET.welcomeTimer) { clearTimeout(NET.welcomeTimer); NET.welcomeTimer = null; }
    NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
    var _me2 = (msg.roster || []).filter(function (r) { return r.slot === NET.mySlot; })[0];
    if (_me2 && _me2.name) NET.myName = _me2.name;
