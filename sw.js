@@ -1,6 +1,6 @@
 /* Fire Zone service worker: caches first-party app shell only.
    Never touches Supabase, or any API/CDN request. */
-var CACHE_NAME = "fire-zone-v1";
+var CACHE_NAME = "fire-zone-v2";
 var CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", function (event) {
