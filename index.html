@@ -870,9 +870,6 @@
   .skin-preview .sp-txt{font-weight:800;color:#f5f0e6;line-height:1.7;font-size:.92rem}
   .skin-preview .sp-txt b{color:#ffd23e}
   .skin-preview .sp-name{font-size:1.05rem;font-weight:900;color:#fff}
-  .fx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-  .fx-tabs button{border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font-weight:900;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.85rem}
-  .fx-tabs button.on{background:var(--accent);border-color:var(--accent)}
   .fx-card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin:0 0 10px}
   .fx-card h3{margin:0 0 4px;font-size:1rem;font-weight:900;color:#fff}
   .fx-card p{margin:0;color:#cfc8ba;font-weight:700;font-size:.88rem;line-height:1.8}
@@ -914,6 +911,13 @@
  .fx-tier{background:rgba(255,255,255,.06);border-radius:8px;padding:6px 8px;font-size:.82rem;font-weight:800;color:#cfc8ba}
  .fx-tier.done{color:#ffd23e;border:1px solid rgba(255,210,62,.4)}
  .fx-note{color:#cfc8ba;font-weight:700;font-size:.85rem;line-height:1.7}
+.modes-title{margin:20px 0 10px;font-size:1.05rem;font-weight:900;color:#ffd23e;text-align:center}
+.prerun-panel{margin:14px 0 4px;border:2px solid rgba(255,255,255,.14);background:#1e2127;border-radius:16px;padding:14px}
+.prerun-hero{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.prerun-label{font-weight:900;font-size:1rem}
+.prerun-hero-name{font-weight:900;font-size:.95rem;color:#ffd23e}
+.prerun-hero-btn{margin-inline-start:auto}
+.modes-grid{margin-top:4px}
  .role-btn.on,#pvpToggleBtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
  .mvp-vote-btn:disabled{opacity:.6}
   .bloodmoon{box-shadow:inset 0 0 120px rgba(220,38,38,.45)}
@@ -998,8 +1002,19 @@
     <button type="button" class="menu-btn duo-btn" data-menu="duo"><span class="mi">👥</span><span><span class="mt">العب مع صحابك</span><br /><span class="md">على نفس الجهاز أو غرف أونلاين بكود مع صحابك</span></span></button>
     <button type="button" class="menu-btn how-btn" data-menu="how"><span class="mi">❓</span><span><span class="mt">كيف تلعب</span><br /><span class="md">شرح سريع في 6 خطوات</span></span></button>
     <button type="button" class="menu-btn set-btn" data-menu="settings"><span class="mi">⚙️</span><span><span class="mt">الإعدادات</span><br /><span class="md">الصعوبة والتحكم والمساعدات</span></span></button>
-    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi">📋</span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi">🎨</span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi">🏆</span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button><button type="button" class="menu-btn lb-btn" data-menu="leaderboard"><span class="mi">📊</span><span><span class="mt">المتصدرين</span><br /><span class="md">أحسن 10 لاعبين في العالم</span></span></button><button type="button" class="menu-btn ach-btn" data-menu="achievements"><span class="mi">🏅</span><span><span class="mt">الإنجازات</span><br /><span class="md">إنجازات ورتبة حسب نجومك</span></span></button><button type="button" class="menu-btn daily-btn" data-menu="daily"><span class="mi">🎁</span><span><span class="mt">المكافأة اليومية</span><br /><span class="md" id="dailyMenuDesc">استلم عملات كل يوم — سلسلة أيام متتالية</span></span></button><button type="button" class="menu-btn newstuff-btn" data-menu="newstuff"><span class="mi">🆕</span><span><span class="mt">أوضاع ومزايا جديدة</span><br /><span class="md">70 فكرة جديدة: أوضاع وأبطال وموسم ومهارات</span></span></button><button type="button" class="menu-btn auth-btn" data-menu="auth"><span class="mi">👤</span><span><span class="mt" id="authMenuTitle">تسجيل الدخول</span> <span class="lb-rank" id="lbRankTag"></span><br /><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span></span></button>
+    <button type="button" class="menu-btn mission-btn" data-menu="missions"><span class="mi">📋</span><span><span class="mt">مهام اليوم</span><br /><span class="md">3 مهام يومية بمكافآت نقاط</span></span></button><button type="button" class="menu-btn skin-btn" data-menu="skins"><span class="mi">🎨</span><span><span class="mt">السكنات</span><br /><span class="md">ألوان للاعب والسلاح بالنجوم والنقاط</span></span></button><button type="button" class="menu-btn rec-btn" data-menu="records"><span class="mi">🏆</span><span><span class="mt">الأرقام القياسية</span><br /><span class="md">أفضل نتائجك ونجومك وانتصاراتك</span></span></button><button type="button" class="menu-btn lb-btn" data-menu="leaderboard"><span class="mi">📊</span><span><span class="mt">المتصدرين</span><br /><span class="md">أحسن 10 لاعبين في العالم</span></span></button><button type="button" class="menu-btn ach-btn" data-menu="achievements"><span class="mi">🏅</span><span><span class="mt">الإنجازات</span><br /><span class="md">إنجازات ورتبة حسب نجومك</span></span></button><button type="button" class="menu-btn daily-btn" data-menu="daily"><span class="mi">🎁</span><span><span class="mt">المكافأة اليومية</span><br /><span class="md" id="dailyMenuDesc">استلم عملات كل يوم — سلسلة أيام متتالية</span></span></button><button type="button" class="menu-btn hero-btn" data-menu="heroes"><span class="mi">🦸</span><span><span class="mt">الأبطال</span><br /><span class="md">اختار بطلك وقدرته قبل الجولة</span></span></button><button type="button" class="menu-btn season-btn" data-menu="season"><span class="mi">🎫</span><span><span class="mt">الموسم</span><br /><span class="md">تمريرة الموسم والمهام الأسبوعية والبرستيج</span></span></button><button type="button" class="menu-btn tree-btn" data-menu="tree"><span class="mi">🌳</span><span><span class="mt">شجرة المهارات</span><br /><span class="md">مهارات دايمة بتفضل معاك في كل جولة</span></span></button><button type="button" class="menu-btn progress-btn" data-menu="progress"><span class="mi">📈</span><span><span class="mt">تقدّمك</span><br /><span class="md">الكودكس والألقاب والتصنيف والزعيم العالمي</span></span></button><button type="button" class="menu-btn auth-btn" data-menu="auth"><span class="mi">👤</span><span><span class="mt" id="authMenuTitle">تسجيل الدخول</span> <span class="lb-rank" id="lbRankTag"></span><br /><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span></span></button>
    </div>
+   <div class="prerun-panel">
+    <div class="prerun-hero"><span class="prerun-label">🦸 بطلك الحالي</span><span class="prerun-hero-name" id="prerunHeroName">الكشّاف</span><button type="button" class="btn prerun-hero-btn" id="prerunHeroBtn">غيّر البطل</button></div>
+    <div class="map-picker" id="mapPickerMain">
+     <h3>🗺️ الساحة</h3>
+     <div class="map-list" id="mapListMain" role="group" aria-label="اختيار الساحة"></div>
+     <p class="map-note" id="mapNoteMain"></p>
+    </div>
+   </div>
+   <h3 class="modes-title">🎮 أوضاع تانية تلعبها</h3>
+   <div class="menu-grid modes-grid" id="modesGrid"></div>
+   <p class="fx-note">💡 وضع الدرافت والبرج بيستخدموا نظام الترقيات — كل ما تلفّل تختار ترقية. وكل الأوضاع فيها ترقيات درافت وأحداث عشوائية ونقط ضعف للزعماء. التصويب والضرب يدوي دايماً — مفيش أوتو إيم.</p>
    <p class="menu-privacy"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p>
    </div>
   </div>
@@ -1129,12 +1144,38 @@
   </div>
 
 
-  <div class="overlay menu-overlay" id="newStuffOverlay" hidden>
+  <div class="overlay menu-overlay" id="heroesOverlay" hidden>
    <div class="sub-panel">
-   <h2>🆕 أوضاع ومزايا جديدة</h2>
-   <p class="sub-desc">كل الأفكار الجديدة من بحث ألعاب الشوتينج — اختار قسم من فوق، وجرّب اللي يعجبك. التصويب والضرب يدوي دايماً — مفيش أوتو إيم في أي حاجة.</p>
-   <div class="fx-tabs" id="fxTabs" role="group" aria-label="أقسام المزايا الجديدة"></div>
-   <div id="fxBody"></div>
+   <h2>🦸 الأبطال</h2>
+   <p class="sub-desc">اختار بطلك قبل الجولة — كل بطل ليه قدرة وسلاح مختلفين.</p>
+   <div id="heroesBody"></div>
+   <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
+   </div>
+  </div>
+
+  <div class="overlay menu-overlay" id="seasonOverlay" hidden>
+   <div class="sub-panel">
+   <h2>🎫 الموسم</h2>
+   <p class="sub-desc">تمريرة الموسم، مهام الأسبوع، تقويم الدخول، والبرستيج.</p>
+   <div id="seasonBody"></div>
+   <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
+   </div>
+  </div>
+
+  <div class="overlay menu-overlay" id="treeOverlay" hidden>
+   <div class="sub-panel">
+   <h2>🌳 شجرة المهارات</h2>
+   <p class="sub-desc">مهارات دايمة بتشتريها بالنقاط وبتفضل معاك في كل جولة.</p>
+   <div id="treeBody"></div>
+   <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
+   </div>
+  </div>
+
+  <div class="overlay menu-overlay" id="progressOverlay" hidden>
+   <div class="sub-panel">
+   <h2>📈 تقدّمك</h2>
+   <p class="sub-desc">كل اللي جمعته وعملته في اللعبة — الكودكس والألقاب والتصنيف والزعيم العالمي في صفحة واحدة.</p>
+   <div id="progressBody"></div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -1532,8 +1573,9 @@
   function mapLoad() { try { var v = localStorage.getItem(MAP_STORE_KEY); if (v && MAPS[v]) mapCurrent = v; } catch (e) {} }
   function mapSave() { try { localStorage.setItem(MAP_STORE_KEY, mapCurrent); } catch (e) {} }
   function mapApply() { var m = MAPS[mapCurrent] || MAPS.classic; if (arena) { arena.style.setProperty("--arena-bg", m.bg); arena.style.setProperty("--arena-grid", m.grid); } }
-  function mapSelect(key) { if (!MAPS[key]) return; mapCurrent = key; mapSave(); mapApply(); var list = document.getElementById("mapList"); if (list) { var btns = list.querySelectorAll(".map-btn"); for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-map") === key); } var note = document.getElementById("mapNote"); if (note) note.textContent = "الساحة الحالية: " + MAPS[key].name + " — " + MAPS[key].desc; }
-  function mapBuildPicker() { var list = document.getElementById("mapList"); if (!list) return; list.innerHTML = ""; Object.keys(MAPS).forEach(function (key) { var m = MAPS[key]; var b = document.createElement("button"); b.type = "button"; b.className = "map-btn" + (key === mapCurrent ? " on" : ""); b.setAttribute("data-map", key); b.innerHTML = '<span class="map-name">' + m.name + '</span><span class="map-desc">' + m.desc + '</span>'; b.addEventListener("click", function () { mapSelect(key); }); list.appendChild(b); }); var note = document.getElementById("mapNote"); if (note) note.textContent = "الساحة الحالية: " + MAPS[mapCurrent].name + " — " + MAPS[mapCurrent].desc; }
+  function mapSelect(key) { if (!MAPS[key]) return; mapCurrent = key; mapSave(); mapApply(); ["mapList", "mapListMain"].forEach(function (lid) { var list = document.getElementById(lid); if (!list) return; var btns = list.querySelectorAll(".map-btn"); for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-map") === key); }); ["mapNote", "mapNoteMain"].forEach(function (nid) { var note = document.getElementById(nid); if (note) note.textContent = "الساحة الحالية: " + MAPS[key].name + " — " + MAPS[key].desc; }); }
+  function mapBuildPickerInto(listId, noteId) { var list = document.getElementById(listId); if (!list) return; list.innerHTML = ""; Object.keys(MAPS).forEach(function (key) { var m = MAPS[key]; var b = document.createElement("button"); b.type = "button"; b.className = "map-btn" + (key === mapCurrent ? " on" : ""); b.setAttribute("data-map", key); b.innerHTML = '<span class="map-name">' + m.name + '</span><span class="map-desc">' + m.desc + '</span>'; b.addEventListener("click", function () { mapSelect(key); }); list.appendChild(b); }); var note = document.getElementById(noteId); if (note) note.textContent = "الساحة الحالية: " + MAPS[mapCurrent].name + " — " + MAPS[mapCurrent].desc; }
+  function mapBuildPicker() { mapBuildPickerInto("mapList", "mapNote"); mapBuildPickerInto("mapListMain", "mapNoteMain"); }
   function mapDrawObstacles(size) {
    var m = MAPS[mapCurrent] || MAPS.classic; if (!m.obstacles || !m.obstacles.length) return;
    function rr(x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); }
@@ -1566,18 +1608,18 @@
    { name: "جحيم النار", goal: "اقضِ على 58 عدو — المعالجين والطيّارين ماليين الساحة", total: 58, pool: ["grunt","runner","shooter","splitter","flyer","flyer","healer","healer","dasher"], par: 2900, reward: "" },
    { name: "الظلام", goal: "اقضِ على 62 عدو — القنّاصين والمتفجر وصلوا", total: 62, pool: ["grunt","runner","shooter","shooter","marksman","marksman","splitter","bomber","flyer"], par: 3200, reward: "" },
    { name: "العاصفة الثلجية", goal: "اقضِ على 66 عدو — الداشر والمدرّع في الثلج", total: 66, pool: ["grunt","runner","dasher","dasher","tank","tank","shooter","splitter","bomber"], par: 3500, reward: "" },
-   { name: "جيش الظل", goal: "اقضِ على 72 عدو — كل الأنواع مع بعض", total: 72, pool: ["grunt","runner","shooter","splitter","dasher","tank","marksman","flyer","healer","bomber"], par: 3900, reward: "" },
-   { name: "الزعيم الثاني", goal: "اهزم الزعيم الثاني وحرّاسه", total: 18, pool: ["grunt","runner","shooter","splitter","bomber","marksman"], boss: true, par: 2800, reward: " ميزة جديدة: قنبلة إضافية في بداية كل جولة!" },
-   { name: "نار جهنم", goal: "اقضِ على 78 عدو — المتفجر بقى في كل حتة", total: 78, pool: ["runner","shooter","splitter","dasher","tank","marksman","flyer","healer","bomber","bomber"], par: 4500, reward: "" },
-   { name: "الحصار الحديدي", goal: "اقضِ على 84 عدو — المدرّعين محاصرينك", total: 84, pool: ["tank","tank","tank","grunt","runner","shooter","dasher","marksman","bomber","healer"], par: 4900, reward: "" },
-   { name: "عاصفة الموت", goal: "اقضِ على 90 عدو — عاصفة طيّارين وداشر", total: 90, pool: ["flyer","flyer","dasher","dasher","runner","shooter","marksman","splitter","bomber","bomber"], par: 5300, reward: "" },
-   { name: "الجحيم الأعمق", goal: "اقضِ على 96 عدو — الجحيم بيشتد", total: 96, pool: ["runner","dasher","shooter","splitter","tank","tank","marksman","flyer","healer","bomber","bomber"], par: 5700, reward: "" },
-   { name: "الزعيم الثالث", goal: "اهزم الزعيم الثالث وجيشه", total: 22, pool: ["runner","dasher","shooter","splitter","tank","marksman","flyer","bomber"], boss: true, par: 3000, reward: " ميزة جديدة: داش أسرع في كل الجولات!" },
-   { name: "نهاية العالم", goal: "اقضِ على 102 عدو — نهاية العالم قرّبت", total: 102, pool: ["runner","dasher","shooter","splitter","tank","tank","marksman","flyer","healer","bomber","bomber"], par: 6600, reward: "" },
-   { name: "الظلام الأبدي", goal: "اقضِ على 108 عدو — ظلام مالوش نهاية", total: 108, pool: ["dasher","shooter","marksman","marksman","splitter","tank","flyer","flyer","healer","bomber","bomber"], par: 7100, reward: "" },
-   { name: "جيش النهاية", goal: "اقضِ على 114 عدو — جيش النهاية وصل", total: 114, pool: ["runner","dasher","shooter","splitter","tank","tank","marksman","marksman","flyer","healer","bomber","bomber"], par: 7600, reward: "" },
-   { name: "قبل العرش", goal: "اقضِ على 120 عدو — خطوة واحدة من العرش", total: 120, pool: ["dasher","shooter","splitter","tank","tank","marksman","flyer","flyer","healer","healer","bomber","bomber"], par: 8100, reward: " ميزة جديدة: صحتك القصوى بقت 140!" },
-   { name: "ملك الظلام", goal: "اهزم ملك الظلام وجيشه — المعركة الأخيرة", total: 30, pool: ["runner","dasher","shooter","splitter","tank","marksman","flyer","healer","bomber","bomber"], boss: true, par: 4200, reward: " لقب أسطورة الساحة — سكن الأسطورة اتفتح!" },
+   { name: "جيش الظل", goal: "اقضِ على 72 عدو — كل الأنواع مع بعض", total: 72, pool: ["grunt","runner","shooter","splitter","dasher","tank","marksman","flyer","healer","bomber","shield"], par: 3900, reward: "" },
+   { name: "الزعيم الثاني", goal: "اهزم الزعيم الثاني وحرّاسه", total: 18, pool: ["grunt","runner","shooter","splitter","bomber","marksman","shield"], boss: true, par: 2800, reward: " ميزة جديدة: قنبلة إضافية في بداية كل جولة!" },
+   { name: "نار جهنم", goal: "اقضِ على 78 عدو — المتفجر بقى في كل حتة", total: 78, pool: ["runner","shooter","splitter","dasher","tank","marksman","flyer","healer","bomber","bomber","shield"], par: 4500, reward: "" },
+   { name: "الحصار الحديدي", goal: "اقضِ على 84 عدو — المدرّعين محاصرينك", total: 84, pool: ["tank","tank","tank","grunt","runner","shooter","dasher","marksman","bomber","healer","shield"], par: 4900, reward: "" },
+   { name: "عاصفة الموت", goal: "اقضِ على 90 عدو — عاصفة طيّارين وداشر", total: 90, pool: ["flyer","flyer","dasher","dasher","runner","shooter","marksman","splitter","bomber","bomber","shield","sniperE"], par: 5300, reward: "" },
+   { name: "الجحيم الأعمق", goal: "اقضِ على 96 عدو — الجحيم بيشتد", total: 96, pool: ["runner","dasher","shooter","splitter","tank","tank","marksman","flyer","healer","bomber","bomber","shield","sniperE"], par: 5700, reward: "" },
+   { name: "الزعيم الثالث", goal: "اهزم الزعيم الثالث وجيشه", total: 22, pool: ["runner","dasher","shooter","splitter","tank","marksman","flyer","bomber","shield","sniperE","goblin"], boss: true, par: 3000, reward: " ميزة جديدة: داش أسرع في كل الجولات!" },
+   { name: "نهاية العالم", goal: "اقضِ على 102 عدو — نهاية العالم قرّبت", total: 102, pool: ["runner","dasher","shooter","splitter","tank","tank","marksman","flyer","healer","bomber","bomber","shield","sniperE","goblin"], par: 6600, reward: "" },
+   { name: "الظلام الأبدي", goal: "اقضِ على 108 عدو — ظلام مالوش نهاية", total: 108, pool: ["dasher","shooter","marksman","marksman","splitter","tank","flyer","flyer","healer","bomber","bomber","shield","sniperE","goblin","necro"], par: 7100, reward: "" },
+   { name: "جيش النهاية", goal: "اقضِ على 114 عدو — جيش النهاية وصل", total: 114, pool: ["runner","dasher","shooter","splitter","tank","tank","marksman","marksman","flyer","healer","bomber","bomber","shield","sniperE","goblin","necro"], par: 7600, reward: "" },
+   { name: "قبل العرش", goal: "اقضِ على 120 عدو — خطوة واحدة من العرش", total: 120, pool: ["dasher","shooter","splitter","tank","tank","marksman","flyer","flyer","healer","healer","bomber","bomber","shield","sniperE","goblin","necro"], par: 8100, reward: " ميزة جديدة: صحتك القصوى بقت 140!" },
+   { name: "ملك الظلام", goal: "اهزم ملك الظلام وجيشه — المعركة الأخيرة", total: 30, pool: ["runner","dasher","shooter","splitter","tank","marksman","flyer","healer","bomber","bomber","shield","sniperE","goblin","necro"], boss: true, par: 4200, reward: " لقب أسطورة الساحة — سكن الأسطورة اتفتح!" },
    { name: "بوابة الجحيم", goal: "اقضِ على 126 عدو — الساحر ظهر في الساحة!", total: 126, pool: ["grunt","runner","shooter","splitter","dasher","tank","marksman","flyer","healer","bomber","sorcerer"], par: 7450, reward: "" },
    { name: "الساحر الأول", goal: "اقضِ على 132 عدو — السحرة بيستدعوا أعداء، خلّص عليهم الأول", total: 132, pool: ["sorcerer","sorcerer","grunt","runner","shooter","dasher","marksman","flyer","healer","bomber"], par: 7950, reward: "" },
    { name: "عاصفة السحر", goal: "اقضِ على 138 عدو — عاصفة سحر في الساحة", total: 138, pool: ["sorcerer","sorcerer","shooter","shooter","marksman","flyer","flyer","dasher","splitter","bomber","healer"], par: 8700, reward: "" },
@@ -1706,7 +1748,7 @@
   /* Per-run feature data (reset every run) */
   var FXR = {};
   function fxResetRun() {
-   FXR = { draftOn: false, xpGems: 0, turrets: [], slowmo: 0, slowmoActive: false, teamMeter: 0, teamUltReady: false, hazards: [], cover: [], shiftTimer: 20, supply: null, bloodMoon: false, mutator: weeklyMutator(), voteDone: false, director: { still: 0, untouched: 0 }, secretPortal: null, secretBoss: false, mirrorBoss: false, twinBoss: false, bossPhase: 0, weakOpen: 0, towerFloor: 0, towerTwist: null, loot: 0, lootKept: 0, portalOpen: false, core: null, coreHp: 0, blitzTime: 0, glass: false, pvp: false, pvpKills: {}, chaos: 0, chaosMode: null, weather: weatherToday(), weatherParts: [], hitStop: 0, bossSlowmo: 0, streakBest: 0, lowG: false, directorElite: 0, noDamageWave: true, dungeon: null, dungeonTimer: 0, dailySeed: false, worldBoss: false, worldBossHp: 0, worldBossMax: 0, ghostRec: [], ghostT: 0, roleBuffs: {}, communityDmg: 0 };
+   FXR = { draftOn: false, xpGems: 0, turrets: [], slowmo: 0, slowmoActive: false, teamMeter: 0, teamUltReady: false, hazards: [], cover: [], shiftTimer: 20, supply: null, bloodMoon: false, mutator: weeklyMutator(), voteDone: false, levelEventDone: false, director: { still: 0, untouched: 0 }, secretPortal: null, secretBoss: false, mirrorBoss: false, twinBoss: false, bossPhase: 0, weakOpen: 0, towerFloor: 0, towerTwist: null, loot: 0, lootKept: 0, portalOpen: false, core: null, coreHp: 0, blitzTime: 0, glass: false, pvp: false, pvpKills: {}, chaos: 0, chaosMode: null, weather: weatherToday(), weatherParts: [], hitStop: 0, bossSlowmo: 0, streakBest: 0, lowG: false, directorElite: 0, noDamageWave: true, dungeon: null, dungeonTimer: 0, dailySeed: false, worldBoss: false, worldBossHp: 0, worldBossMax: 0, ghostRec: [], ghostT: 0, roleBuffs: {}, communityDmg: 0 };
   }
   fxResetRun();
   function treeBonus(id) { var n = (FXS.skillTree && FXS.skillTree[id]) || 0; return n; }
@@ -2030,8 +2072,8 @@
    }
    if (state.runType === "bossrush") { allPlayers().forEach(function (pl) { pl.hp = Math.min(pl.maxHp, pl.hp + 30); }); }
    if (state.runType === "dungeon_tower" && n === 1) { spawnEnemy("boss"); var _db = state.enemies[state.enemies.length - 1]; if (_db) { var _dh = Math.round(60 * diff.hpMul * 3); _db.hp = _dh; _db.maxHp = _dh; _db.score = 1000; } showWaveBanner("🏰 زعيم البرج! اهزمه وخد 200 نقطة"); }
-   if ((state.runType === "endless" || state.runType === "draft" || state.runType === "tower") && n > 1 && n % 5 === 0) { setTimeout(function () { if (state.playing && state.wave === n && !state.paused) showVote(); }, 900); }
-   state.event = (state.runType !== "level" && n > 1 && n % 5 === 0 && (state.runType === "endless" || state.runType === "draft" || state.runType === "tower")) ? null : ((state.runType !== "level" && n > 1 && n % 5 === 0) ? WAVE_EVENTS[Math.floor(Math.random() * WAVE_EVENTS.length)].id : null);
+   if ((state.runType === "endless" || state.runType === "draft" || state.runType === "tower" || state.runType === "versus" || state.runType === "online") && n > 1 && n % 5 === 0) { setTimeout(function () { if (state.playing && state.wave === n && !state.paused) showVote(); }, 900); }
+   state.event = (state.runType !== "level" && n > 1 && n % 5 === 0 && (state.runType === "endless" || state.runType === "draft" || state.runType === "tower" || state.runType === "versus" || state.runType === "online")) ? null : ((state.runType !== "level" && n > 1 && n % 5 === 0) ? WAVE_EVENTS[Math.floor(Math.random() * WAVE_EVENTS.length)].id : null);
    if (n > 1) allPlayers().forEach(function (pl) { pl.bombs = Math.min(bombCap(), (pl.bombs || 0) + 1); });
    allPlayers().forEach(function (pl) { if (!pl.alive) { pl.alive = true; pl.downed = false; pl.reviveProgress = 0; pl.hp = 50; var s = arenaSize(); pl.x = s.w / 2 + (pl.num === 2 ? 60 : -60); pl.y = s.h / 2 + 40; } });
    var base = Math.round((4 + n * 3) * (diff === DIFFS.easy ? 0.8 : diff === DIFFS.hard ? 1.25 : 1));
@@ -2068,7 +2110,7 @@
   function killEnemy(e, idx, owner) {
    state.enemies.splice(idx, 1); var p = owner || state.player; p.kills++; p.combo++; p.streak = (p.streak || 0) + 1; onKillStreak(p, e); p.comboTimer = 3; if (p.combo > p.bestCombo) p.bestCombo = p.combo;
    if (mult(p) >= 5 && !p.combo5Rewarded) { p.combo5Rewarded = true; if ((p.bombs || 0) < bombCap()) { p.bombs = (p.bombs || 0) + 1; floater(p.x, p.y - 26, "كومبو ×5! قنبلة +1 💣", "#ffd23e"); } }
-   if (state.runType === "level") state.levelKills++;
+   if (state.runType === "level") { state.levelKills++; var _lc = LEVELS[state.level - 1]; if (_lc && !FXR.levelEventDone && state.levelKills >= Math.ceil(_lc.total / 2)) { FXR.levelEventDone = true; var _ev = WAVE_EVENTS[Math.floor(Math.random() * WAVE_EVENTS.length)]; state.event = _ev.id; if (_ev.id === "chaos") { FXR.chaos = 15; FXR.chaosMode = Math.random() < 0.5 ? "heal" : "hurt"; } showWaveBanner(_ev.banner); } }
    p.chain = (p.chainTimer > 0) ? (p.chain || 0) + 1 : 1; p.chainTimer = 2;
    var _cm = Math.min(8, 1 + Math.floor(p.chain / 3));
    var pts = e.score * mult(p) * _cm;
@@ -2531,8 +2573,7 @@
   }
 
 
-  /* ===== New stuff UI (44-50, 56-65) ===== */
-  var FX_TAB = "modes";
+  /* ===== FX sections (44-50, 56-65) — heroes / season / tree / progress as menu screens; modes live on the main menu ===== */
   function startMode(id) {
    var m = MODES.filter(function (x) { return x.id === id; })[0]; if (!m) return;
    if (m.locked) { var lk = m.locked(); if (lk) { showWaveBanner("🔒 " + lk); sfxError(); return; } }
@@ -2566,17 +2607,11 @@
    for (var i = 0; i < 7; i++) { var dd = new Date(); dd.setDate(d.getDate() - (6 - i)); var k = dd.getFullYear() + "-" + (dd.getMonth() + 1) + "-" + dd.getDate(); var done = !!(FXS.loginCal || {})[k]; var isToday = k === daySeedStr(); out += '<div class="fx-card' + (done ? ' sel' : '') + '"><div class="fx-nm">' + days[dd.getDay()] + (isToday ? ' (النهاردة)' : '') + '</div><div class="fx-ds">' + (done ? '✓ اتاخدت' : ('+' + rewards[i] + ' نقطة')) + '</div></div>'; }
    return out + '</div><p class="fx-note">المكافأة بتكبر مع كل يوم ورا بعض — اليوم السابع في السلسلة +500 نقطة.</p>';
   }
-  function renderNewStuff() {
-   var tabs = [["modes", "🎮 الأوضاع"], ["season", "🎫 الموسم"], ["tree", "🌳 شجرة المهارات"], ["heroes", "🦸 الأبطال"], ["codex", "📖 الكودكس"], ["titles", "🏅 الألقاب"], ["ranked", "🏆 التصنيف"], ["world", "🌍 الزعيم العالمي"]];
-   var tabsEl = document.getElementById("fxTabs"); if (!tabsEl) return;
-   tabsEl.innerHTML = "";
-   tabs.forEach(function (t) { var b = document.createElement("button"); b.type = "button"; b.className = "fx-tab" + (FX_TAB === t[0] ? " on" : ""); b.textContent = t[1]; b.addEventListener("click", function () { FX_TAB = t[0]; renderNewStuff(); }); tabsEl.appendChild(b); });
-   var body = document.getElementById("fxBody"); if (!body) return;
+  /* ===== FX sections — heroes / season / tree / progress (ex "new stuff" silo, now first-class menu screens) ===== */
+  var FX_SECTION = "heroesOverlay";
+  function fxSectionHtml(section) {
    var h = "";
-   if (FX_TAB === "modes") {
-    h = '<div class="fx-grid">' + MODES.map(function (m) { var lk = m.locked ? m.locked() : null; return '<div class="fx-card"><div class="fx-ic">' + m.icon + '</div><div class="fx-nm">' + m.name + '</div><div class="fx-ds">' + m.desc + '</div>' + (lk ? '<div class="fx-lock">🔒 ' + lk + '</div>' : '<button type="button" class="btn fx-play" data-mode="' + m.id + '">▶ العب</button>') + '</div>'; }).join("") + '</div>';
-    h += '<p class="fx-note">💡 وضع الدرافت والبرج بيستخدموا نظام الترقيات — كل ما تلفّل تختار ترقية. كل الأسلحة والقدرات يدوية 100% — مفيش أوتو إيم.</p>';
-   } else if (FX_TAB === "season") {
+   if (section === "season") {
     var tier = FXS.seasonTier || 0, xp = FXS.seasonXP || 0, need = 500 * (tier + 1);
     h = '<div class="fx-panel"><h3>🎫 تمريرة الموسم — ' + seasonId() + '</h3><p>مستواك: <b>' + tier + ' / ' + SEASON_TIERS + '</b> · خبرة: ' + xp + ' / ' + need + (isWeekend() ? ' · 🎉 ويك إند مزدوج — خبرة ×2 شغالة!' : '') + '</p><div class="fx-bar"><div class="fx-bar-fill" style="width:' + Math.min(100, Math.round(xp / need * 100)) + '%"></div></div>';
     h += '<p>المتغيّر الأسبوعي: <b>' + (FXR.mutator ? FXR.mutator.name + ' — ' + FXR.mutator.desc : '—') + '</b></p>';
@@ -2588,43 +2623,74 @@
     var _chainDone = WEEKLY_QUESTS.every(function (q) { return (FXS.weeklyClaimed || {})[_wk + "_" + q.id]; });
     if (_chainDone) h += '<p>🏆 خلّصت سلسلة الأسبوع كاملة!</p>';
     h += '<h4>🗓️ تقويم الدخول — 7 أيام</h4>' + loginCalendarHtml() + '</div>';
-   } else if (FX_TAB === "tree") {
+   } else if (section === "tree") {
     h = '<div class="fx-panel"><h3>🌳 شجرة المهارات الدائمة</h3><p>نقاطك: <b>' + state.coins + '</b> — المهارات دي بتفضل معاك في كل جولة.</p><div class="fx-grid">' + SKILL_TREE.map(function (n) { var lv = (FXS.skillTree || {})[n.id] || 0; var maxed = lv >= n.max; var cost = n.cost * (lv + 1); return '<div class="fx-card"><div class="fx-ic">' + n.icon + '</div><div class="fx-nm">' + n.name + ' — ' + lv + '/' + n.max + '</div><div class="fx-ds">' + n.desc + '</div>' + (maxed ? '<div class="fx-lock">✅ ماكس</div>' : '<button type="button" class="btn fx-tree" data-node="' + n.id + '" data-cost="' + cost + '">اشتري بـ ' + cost + ' نقطة</button>') + '</div>'; }).join("") + '</div></div>';
-   } else if (FX_TAB === "heroes") {
+   } else if (section === "heroes") {
     h = '<div class="fx-panel"><h3>🦸 الأبطال — اختار بطلك قبل الجولة</h3><div class="fx-grid">' + HEROES.map(function (hb) { var un = (FXS.unlockedHeroes || {})[hb.id]; var sel = FXS.hero === hb.id; var needTxt = hb.stars ? ('محتاج ★ ' + hb.stars) : (hb.cost ? (hb.cost + ' نقطة') : 'مجاني'); return '<div class="fx-card' + (sel ? ' sel' : '') + '"><div class="fx-ic">' + hb.icon + '</div><div class="fx-nm">' + hb.name + '</div><div class="fx-ds">' + hb.desc + '</div>' + (sel ? '<div class="fx-lock">✓ البطل الحالي</div>' : (un ? '<button type="button" class="btn fx-hero" data-hero="' + hb.id + '">اختار البطل</button>' : '<button type="button" class="btn fx-hero-buy" data-hero="' + hb.id + '" data-cost="' + (hb.cost || 0) + '" data-stars="' + (hb.stars || 0) + '">افتح — ' + needTxt + '</button>')) + '</div>'; }).join("") + '</div></div>';
-   } else if (FX_TAB === "codex") {
+   } else if (section === "codex") {
     h = '<div class="fx-panel"><h3>📖 كودكس الوحوش — كل عدو وقعتّه بيتسجل هنا</h3><div class="fx-grid">' + Object.keys(ENEMY_NAMES).map(function (k) { var c = (FXS.codex || {})[k] || 0; return '<div class="fx-card"><div class="fx-nm">' + ENEMY_NAMES[k] + '</div><div class="fx-ds">قتلت منهم: <b>' + c + '</b></div></div>'; }).join("") + '</div>';
     h += '<h4>⚔️ إتقان الأسلحة</h4><div class="fx-grid">' + WEAPON_ORDER.map(function (w) { var xpw = (FXS.weaponXP || {})[w] || 0; var lv = Math.floor(xpw / 100); return '<div class="fx-card"><div class="fx-nm">' + (WEAPONS[w] ? WEAPONS[w].name : w) + '</div><div class="fx-ds">مستوى الإتقان: <b>' + lv + '</b> · خبرة: ' + xpw + '</div></div>'; }).join("") + '</div></div>';
-   } else if (FX_TAB === "titles") {
+   } else if (section === "titles") {
     h = '<div class="fx-panel"><h3>🏅 الألقاب — اختار لقب يظهر مع اسمك</h3><div class="fx-grid">' + TITLES.map(function (t) { var un = titleUnlocked(t); var sel = FXS.title === t.id; return '<div class="fx-card' + (sel ? ' sel' : '') + '"><div class="fx-nm">' + t.name + '</div><div class="fx-ds">' + (un ? (sel ? '✓ اللقب الحالي' : 'مفتوح') : '🔒 لسه مقفول') + '</div>' + (un && !sel ? '<button type="button" class="btn fx-title" data-title="' + t.id + '">اختار اللقب</button>' : '') + '</div>'; }).join("") + '</div></div>';
-   } else if (FX_TAB === "ranked") {
+   } else if (section === "ranked") {
     var sc = FXS.seasonScore || 0;
     h = '<div class="fx-panel"><h3>🏆 التصنيف الموسمي — ' + seasonId() + '</h3><p>أحسن نتيجة في الموسم: <b>' + sc + '</b> · دوريك: <b>' + rankLeague(sc) + '</b></p><p>الدوريات: برونزي &lt; 7000 · فضي 7000+ · ذهبي 15000+ · ماسي 30000+ · ماستر 50000+</p>';
     h += '<h4>🏰 عشيرتك</h4><p>' + (FXS.clan ? ('عشيرتك: <b>' + escapeHtml(FXS.clan.name) + '</b> [' + escapeHtml(FXS.clan.tag) + '] · هدف العشيرة: ' + (FXS.clanGoal || 0) + ' نقطة') : 'لسه معندكش عشيرة — اعمل واحدة وادعو صحابك.') + '</p><div class="room-row"><input id="fxClanName" class="code-in" maxlength="20" placeholder="اسم العشيرة" /><button type="button" class="btn" id="fxClanBtn">🏰 اعمل عشيرة</button></div>';
     h += '<h4>👻 شبح أحسن جولة</h4><p>أحسن نتيجة مسجلة للشبح: <b>' + (FXS.ghostScore || 0) + '</b></p><button type="button" class="btn" id="fxGhostBtn">' + (FXS.ghostOn ? '👻 الشبح شغال — دوس تقفله' : '👻 شغّل الشبح — شوف نسخة من أحسن جولاتك بتلعب جنبك') + '</button></div>';
-   } else if (FX_TAB === "world") {
+   } else if (section === "world") {
     var wb = FXS.worldBossDmg || 0;
     h = '<div class="fx-panel"><h3>🌍 الزعيم العالمي — حرب المجتمع</h3><p>كل زعيم بتوقّعه بيزوّد الضرر على الزعيم العالمي. لما الضرر يوصل 100,000 الزعيم بيقع وكل المشاركين بياخدوا +500 نقطة.</p><p>الضرر المجمع: <b>' + wb.toLocaleString("en-US") + ' / 100,000</b></p><div class="fx-bar"><div class="fx-bar-fill" style="width:' + Math.min(100, Math.round(wb / 1000)) + '%"></div></div><p>💡 كل زعيم في أي وضع بيضيف صحة الزعيم القصوى للضرر المجمع.</p></div>';
    }
-   body.innerHTML = h;
+   return h;
+  }
+  function bindFxBody(body) {
    body.querySelectorAll(".fx-play").forEach(function (b) { b.addEventListener("click", function () { startMode(b.getAttribute("data-mode")); }); });
-   body.querySelectorAll(".fx-tree").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-node"); var cost = parseInt(b.getAttribute("data-cost"), 10); var lv = (FXS.skillTree[id] || 0); var node = SKILL_TREE.filter(function (x) { return x.id === id; })[0]; if (!node || lv >= node.max) return; if (state.coins < cost) { sfxError(); showWaveBanner("ناقصك نقاط — العب وكسب نقاط من المهام"); return; } state.coins -= cost; FXS.skillTree[id] = lv + 1; saveProgress(); tone(880, 0.12, "sine", 0.12); renderNewStuff(); }); });
-   body.querySelectorAll(".fx-hero").forEach(function (b) { b.addEventListener("click", function () { FXS.hero = b.getAttribute("data-hero"); saveProgress(); renderNewStuff(); }); });
-   body.querySelectorAll(".fx-hero-buy").forEach(function (b) { b.addEventListener("click", function () { var hb = findHero(b.getAttribute("data-hero")); var cost = parseInt(b.getAttribute("data-cost"), 10) || 0; var stars = parseInt(b.getAttribute("data-stars"), 10) || 0; if (stars && totalStars() < stars) { sfxError(); return; } if (cost && state.coins < cost) { sfxError(); return; } state.coins -= cost; FXS.unlockedHeroes[hb.id] = true; FXS.hero = hb.id; saveProgress(); tone(880, 0.12, "sine", 0.12); renderNewStuff(); }); });
-   body.querySelectorAll(".fx-title").forEach(function (b) { b.addEventListener("click", function () { FXS.title = b.getAttribute("data-title"); saveProgress(); renderNewStuff(); }); });
-   body.querySelectorAll(".fx-wq-claim").forEach(function (b) { b.addEventListener("click", function () { var qid = b.getAttribute("data-q"); var wk = weekNumber(); FXS.weeklyClaimed = FXS.weeklyClaimed || {}; if (FXS.weeklyClaimed[wk + "_" + qid]) return; FXS.weeklyClaimed[wk + "_" + qid] = true; state.coins += 200; var allDone = WEEKLY_QUESTS.every(function (q) { return FXS.weeklyClaimed[wk + "_" + q.id]; }); if (allDone && !(FXS.weeklyChainDone || {})[wk]) { FXS.weeklyChainDone = FXS.weeklyChainDone || {}; FXS.weeklyChainDone[wk] = true; state.coins += 500; showWaveBanner("🏆 سلسلة الأسبوع كاملة! +500 نقطة بونص"); } saveProgress(); tone(880, 0.12, "sine", 0.12); renderNewStuff(); }); });
-   var pb2 = document.getElementById("fxPrestigeBtn"); if (pb2) pb2.addEventListener("click", function () { FXS.prestige = (FXS.prestige || 0) + 1; FXS.seasonXP = 0; FXS.seasonTier = 0; saveProgress(); showWaveBanner("🔄 برستيج " + FXS.prestige + "! +5% خبرة موسم دايماً"); renderNewStuff(); });
-   var cb = document.getElementById("fxClanBtn"); if (cb) cb.addEventListener("click", function () { var inp = document.getElementById("fxClanName"); var nm = inp ? inp.value.trim().slice(0, 20) : ""; if (nm.length < 3) { sfxError(); return; } FXS.clan = { name: nm, tag: nm.slice(0, 3).toUpperCase() }; FXS.clanGoal = 0; saveProgress(); renderNewStuff(); });
-   var gb = document.getElementById("fxGhostBtn"); if (gb) gb.addEventListener("click", function () { FXS.ghostOn = !FXS.ghostOn; saveProgress(); renderNewStuff(); });
+   body.querySelectorAll(".fx-tree").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-node"); var cost = parseInt(b.getAttribute("data-cost"), 10); var lv = (FXS.skillTree[id] || 0); var node = SKILL_TREE.filter(function (x) { return x.id === id; })[0]; if (!node || lv >= node.max) return; if (state.coins < cost) { sfxError(); showWaveBanner("ناقصك نقاط — العب وكسب نقاط من المهام"); return; } state.coins -= cost; FXS.skillTree[id] = lv + 1; saveProgress(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-hero").forEach(function (b) { b.addEventListener("click", function () { FXS.hero = b.getAttribute("data-hero"); saveProgress(); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-hero-buy").forEach(function (b) { b.addEventListener("click", function () { var hb = findHero(b.getAttribute("data-hero")); var cost = parseInt(b.getAttribute("data-cost"), 10) || 0; var stars = parseInt(b.getAttribute("data-stars"), 10) || 0; if (stars && totalStars() < stars) { sfxError(); return; } if (cost && state.coins < cost) { sfxError(); return; } state.coins -= cost; FXS.unlockedHeroes[hb.id] = true; FXS.hero = hb.id; saveProgress(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-title").forEach(function (b) { b.addEventListener("click", function () { FXS.title = b.getAttribute("data-title"); saveProgress(); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-wq-claim").forEach(function (b) { b.addEventListener("click", function () { var qid = b.getAttribute("data-q"); var wk = weekNumber(); FXS.weeklyClaimed = FXS.weeklyClaimed || {}; if (FXS.weeklyClaimed[wk + "_" + qid]) return; FXS.weeklyClaimed[wk + "_" + qid] = true; state.coins += 200; var allDone = WEEKLY_QUESTS.every(function (q) { return FXS.weeklyClaimed[wk + "_" + q.id]; }); if (allDone && !(FXS.weeklyChainDone || {})[wk]) { FXS.weeklyChainDone = FXS.weeklyChainDone || {}; FXS.weeklyChainDone[wk] = true; state.coins += 500; showWaveBanner("🏆 سلسلة الأسبوع كاملة! +500 نقطة بونص"); } saveProgress(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
+   var pb2 = body.querySelector("#fxPrestigeBtn"); if (pb2) pb2.addEventListener("click", function () { FXS.prestige = (FXS.prestige || 0) + 1; FXS.seasonXP = 0; FXS.seasonTier = 0; saveProgress(); showWaveBanner("🔄 برستيج " + FXS.prestige + "! +5% خبرة موسم دايماً"); renderFxSection(FX_SECTION); });
+   var cb = body.querySelector("#fxClanBtn"); if (cb) cb.addEventListener("click", function () { var inp = body.querySelector("#fxClanName"); var nm = inp ? inp.value.trim().slice(0, 20) : ""; if (nm.length < 3) { sfxError(); return; } FXS.clan = { name: nm, tag: nm.slice(0, 3).toUpperCase() }; FXS.clanGoal = 0; saveProgress(); renderFxSection(FX_SECTION); });
+   var gb = body.querySelector("#fxGhostBtn"); if (gb) gb.addEventListener("click", function () { FXS.ghostOn = !FXS.ghostOn; saveProgress(); renderFxSection(FX_SECTION); });
+  }
+  function renderFxSection(screenId) {
+   FX_SECTION = screenId;
+   var body = null, h = "";
+   if (screenId === "heroesOverlay") { body = document.getElementById("heroesBody"); h = fxSectionHtml("heroes"); }
+   else if (screenId === "seasonOverlay") { body = document.getElementById("seasonBody"); h = fxSectionHtml("season"); }
+   else if (screenId === "treeOverlay") { body = document.getElementById("treeBody"); h = fxSectionHtml("tree"); }
+   else if (screenId === "progressOverlay") { body = document.getElementById("progressBody"); h = fxSectionHtml("codex") + fxSectionHtml("titles") + fxSectionHtml("ranked") + fxSectionHtml("world"); }
+   if (!body) return;
+   body.innerHTML = h;
+   bindFxBody(body);
+  }
+  /* Modes as first-class main-menu choices (built from the MODES array) */
+  function renderModesGrid() {
+   var grid = document.getElementById("modesGrid"); if (!grid) return;
+   grid.innerHTML = "";
+   MODES.forEach(function (m) {
+    var lk = m.locked ? m.locked() : null;
+    var b = document.createElement("button"); b.type = "button"; b.className = "menu-btn mode-btn";
+    b.innerHTML = '<span class="mi">' + m.icon + '</span><span><span class="mt">' + m.name + '</span><br /><span class="md">' + (lk ? '🔒 ' + lk : m.desc) + '</span></span>';
+    b.addEventListener("click", function () { startMode(m.id); });
+    grid.appendChild(b);
+   });
+  }
+  /* Pre-run strip on the main menu: current hero + map */
+  function renderPrerun() {
+   var h = findHero(FXS.hero || "scout");
+   var el = document.getElementById("prerunHeroName"); if (el) el.textContent = h.icon + " " + h.name + " — " + h.desc;
+   mapBuildPickerInto("mapListMain", "mapNoteMain");
   }
 
   function startRun(runType, levelNum) {
    if (runType) state.runType = runType;
    fxResetRun();
-   if (state.runType === "draft" || state.runType === "tower") FXR.draftOn = true;
+   if (state.runType !== "online") FXR.draftOn = true; /* draft XP gems + 1-of-3 upgrades in every offline mode (levels/endless/duo/FX modes) — online stays off so the host/guest snapshot sync can't desync */
    if (state.runType === "glass") FXR.glass = true;
    if (state.runType === "pvp") FXR.pvp = true;
-   if (Math.random() < 0.1 && (state.runType === "endless" || state.runType === "draft")) { FXR.bloodMoon = true; }
+   if (Math.random() < 0.1) { FXR.bloodMoon = true; }
    FXR.lowG = (typeof mapCurrent !== "undefined" && mapCurrent === "moon");
    fxModeInit();
    var _mc = MAPS[mapCurrent] || MAPS.classic; FXR.cover = (_mc.cover || []).map(function (c) { return { x: c.x, y: c.y, w: c.w, h: c.h, hp: 3 }; });
@@ -2635,7 +2701,7 @@
    ac(); requestWakeLock(); 
    var rh0 = document.getElementById("rotateHint"); if (rh0 && rh0.classList.contains("show-portrait")) setTimeout(function () { rh0.classList.remove("show-portrait"); }, 6000);
    document.body.classList.add("in-game"); state.paused = false; state.recordedEnd = false;
-   ["pauseOverlay","startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","newStuffOverlay","draftOverlay","voteOverlay"].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
+   ["pauseOverlay","startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","heroesOverlay","seasonOverlay","treeOverlay","progressOverlay","draftOverlay","voteOverlay"].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
    var pb2 = document.getElementById("pauseBtn"); if (pb2) { pb2.hidden = false; pb2.textContent = "⏸ إيقاف"; }
    fitCanvas(); state.playing = true;
    var done = completedMaxLevel();
@@ -2778,7 +2844,7 @@
    pill.classList.add("show");
   }
   /* Menu navigation */
-  var MENU_SCREENS = ["startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","endOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","authOverlay","lbOverlay","achOverlay","dailyOverlay","newStuffOverlay"];
+  var MENU_SCREENS = ["startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","endOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","authOverlay","lbOverlay","achOverlay","dailyOverlay","heroesOverlay","seasonOverlay","treeOverlay","progressOverlay"];
   function showMenu(screenId) {
    if (typeof NET !== "undefined" && NET.active && screenId !== "roomsOverlay" && screenId !== "mvpOverlay") leaveRoom(true);
    state.playing = false; state.paused = false; releaseWakeLock();
@@ -2802,8 +2868,8 @@
    if (screenId === "menuSettingsOverlay") syncMenuSettings();
    if (screenId === "missionsOverlay") renderMissions();
    if (screenId === "skinsOverlay") renderSkins();
-   if (screenId === "startOverlay") claimLoginDay();
-   if (screenId === "newStuffOverlay") renderNewStuff();
+   if (screenId === "startOverlay") { claimLoginDay(); renderPrerun(); renderModesGrid(); }
+   if (screenId === "heroesOverlay" || screenId === "seasonOverlay" || screenId === "treeOverlay" || screenId === "progressOverlay") renderFxSection(screenId);
    if (screenId === "lbOverlay") lbLoad();
    if (screenId === "achOverlay") achRender();
    if (screenId === "dailyOverlay") dailyRender();
@@ -3082,11 +3148,12 @@
  var prlb = document.getElementById("pauseResetLayoutBtn"); if (prlb) prlb.addEventListener("click", function () { applyPreset("classic"); applyCtrlSize(100); applyCtrlOpacity(100); });
   window.addEventListener("resize", function () { fitCanvas(); var size = arenaSize(); allPlayers().forEach(function (p) { if (!p.x) resetPlayers(); p.x = Math.max(p.r + 4, Math.min(size.w - p.r - 4, p.x)); p.y = Math.max(p.r + 4, Math.min(size.h - p.r - 4, p.y)); }); if (!state.playing) draw(); });
   document.getElementById("startBtn").addEventListener("click", function () { startRun("endless"); });
+  var phb = document.getElementById("prerunHeroBtn"); if (phb) phb.addEventListener("click", function () { showMenu("heroesOverlay"); });
   document.getElementById("againBtn").addEventListener("click", startGame);
   document.getElementById("duoStartBtn").addEventListener("click", function () { startRun("versus"); });
   document.querySelectorAll("[data-menu]").forEach(function (b) {
    b.addEventListener("click", function () {
-   var map = { levels: "levelsOverlay", duo: "duoOverlay", how: "howOverlay", settings: "menuSettingsOverlay", records: "recordsOverlay", missions: "missionsOverlay", skins: "skinsOverlay", auth: "authOverlay", leaderboard: "lbOverlay", achievements: "achOverlay", daily: "dailyOverlay" };
+   var map = { levels: "levelsOverlay", duo: "duoOverlay", how: "howOverlay", settings: "menuSettingsOverlay", records: "recordsOverlay", missions: "missionsOverlay", skins: "skinsOverlay", auth: "authOverlay", leaderboard: "lbOverlay", achievements: "achOverlay", daily: "dailyOverlay", heroes: "heroesOverlay", season: "seasonOverlay", tree: "treeOverlay", progress: "progressOverlay" };
    tone(660, 0.05, "square", 0.04);
    showMenu(map[b.getAttribute("data-menu")]);
    });
