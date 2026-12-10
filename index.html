@@ -2682,7 +2682,6 @@
   function showHint(txt) { var hp = document.getElementById("hintPill"); if (!hp) return; hp.textContent = txt; hp.classList.add("show"); clearTimeout(showHint._t); showHint._t = setTimeout(function () { hp.classList.remove("show"); }, 3600); }
   function fmtTime(sec) { var m = Math.floor(sec / 60), ss = Math.floor(sec % 60); return m + ":" + (ss < 10 ? "0" : "") + ss; }
   function recordRun() {
-   saveProgress();
    var p = state.player, p2 = state.player2;
    var tot = isDuo() ? p.score + p2.score : p.score;
    if (tot > state.bestScore) state.bestScore = tot;
@@ -2691,6 +2690,7 @@
    if (k > state.bestKills) state.bestKills = k;
    var bc = Math.max(p.bestCombo, isDuo() ? p2.bestCombo : 0);
    if (bc > state.bestComboAll) state.bestComboAll = bc;
+   saveProgress();
   }
   function spawnConfetti(id) {
    var box = document.getElementById(id); if (!box) return; box.innerHTML = "";
@@ -4077,8 +4077,8 @@
    });
    if (mvp) ensureSessionEntry(mvp.slot, mvp.name).wins += 1;
    if (mvp && mvp.slot === NET.mySlot) missionProgress("roomWin", 1);
-   recordRun();
    if (mvp && mvp.slot === NET.mySlot) state.coins += 100;
+   recordRun();
    broadcast({ t: "end", results: results, mvpSlot: mvp ? mvp.slot : 0, session: NET.session });
    showMvp(results, mvp ? mvp.slot : 0);
    if (isNetHost() && NET.isPublic) trackLobbyRoom();
@@ -4391,6 +4391,11 @@
   var saveCloudTimer=null;
   function saveProgressCloud(){ if(!sb || !sbUser) return; clearTimeout(saveCloudTimer); saveCloudTimer=setTimeout(function(){ var prog=collectProgress(); sb.from("player_profiles").upsert({id:sbUser.id, username:(sbUser.user_metadata&&sbUser.user_metadata.username)||sbUser.email, display_name:(sbUser.user_metadata&&sbUser.user_metadata.display_name)||null, progress:prog, best_score:state.bestScore||0, best_wave:state.bestWave||0, updated_at:new Date().toISOString()}).then(function(r){ if(r.error) console.warn("cloud save failed", r.error.message); }); }, 800); }
   function saveProgress(){ saveProgressLocal(); saveProgressCloud(); }
+  function saveProgressCloudNow(){ if(!sb || !sbUser) return; clearTimeout(saveCloudTimer); try{ var prog=collectProgress(); fetch(SUPABASE_URL+"/rest/v1/player_profiles?on_conflict=id", {method:"POST", headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON,"Authorization":"Bearer "+SUPABASE_ANON,"Prefer":"resolution=merge-duplicates"}, body:JSON.stringify({id:sbUser.id, username:(sbUser.user_metadata&&sbUser.user_metadata.username)||sbUser.email, display_name:(sbUser.user_metadata&&sbUser.user_metadata.display_name)||null, progress:prog, best_score:state.bestScore||0, best_wave:state.bestWave||0, updated_at:new Date().toISOString()}), keepalive:true}).catch(function(){}); }catch(e){} }
+  function saveProgressNow(){ saveProgressLocal(); saveProgressCloudNow(); }
+  window.addEventListener("pagehide", function(){ saveProgressNow(); });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) saveProgressNow(); });
+  setInterval(function(){ if(state.playing) saveProgress(); }, 30000);
   function refreshAuthUI(){ var t=document.getElementById("authMenuTitle"), d=document.getElementById("authMenuDesc"), u=document.getElementById("authUser"), lo=document.getElementById("authLogout"); if(sbUser){ var nm=(sbUser.user_metadata&&sbUser.user_metadata.username)||(sbUser.email||"لاعب"); if(t) t.textContent="مسجّل: "+nm; if(d) d.textContent="تقدّمك بيتحفظ على حسابك — دوس للخروج أو تغيير الحساب"; if(u){ u.hidden=false; u.textContent="مسجّل دخول باسم: "+nm; } if(lo) lo.hidden=false; } else { if(t) t.textContent="تسجيل الدخول"; if(d) d.textContent="احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف"; if(u) u.hidden=true; if(lo) lo.hidden=true; } var lb=document.getElementById("linkEmailBox"), rr=document.getElementById("recoveryReminder"), needLink=needsRecoveryEmail(); if(lb) lb.hidden=!needLink; if(rr) rr.hidden=!needLink; lbRefreshRank(); }
   /* ===== Password recovery + linked recovery email (world-games style) ===== */
   var recoveryPending=false, authListenerOn=false;
@@ -4465,7 +4470,40 @@
    });
    var rb=document.getElementById("recoveryReminderBtn"); if(rb) rb.addEventListener("click", function(){ showAuthMain(); showMenu("authOverlay"); });
   }
-  function afterLogin(user){ sbUser=user; if(_oauthReturn){ _oauthReturn=false; logEvent("login"); } refreshAuthUI(); var local=loadProgressLocal(); if(sb){ sb.from("player_profiles").select("progress").eq("id", user.id).maybeSingle().then(function(r){ var cloud=r.data&&r.data.progress; var cloudScore=(cloud&&((cloud.unlockedLevel||1)*10+Object.keys(cloud.levelStars||{}).length))||0, localScore=((local&&local.unlockedLevel)||1)*10+Object.keys((local&&local.levelStars)||{}).length; if(cloud && cloudScore>=localScore) applyProgress(cloud); else if(local) applyProgress(local); saveProgress(); refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
+  /* ===== Cloud sync merge: per-field, never erases the other device's progress ===== */
+  function loadLocalSave(){ try{ var raw=localStorage.getItem("firezone-save-v1"); if(!raw) return null; var d=JSON.parse(raw); if(!d||!d.progress) return null; return d; }catch(e){ return null; } }
+  function mergeMap(a,b){ var out={}, k; a=a||{}; b=b||{}; for(k in a) out[k]=a[k]; for(k in b){ var av=out[k], bv=b[k]; if(typeof av==="number"&&typeof bv==="number") out[k]=Math.max(av,bv); else if(bv===true||av===true) out[k]=true; else if(bv!==undefined&&bv!==null) out[k]=bv; } return out; }
+  function mergeFx(c,l,newerIsCloud){ var out={}, k, keys={}; c=c||{}; l=l||{}; for(k in c) keys[k]=1; for(k in l) keys[k]=1; for(k in keys){ var cv=c[k], lv=l[k]; if(cv===undefined||cv===null){ out[k]=lv; continue; } if(lv===undefined||lv===null){ out[k]=cv; continue; } if(typeof cv==="number"&&typeof lv==="number"){ out[k]=Math.max(cv,lv); continue; } if(k==="ghost"){ out[k]=(c.ghostScore||0)>=(l.ghostScore||0)?cv:lv; continue; } if(Array.isArray(cv)||Array.isArray(lv)){ out[k]=newerIsCloud?cv:lv; continue; } if(typeof cv==="object"&&typeof lv==="object"){ out[k]=mergeMap(cv,lv); continue; } out[k]=newerIsCloud?cv:lv; } return out; }
+  function mergeProgress(cloud, local, cloudAt, localAt){
+   cloud=cloud||{}; local=local||{};
+   var newerIsCloud=(cloudAt||0)>=(localAt||0);
+   var out={};
+   out.unlockedLevel=Math.max(cloud.unlockedLevel||1, local.unlockedLevel||1);
+   out.levelStars=mergeMap(cloud.levelStars, local.levelStars);
+   out.levelBest=mergeMap(cloud.levelBest, local.levelBest);
+   out.bestScore=Math.max(cloud.bestScore||0, local.bestScore||0);
+   out.bestWave=Math.max(cloud.bestWave||0, local.bestWave||0);
+   out.bestKills=Math.max(cloud.bestKills||0, local.bestKills||0);
+   out.bestComboAll=Math.max(cloud.bestComboAll||0, local.bestComboAll||0);
+   out.coins=Math.max(cloud.coins||0, local.coins||0);
+   out.skin=newerIsCloud?(cloud.skin||local.skin):(local.skin||cloud.skin);
+   out.gunSkin=newerIsCloud?(cloud.gunSkin||local.gunSkin):(local.gunSkin||cloud.gunSkin);
+   out.unlockedSkins=mergeMap(cloud.unlockedSkins, local.unlockedSkins);
+   out.unlockedGuns=mergeMap(cloud.unlockedGuns, local.unlockedGuns);
+   out.missionProgress=mergeMap(cloud.missionProgress, local.missionProgress);
+   out.missionClaimed=mergeMap(cloud.missionClaimed, local.missionClaimed);
+   out.duoWins=mergeMap(cloud.duoWins, local.duoWins);
+   out.controlMode=newerIsCloud?(cloud.controlMode||local.controlMode):(local.controlMode||cloud.controlMode);
+   out.aimAssist=newerIsCloud?((cloud.aimAssist!==undefined)?cloud.aimAssist:local.aimAssist):((local.aimAssist!==undefined)?local.aimAssist:cloud.aimAssist);
+   out.quality=newerIsCloud?(cloud.quality||local.quality):(local.quality||cloud.quality);
+   out.achievements=mergeMap(cloud.achievements, local.achievements);
+   var cDate=cloud.dailyLastClaim||"", lDate=local.dailyLastClaim||"";
+   if(cDate>=lDate){ out.dailyLastClaim=cDate; out.dailyStreak=Math.max(cloud.dailyStreak||0, (cDate===lDate)?(local.dailyStreak||0):0); }
+   else { out.dailyLastClaim=lDate; out.dailyStreak=local.dailyStreak||0; }
+   out.fx=mergeFx(cloud.fx, local.fx, newerIsCloud);
+   return out;
+  }
+  function afterLogin(user){ sbUser=user; if(_oauthReturn){ _oauthReturn=false; logEvent("login"); } refreshAuthUI(); var saved=loadLocalSave(); var local=saved?saved.progress:null; var localAt=saved?(saved.at||0):0; if(sb){ sb.from("player_profiles").select("progress,updated_at").eq("id", user.id).maybeSingle().then(function(r){ if(r.error){ if(local) applyProgress(local); refreshMenuStats(); updateHUD(); return; } var cloud=r.data&&r.data.progress; var cloudAt=(r.data&&r.data.updated_at)?Date.parse(r.data.updated_at):0; if(cloud){ var merged=mergeProgress(cloud, local, cloudAt, localAt); applyProgress(merged); saveProgress(); } else if(local){ applyProgress(local); saveProgress(); } refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
   function bindAuth(){
    var si=document.getElementById("authSignIn"), su=document.getElementById("authSignUp"), gg=document.getElementById("authGoogle"), gu=document.getElementById("authGuest"), lo=document.getElementById("authLogout");
    if(si) si.addEventListener("click", function(){ var e=authEmailFor(false); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(e.error){ authMsg(e.error); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري الدخول…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } function trySignIn(email, isRetry){ sb.auth.signInWithPassword({email:email, password:pw}).then(function(r){ if(r.error){ if(!isRetry && r.error.message==="Invalid login credentials" && !e.isEmail && email!==legacyPlayerEmailFor(e.name)){ trySignIn(legacyPlayerEmailFor(e.name), true); return; } authMsg("الدخول فشل: " + (r.error.message==="Invalid login credentials" ? (e.isEmail?"الإيميل أو كلمة السر غلط.":"الاسم أو كلمة السر غلط.") : "جرّب تاني.")); return; } afterLogin(r.data.user); logEvent("login"); authMsg("أهلاً بيك تاني!"); showMenu(); }); } trySignIn(e.email, false); }); });
