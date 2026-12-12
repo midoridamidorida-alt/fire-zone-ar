@@ -1346,6 +1346,316 @@
   .key-btn b{color:#ffd23e;direction:ltr}
   .key-btn.capturing{outline:2px solid #ffd23e;background:rgba(226,72,29,.35)}
   @media(max-width:560px){.a11y-row span{min-width:104px}.a11y-row{gap:7px}.caption-pill{bottom:calc(132px + env(safe-area-inset-bottom))}}
+
+  /* ===== Global size system (2026-12-12): ONE height-aware scale for the whole game =====
+     Base case = phone landscape ~800x360 (vmin 3.6). Every size below derives from these
+     tokens: type (rem+vmin, grows with the text-size setting, menus scroll), touch targets
+     and controls (px+vmin, stable under text scaling, multiplied by the user's control-size
+     setting --cs), HUD text (px+vmin, gently scaled by --ts from the text-size setting).
+     Caps keep tablet/desktop proportions; floors keep phone targets usable. */
+  :root{
+   --tap:clamp(42px,11.5vmin,54px);
+   --gap:clamp(7px,1.8vmin,14px);
+   --rad:clamp(13px,2.6vmin,20px);
+   --btn-h:clamp(46px,12.5vmin,58px);
+   --icon:clamp(38px,9.5vmin,54px);
+   --fs-xs:clamp(.68rem,.66rem + .35vmin,.78rem);
+   --fs-sm:clamp(.78rem,.75rem + .5vmin,.9rem);
+   --fs-md:clamp(.9rem,.86rem + .7vmin,1.02rem);
+   --fs-lg:clamp(1.02rem,.96rem + 1vmin,1.22rem);
+   --fs-xl:clamp(1.25rem,1.08rem + 1.9vmin,1.72rem);
+   --fs-title:clamp(1.65rem,1.25rem + 4.6vmin,3.1rem);
+   --hud-fs:calc(clamp(11px,3.05vmin,13.5px) * var(--ts,1));
+   --pill-fs:calc(clamp(11.5px,3.2vmin,14px) * var(--ts,1));
+   --joy:calc(clamp(92px,26vmin,130px) * var(--cs,1));
+   --act:calc(clamp(44px,12.2vmin,60px) * var(--cs,1));
+   --act-fire:calc(clamp(54px,15vmin,74px) * var(--cs,1));
+  }
+  button{min-height:var(--tap)}
+  .draft-ban,.chat-msg-actions button,.dpad button,.dpad-arena button{min-height:0}
+
+  /* --- menus & overlays on the scale --- */
+  .menu-overlay{padding:0 calc(clamp(12px,3vmin,26px) + env(safe-area-inset-right)) calc(clamp(14px,3vmin,26px) + env(safe-area-inset-bottom)) calc(clamp(12px,3vmin,26px) + env(safe-area-inset-left))}
+  .menu-inner{width:min(880px,100%);padding-top:calc(clamp(8px,2.2vmin,16px) + env(safe-area-inset-top))}
+  .sub-panel{width:min(880px,100%);padding-top:calc(clamp(12px,3vmin,24px) + env(safe-area-inset-top))}
+  .topbar{padding:6px 9px;margin-bottom:clamp(8px,2.4vmin,16px);border-radius:16px;gap:clamp(7px,1.8vmin,12px)}
+  .profile-chip{min-height:var(--tap);gap:9px}
+  .profile-chip canvas{width:clamp(38px,9vmin,52px);height:clamp(38px,9vmin,52px);border-radius:13px}
+  .pc-name{font-size:var(--fs-md)} .pc-rank{font-size:var(--fs-xs)}
+  .top-currencies{gap:7px}
+  .top-currencies .cur{font-size:var(--fs-sm);padding:4px clamp(11px,2.8vmin,17px)}
+  .top-icon{width:var(--tap);height:var(--tap);font-size:1.2rem;border-radius:13px}
+  .menu-kicker{font-size:var(--fs-sm)}
+  .menu-title{font-size:var(--fs-title);line-height:1.2}
+  .menu-sub{font-size:var(--fs-md);line-height:1.65;margin-bottom:12px}
+  .menu-stats{gap:7px;margin-bottom:clamp(10px,2.6vmin,16px)}
+  .menu-stats span{font-size:var(--fs-xs);padding:4px 12px}
+  .play-hero{gap:var(--gap);margin-bottom:var(--gap)}
+  .play-hero .menu-btn.primary{min-height:clamp(64px,16vmin,104px)}
+  .play-hero .menu-btn.primary .mt{font-size:clamp(1.2rem,1.05rem + 1.7vmin,1.65rem)}
+  .play-row{gap:var(--gap)}
+  .play-row .menu-btn{min-height:clamp(58px,14vmin,90px)}
+  .menu-btn{min-height:clamp(58px,13vmin,84px);padding:clamp(9px,2.1vmin,15px);gap:clamp(8px,2vmin,12px);border-radius:var(--rad)}
+  .menu-btn .mi{width:var(--icon);height:var(--icon);font-size:clamp(1.2rem,4.4vmin,1.65rem);border-radius:clamp(11px,2.4vmin,15px)}
+  .menu-btn .mt{font-size:clamp(.95rem,.9rem + .9vmin,1.15rem);line-height:1.35}
+  .menu-btn .md{font-size:var(--fs-xs);line-height:1.55}
+  .group-title{font-size:var(--fs-lg);margin:clamp(13px,3.6vmin,24px) 0 8px}
+  .sys-grid{grid-template-columns:repeat(auto-fill,minmax(clamp(84px,20vmin,124px),1fr));gap:var(--gap)}
+  .menu-btn.sys-btn{min-height:clamp(76px,18vmin,114px);padding:10px 6px;gap:5px}
+  .menu-btn.sys-btn .mt{font-size:var(--fs-sm)}
+  .prerun-panel{padding:clamp(10px,2.4vmin,16px);margin:clamp(10px,2.6vmin,16px) 0 2px;border-radius:var(--rad)}
+  .prerun-label,.prerun-hero-name{font-size:var(--fs-md)}
+  .map-picker h3{font-size:var(--fs-md);margin-bottom:7px}
+  .map-btn{padding:8px 6px;border-radius:13px}
+  .map-btn .map-name{font-size:var(--fs-sm)} .map-btn .map-desc{font-size:var(--fs-xs)}
+  .map-note{font-size:var(--fs-xs)}
+  .overlay{gap:10px;padding:16px}
+  .overlay>h1,.overlay>h2{font-size:var(--fs-xl)}
+  .overlay>p{font-size:var(--fs-md);line-height:1.65}
+  .sub-panel h2{font-size:clamp(1.2rem,5vmin,2rem);padding:clamp(5px,1.5vmin,10px) clamp(22px,6vmin,42px);margin-bottom:8px}
+  .sub-panel .sub-desc{font-size:var(--fs-sm);line-height:1.7;margin-bottom:12px}
+  .back-btn{min-height:var(--tap);font-size:var(--fs-md);padding:8px clamp(24px,6vmin,40px);margin-top:14px}
+  .level-card{min-height:clamp(82px,17vmin,116px);padding:10px 12px;border-radius:var(--rad)}
+  .level-card .lv-num{font-size:var(--fs-xs)} .level-card .lv-name{font-size:var(--fs-md)}
+  .level-card .lv-goal{font-size:var(--fs-xs);line-height:1.55} .level-card .lv-stars{font-size:1rem}
+  .how-step{padding:11px 12px;gap:10px}
+  .how-step .hi{width:40px;height:40px;font-size:1.25rem}
+  .how-step h3{font-size:var(--fs-md)} .how-step p{font-size:var(--fs-sm);line-height:1.65}
+  .record-card{padding:12px 8px} .record-card .ri{font-size:1.3rem}
+  .record-card .rv{font-size:clamp(1.15rem,4.6vmin,1.5rem)} .record-card .rl{font-size:var(--fs-xs)}
+  .menu-set-list{gap:7px}
+  .menu-set-list button{min-height:var(--tap);padding:10px 14px;font-size:var(--fs-md)}
+  .duo-feature{padding:11px 12px} .duo-feature h3{font-size:var(--fs-md)} .duo-feature p{font-size:var(--fs-sm);line-height:1.65}
+  .mission-card{padding:11px 13px} .mission-card h3{font-size:var(--fs-md)} .mission-card p{font-size:var(--fs-sm);line-height:1.65}
+  .mission-meta{font-size:var(--fs-sm)}
+  .ach-card{padding:10px 12px;gap:10px}
+  .ach-ic{width:38px;height:38px;font-size:1.1rem}
+  .ach-card h3{font-size:var(--fs-md)} .ach-card p{font-size:var(--fs-sm);line-height:1.6} .ach-st{font-size:var(--fs-xs)}
+  .lb-row{padding:9px 12px;font-size:var(--fs-md)} .lb-pos{font-size:1rem} .lb-wave{font-size:var(--fs-xs)}
+  .daily-line{padding:10px 14px;font-size:var(--fs-md)}
+  .fx-card{padding:11px} .fx-card h3{font-size:var(--fs-md)} .fx-card p{font-size:var(--fs-sm);line-height:1.7}
+  .fx-ic{font-size:1.55rem} .fx-nm{font-size:var(--fs-md)} .fx-ds{font-size:var(--fs-sm);line-height:1.65}
+  .fx-lock{font-size:var(--fs-sm)} .fx-panel{padding:11px}
+  .fx-tier{font-size:var(--fs-xs);padding:5px 7px} .fx-note{font-size:var(--fs-sm);line-height:1.65}
+  .room-box{padding:13px} .room-box h3{font-size:var(--fs-lg)} .room-box p{font-size:var(--fs-sm);line-height:1.7}
+  .room-row input{min-height:48px;padding:9px 12px;font-size:var(--fs-md)}
+  .room-row input.code-in{font-size:1.1rem}
+  .room-code-big{font-size:clamp(1.5rem,6vmin,2.2rem);padding:7px 4px 7px 14px}
+  .lobby-list li{padding:7px 11px;font-size:var(--fs-md)} .lobby-list .tag{font-size:var(--fs-xs)}
+  .pub-room{font-size:var(--fs-sm);padding:7px 11px}
+  .pub-room button{min-height:38px;padding:6px 13px;font-size:var(--fs-sm)}
+  .chat-log div{font-size:var(--fs-sm);padding:4px 10px}
+  .soc-tabs{gap:6px;margin-bottom:12px}
+  .soc-tab{min-height:var(--tap);padding:7px 15px;font-size:var(--fs-sm)}
+  .soc-head h3{font-size:var(--fs-lg)} .soc-note{font-size:var(--fs-sm);line-height:1.7}
+  .board-table{font-size:var(--fs-sm)} .board-table th,.board-table td{padding:6px 5px} .board-table th{font-size:var(--fs-xs)}
+  .soc-code-big{font-size:clamp(1.4rem,5.6vmin,1.9rem);padding:8px}
+  .quick-row button{min-height:38px;font-size:var(--fs-sm);padding:6px 12px}
+  .friend-actions button{min-height:38px;font-size:var(--fs-sm)}
+  .share-row{gap:7px;margin-top:9px} .share-row a,.share-row button{min-height:var(--tap)}
+  .btn{font-size:var(--fs-lg);padding:9px 30px;min-height:var(--btn-h)}
+  .btn-ghost-dark{font-size:var(--fs-md);padding:9px 22px;min-height:var(--tap)}
+  .btn-ghost{font-size:var(--fs-md);padding:8px 20px;min-height:var(--tap)}
+  .btn-play{width:min(330px,88vw);min-height:clamp(56px,14vmin,68px);font-size:clamp(1.25rem,5vmin,1.55rem);padding:12px 36px}
+  .result-stars{font-size:clamp(2rem,8vmin,3rem)}
+  .final-stats{gap:clamp(10px,3vmin,18px);font-size:var(--fs-sm)}
+  .final-stats b{font-size:clamp(1.1rem,4.4vmin,1.4rem)}
+  .result-actions{gap:8px}
+  .mvp-crown{font-size:clamp(2rem,8vmin,3rem)}
+  #endOverlay{overflow-y:auto;justify-content:safe center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+  .auth-box{padding:14px}
+  .auth-field input{min-height:48px;padding:9px 12px;font-size:var(--fs-md)}
+  .auth-field span{font-size:var(--fs-sm)}
+  .pause-panel{width:min(540px,96vw);padding:clamp(13px,2.8vmin,20px);max-height:96dvh;border-radius:var(--rad)}
+  .pause-panel h2{font-size:var(--fs-xl)}
+  .pause-panel .sub{font-size:var(--fs-sm);line-height:1.65;margin-bottom:11px}
+  .pause-actions{gap:7px}
+  .pause-actions button{min-height:var(--tap);font-size:var(--fs-md);padding:9px 8px}
+  .pause-actions .resume{font-size:var(--fs-lg);padding:11px}
+  .pause-settings h3{font-size:var(--fs-md)}
+  .pause-settings .lbl2{font-size:var(--fs-sm);margin:10px 0 5px}
+  .seg button{min-height:var(--tap);font-size:var(--fs-sm);padding:7px 4px}
+  .seg button small{font-size:var(--fs-xs)}
+  .pause-settings .prow{font-size:var(--fs-sm)}
+  .pause-settings .toggles button{min-height:40px;font-size:var(--fs-sm);padding:7px 6px}
+  .pause-settings .wide-btn{min-height:var(--tap);font-size:var(--fs-md);padding:10px}
+  .preset-row button{min-height:38px;font-size:var(--fs-sm);padding:6px 13px}
+  .audio-rows .prow{font-size:var(--fs-sm)} .audio-rows .prow span{min-width:104px}
+  .a11y-box{padding:11px} .a11y-box h3{font-size:var(--fs-md)} .a11y-box p{font-size:var(--fs-sm);line-height:1.65}
+  .a11y-row{font-size:var(--fs-sm)} .a11y-row span{min-width:118px} .a11y-row b{min-width:48px}
+  .a11y-toggle,.key-btn,.key-reset{min-height:var(--tap);font-size:var(--fs-sm);padding:8px 10px}
+  .draft-panel{width:min(640px,95vw);max-height:94dvh;padding:clamp(12px,2.6vmin,18px);border-radius:var(--rad)}
+  .draft-panel h2{font-size:var(--fs-xl)} .draft-panel p{font-size:var(--fs-sm);margin-bottom:10px}
+  .draft-cards{gap:9px}
+  .draft-card{min-width:132px;padding:10px 9px}
+  .draft-card .di{font-size:clamp(1.5rem,5vmin,1.9rem)}
+  .draft-card .dn{font-size:var(--fs-md)} .draft-card .dd{font-size:var(--fs-xs);line-height:1.55}
+  .draft-build{font-size:var(--fs-xs);line-height:1.75;padding:7px 9px}
+  .draft-actions{margin-top:10px} .draft-actions .btn{min-height:var(--tap)}
+  .draft-pity{font-size:var(--fs-xs)}
+  .event-banner{font-size:var(--fs-sm);padding:8px 12px;line-height:1.65}
+  .challenge-banner{font-size:var(--fs-sm);padding:8px 12px}
+  .rotate-gate{gap:15px;padding:24px}
+  .rotate-gate h2{font-size:clamp(1.4rem,6.5vw,2rem)} .rotate-gate p{font-size:var(--fs-md)}
+  .rotate-gate .btn{min-height:52px} .rotate-phone{width:58px;height:102px}
+  #bootOverlay .boot-logo{font-size:clamp(1.8rem,6.5vw,2.6rem)} #bootOverlay p{font-size:var(--fs-md)}
+  .skin-preview canvas{width:clamp(84px,24vmin,120px);height:clamp(84px,24vmin,120px)}
+  .skin-preview .sp-txt{font-size:var(--fs-sm)} .skin-preview .sp-name{font-size:var(--fs-md)}
+  .shoot-btn,.dash-btn,.weap-btn{font-size:var(--fs-md);padding:9px 18px;min-height:var(--tap)}
+  .move-hints{font-size:var(--fs-sm);line-height:1.9}
+  .diff-group button,.mode-group button{min-height:40px;font-size:var(--fs-sm);padding:4px 14px}
+  .overlay .mode-picker button{min-height:var(--tap);font-size:var(--fs-sm);padding:7px 15px}
+  .menu-toast{font-size:var(--fs-sm);padding:8px 20px;top:calc(12px + env(safe-area-inset-top))}
+
+  /* --- skins screen on the scale (character band is measured in JS from .skin-spacer) --- */
+  .skin-ui{padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+  .skin-top{align-items:center}
+  .skin-back{width:var(--tap);height:var(--tap);border-radius:14px;font-size:1.25rem}
+  .skin-titlebox{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .skin-name{font-size:clamp(1.25rem,6vmin,2.6rem);line-height:1.2}
+  .skin-rarity{margin-top:0;padding:2px 14px;font-size:var(--fs-sm)}
+  .skin-wallet{display:flex;gap:12px;align-items:center;padding:6px 14px;border-radius:999px;font-size:var(--fs-sm);line-height:1.3;white-space:nowrap}
+  .skin-desc{font-size:var(--fs-md);line-height:1.45}
+  .skin-cond{font-size:var(--fs-sm);margin-top:1px;line-height:1.4}
+  .skin-action{min-height:var(--btn-h);padding:8px clamp(30px,7vmin,48px);font-size:var(--fs-lg);margin:7px auto 0}
+  .skin-tabs{margin:8px 0 6px;gap:8px}
+  .skin-tab{min-height:var(--tap);padding:6px clamp(20px,5.5vmin,36px);font-size:var(--fs-md)}
+  .skin-row{padding:10px 4px 8px;gap:9px}
+  .skin-card2{width:clamp(78px,18vmin,118px);padding:6px 4px 7px;border-radius:16px}
+  .skin-card2 canvas{height:clamp(42px,11vmin,72px)}
+  .skin-card2 .cn{font-size:var(--fs-sm);line-height:1.3}
+  .skin-card2 .cr{font-size:var(--fs-xs)}
+  .skin-card2 .cc{font-size:clamp(.62rem,.6rem + .3vmin,.72rem);min-height:2.3em;line-height:1.3}
+  .skin-card2 .lock{font-size:clamp(1.4rem,5.5vmin,2.1rem)}
+  .skin-toast{font-size:var(--fs-md);padding:9px 22px;top:12%}
+
+  /* --- in-game HUD on the scale: one non-overlapping stack per edge --- */
+  .arena-hud{top:calc(8px + env(safe-area-inset-top));gap:5px;flex-wrap:nowrap;max-width:calc(100% - 16px);overflow:hidden}
+  .arena-hud span{font-size:var(--hud-fs);padding:3px 10px}
+  .hpbar-wrap{top:calc(40px + env(safe-area-inset-top));height:11px;width:min(340px,50vw)}
+  .xpbar-wrap{top:calc(55px + env(safe-area-inset-top));height:6px;width:min(340px,50vw)}
+  .xpbar-label{top:calc(63px + env(safe-area-inset-top));font-size:calc(clamp(10px,2.8vmin,12px) * var(--ts,1))}
+  .objective-pill{top:calc(84px + env(safe-area-inset-top));bottom:auto;left:50%;font-size:var(--pill-fs);padding:4px 14px}
+  .boss-bar{top:calc(116px + env(safe-area-inset-top));width:min(440px,68vw)}
+  .boss-bar .bb-name{font-size:var(--pill-fs)} .boss-bar .bb-track{height:12px}
+  .wave-banner{top:calc(154px + env(safe-area-inset-top));font-size:var(--pill-fs);padding:4px 16px}
+  .spectate-banner{top:calc(84px + env(safe-area-inset-top));font-size:var(--pill-fs);padding:6px 16px}
+  .hint-pill{top:auto;bottom:calc(164px + env(safe-area-inset-bottom));font-size:var(--pill-fs);padding:7px 16px}
+  .pause-btn{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));min-height:38px;padding:5px 14px;font-size:var(--pill-fs)}
+  .arena-fs-btn{top:calc(52px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));min-height:38px;padding:5px 12px;font-size:var(--pill-fs)}
+  .hud-btn{left:calc(10px + env(safe-area-inset-left));min-height:36px;padding:4px 11px;font-size:var(--pill-fs)}
+  #mapToggleBtn{top:calc(96px + env(safe-area-inset-top))} #hudToggleBtn{top:calc(138px + env(safe-area-inset-top))}
+  .streak-tag{top:calc(180px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));font-size:var(--pill-fs);padding:3px 12px}
+  .bomb-pill{top:calc(8px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));font-size:var(--pill-fs);padding:4px 12px}
+  .power-tag{top:calc(44px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));font-size:var(--pill-fs);padding:3px 12px}
+  .arena canvas.minimap{top:calc(80px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:84px;height:54px}
+  .kill-feed{top:calc(142px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
+  .kill-feed div{font-size:calc(clamp(10px,2.7vmin,12px) * var(--ts,1));padding:2px 9px}
+  .caption-pill{bottom:calc(58px + env(safe-area-inset-bottom));font-size:var(--fs-sm);padding:5px 14px}
+  .chat-btn{min-height:var(--tap);font-size:var(--fs-sm);padding:7px 16px;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom))}
+  .chat-panel{left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom));width:min(500px,94vw);padding:9px}
+  .chat-panel button{min-height:38px;font-size:var(--fs-sm);padding:6px 13px}
+  .edit-banner{top:calc(44px + env(safe-area-inset-top));font-size:var(--fs-xs);white-space:normal;text-align:center;max-width:94vw;padding:6px 14px}
+  .ghost-hint{width:92px;height:92px;bottom:calc(108px + env(safe-area-inset-bottom))}
+  .ghost-hint .ghost-thumb{width:40px;height:40px}
+  #ghostMove{left:20px} #ghostAim{right:20px}
+  .dmg-dir::before{font-size:clamp(22px,7vmin,32px)}
+  .side-cap{font-size:10px}
+
+  /* --- touch controls on the scale (user control-size setting multiplies via --cs) --- */
+  .joystick{width:var(--joy);height:var(--joy)}
+  .joy-knob{width:43%;height:43%;font-size:1.15rem}
+  .joystick .joy-label{font-size:calc(clamp(10px,2.7vmin,12px) * var(--ts,1));top:-20px}
+  #joyMove{left:calc(clamp(10px,2.6vmin,20px) + env(safe-area-inset-left));bottom:calc(clamp(12px,3vmin,24px) + env(safe-area-inset-bottom))}
+  #joyAim{right:calc(clamp(10px,2.6vmin,20px) + env(safe-area-inset-right));bottom:calc(clamp(12px,3vmin,24px) + env(safe-area-inset-bottom))}
+  .dpad-arena{width:calc(clamp(126px,36vmin,150px) * var(--cs,1));height:calc(clamp(126px,36vmin,150px) * var(--cs,1));
+   left:calc(clamp(10px,2.6vmin,20px) + env(safe-area-inset-left));bottom:calc(clamp(12px,3vmin,24px) + env(safe-area-inset-bottom));transform:none}
+  .dpad-arena button,.dpad-arena .dc{width:33.333%;height:33.333%;font-size:1.05rem}
+  .dpad-arena .du{left:33.333%;top:0} .dpad-arena .dl{left:0;top:33.333%}
+  .dpad-arena .dr{left:66.666%;top:33.333%} .dpad-arena .dd{left:33.333%;top:66.666%}
+  .dpad-arena .dc{left:33.333%;top:33.333%}
+  .act-btn{width:var(--act);height:var(--act);font-size:calc(clamp(10px,2.8vmin,12.5px) * var(--ts,1))}
+  .act-btn .ic{font-size:clamp(1.05rem,4.2vmin,1.35rem)}
+  .act-btn.fire{width:var(--act-fire);height:var(--act-fire)}
+  #clusterMain{right:calc(clamp(10px,2.6vmin,20px) + env(safe-area-inset-right));
+   bottom:calc(var(--joy) + clamp(18px,5vmin,30px) + env(safe-area-inset-bottom));gap:8px}
+
+  /* --- landscape up to 700px tall: ability cluster in 3 columns so it never leaves the screen --- */
+  @media (orientation:landscape) and (max-height:700px){
+   #clusterMain{grid-template-columns:repeat(3,auto);justify-content:end}
+  }
+  /* --- phone landscape (base case): compact HUD stack, skins side layout --- */
+  @media (orientation:landscape) and (max-height:560px){
+   .menu-title{font-size:clamp(1.5rem,7.6vmin,2.1rem)}
+   .topbar{margin-bottom:8px;padding:5px 8px}
+   .profile-chip canvas{width:36px;height:36px}
+   .play-hero .menu-btn.primary{min-height:60px}
+   .play-row .menu-btn{min-height:54px}
+   .menu-btn{min-height:56px;padding:7px 9px}
+   .menu-btn .mi{width:36px;height:36px;font-size:1.15rem}
+   .menu-btn.sys-btn{min-height:72px}
+   .level-card{min-height:78px;padding:8px 10px}
+   .sub-panel h2{font-size:1.22rem;padding:4px 26px}
+   .sub-panel .sub-desc{margin-bottom:8px}
+   .group-title{margin:11px 0 7px}
+   .draft-panel{padding:11px} .draft-card{min-width:0;padding:8px}
+   #endOverlay{gap:7px} .result-stars{font-size:2rem}
+   /* skins: tabs left, character center band, info right, cards bottom — nothing covers the character */
+   .skin-ui{display:grid;grid-template-columns:124px 1fr 232px;grid-template-rows:auto 1fr auto;
+    grid-template-areas:"top top top" "tabs spacer info" "row row row";column-gap:10px;
+    padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+   .skin-top{grid-area:top}
+   .skin-tabs{grid-area:tabs;flex-direction:column;justify-content:center;align-items:stretch;margin:0;gap:8px}
+   .skin-tab{padding:6px 8px}
+   .skin-spacer{grid-area:spacer;min-height:0}
+   .skin-info{grid-area:info;align-self:center;min-height:0;max-height:100%;overflow-y:auto;scrollbar-width:none}
+   .skin-info::-webkit-scrollbar{display:none}
+   .skin-action{width:100%;padding:8px 10px}
+   .skin-row{grid-area:row;padding:8px 2px 4px}
+   .skin-name{font-size:clamp(1.15rem,5.6vmin,1.6rem)}
+   .skin-card2{width:clamp(72px,17vmin,104px)}
+   .skin-card2 canvas{height:clamp(36px,10vmin,56px)}
+   .skin-card2 .cc{min-height:2.1em}
+   /* HUD: tighter edge stacks, announcements move to the free bottom-center */
+   .arena-hud{top:calc(6px + env(safe-area-inset-top))} .arena-hud span{padding:2px 8px}
+   .hpbar-wrap{top:calc(36px + env(safe-area-inset-top));width:min(320px,46vw)}
+   .xpbar-wrap{top:calc(50px + env(safe-area-inset-top));width:min(320px,46vw)}
+   .xpbar-label{top:calc(58px + env(safe-area-inset-top))}
+   .boss-bar{top:calc(76px + env(safe-area-inset-top));width:min(380px,52vw)} .boss-bar .bb-track{height:11px}
+   .spectate-banner{top:calc(118px + env(safe-area-inset-top))}
+   .wave-banner{top:auto;bottom:calc(52px + env(safe-area-inset-bottom))}
+   .caption-pill{bottom:calc(88px + env(safe-area-inset-bottom))}
+   .hint-pill{bottom:calc(148px + env(safe-area-inset-bottom))}
+   .objective-pill{top:auto;bottom:calc(112px + env(safe-area-inset-bottom));left:calc(12px + env(safe-area-inset-left));transform:none;max-width:46vw}
+   .streak-tag{top:auto;bottom:calc(150px + env(safe-area-inset-bottom));left:calc(12px + env(safe-area-inset-left))}
+   .pause-btn{top:calc(6px + env(safe-area-inset-top));min-height:34px;padding:4px 12px}
+   .arena-fs-btn{top:calc(44px + env(safe-area-inset-top));min-height:34px;padding:4px 11px}
+   .hud-btn{min-height:32px;padding:3px 10px}
+   #mapToggleBtn{top:calc(82px + env(safe-area-inset-top))} #hudToggleBtn{top:calc(118px + env(safe-area-inset-top))}
+   .bomb-pill{top:calc(6px + env(safe-area-inset-top))}
+   .power-tag{top:calc(40px + env(safe-area-inset-top));right:calc(100px + env(safe-area-inset-right))}
+   .arena canvas.minimap{top:calc(40px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:72px;height:44px}
+   .kill-feed{top:calc(118px + env(safe-area-inset-top));
+    right:calc(var(--act) * 2 + var(--act-fire) + 32px + env(safe-area-inset-right));max-width:min(210px,40vw)}
+   .chat-btn{bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+   .chat-panel{bottom:calc(56px + env(safe-area-inset-bottom));width:min(460px,92vw)}
+   .side-cap{display:none}
+   .ghost-hint{width:84px;height:84px;bottom:calc(96px + env(safe-area-inset-bottom))}
+   .edit-banner{top:calc(40px + env(safe-area-inset-top))}
+  }
+  /* --- portrait phones (rotate gate is the default; orient-any stays usable) --- */
+  @media (orientation:portrait) and (max-width:700px){
+   .arena-hud{flex-wrap:wrap;max-width:calc(100% - 12px)}
+   .hpbar-wrap{top:calc(70px + env(safe-area-inset-top))}
+   .xpbar-wrap{top:calc(85px + env(safe-area-inset-top))}
+   .xpbar-label{top:calc(93px + env(safe-area-inset-top))}
+   .objective-pill{top:calc(118px + env(safe-area-inset-top))}
+   .boss-bar{top:calc(150px + env(safe-area-inset-top))}
+   .wave-banner{top:calc(188px + env(safe-area-inset-top))}
+   .hint-pill{top:calc(228px + env(safe-area-inset-top));bottom:auto}
+   .kill-feed{top:calc(196px + env(safe-area-inset-top))}
+   .streak-tag{top:calc(216px + env(safe-area-inset-top))}
+  }
 </style>
  <link rel="manifest" href="manifest.webmanifest" />
  <link rel="apple-touch-icon" href="icon-192.png" />
@@ -3928,7 +4238,7 @@
    if (FXR.supply) { var _sp2 = FXR.supply; ctx.beginPath(); ctx.arc(_sp2.x, _sp2.y, _sp2.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,210,62,.15)"; ctx.fill(); ctx.strokeStyle = "#ffd23e"; ctx.lineWidth = 3; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]); if (_sp2.prog > 0) { ctx.beginPath(); ctx.arc(_sp2.x, _sp2.y, _sp2.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (_sp2.prog / 3)); ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 5; ctx.stroke(); } ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("📦", _sp2.x, _sp2.y + 8); }
    if (FXR.portalOpen && FXR.portalPos) { var _pp3 = FXR.portalPos; ctx.beginPath(); ctx.arc(_pp3.x, _pp3.y, 34 + Math.sin(state.elapsed * 4) * 4, 0, Math.PI * 2); ctx.fillStyle = "rgba(168,85,247,.3)"; ctx.fill(); ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 3; ctx.stroke(); ctx.font = "24px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🌀", _pp3.x, _pp3.y + 9); ctx.font = "900 12px sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText("البوابة — اقف فيها 3 ثواني", _pp3.x, _pp3.y - 44); }
    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-   for (var f = 0; f < state.floaters.length; f++) { var fl = state.floaters[f]; ctx.globalAlpha = Math.max(0, 1 - fl.t / 0.8); ctx.font = "900 " + Math.round((fl.size || 16) * a11y().textScale / 100) + "px sans-serif"; ctx.fillStyle = fl.color; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; ctx.strokeText(fl.txt, fl.x, fl.y); ctx.fillText(fl.txt, fl.x, fl.y); } ctx.globalAlpha = 1;
+   for (var f = 0; f < state.floaters.length; f++) { var fl = state.floaters[f]; ctx.globalAlpha = Math.max(0, 1 - fl.t / 0.8); ctx.font = "900 " + Math.round((fl.size || 16) * a11y().textScale / 100 * Math.max(0.78, Math.min(1.12, Math.min(size.w, size.h) / 460))) + "px sans-serif"; ctx.fillStyle = fl.color; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; ctx.strokeText(fl.txt, fl.x, fl.y); ctx.fillText(fl.txt, fl.x, fl.y); } ctx.globalAlpha = 1;
    var p = state.player; if (p.mouseIn && state.playing && p.alive) { ctx.beginPath(); ctx.arc(p.mouseX, p.mouseY, 9, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,210,62,.9)"; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.arc(p.mouseX, p.mouseY, 1.8, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,210,62,.9)"; ctx.fill(); }
    /* Stage B overlays (visual timers tick here so guests see them too) */
    drawDarkSprite(size.w / 2, size.h / 2, Math.max(size.w, size.h) * 0.8, 0.42);
@@ -3941,10 +4251,11 @@
    if (FXR.bossIntro && FXR.bossIntro.t > 0) { FXR.bossIntro.t -= 0.016; var _bt = FXR.bossIntro.t; var _ba2 = Math.min(1, _bt / 0.35) * Math.min(1, (1.15 - _bt) / 0.18 + 0.2);
     drawDarkSprite(size.w / 2, size.h / 2, Math.max(size.w, size.h) * 0.78, 0.4 * _ba2 * (1 - a11y().reduceFlash / 100), "160,10,10");
     ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, _ba2)); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "900 " + Math.round(Math.min(44, size.w * 0.055)) + "px sans-serif";
-    ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.lineWidth = 6; ctx.strokeText("👹 " + FXR.bossIntro.name, size.w / 2, size.h * 0.2);
-    ctx.fillStyle = "#ffb4a2"; ctx.fillText("👹 " + FXR.bossIntro.name, size.w / 2, size.h * 0.2);
-    ctx.fillStyle = "rgba(255,80,60,.9)"; ctx.fillRect(size.w / 2 - 90, size.h * 0.2 + Math.min(44, size.w * 0.055) * 0.75, 180, 3);
+    var _bfs = Math.round(Math.min(44, Math.min(size.w, size.h) * 0.09)), _by = Math.min(size.h * 0.4, Math.max(size.h * 0.2, 118));
+    ctx.font = "900 " + _bfs + "px sans-serif";
+    ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.lineWidth = 6; ctx.strokeText("👹 " + FXR.bossIntro.name, size.w / 2, _by);
+    ctx.fillStyle = "#ffb4a2"; ctx.fillText("👹 " + FXR.bossIntro.name, size.w / 2, _by);
+    ctx.fillStyle = "rgba(255,80,60,.9)"; var _buw = Math.min(180, size.w * 0.3); ctx.fillRect(size.w / 2 - _buw / 2, _by + _bfs * 0.75, _buw, 3);
     ctx.restore(); }
    drawMinimap(size); ctx.restore();
   }
@@ -4852,7 +5163,7 @@
    var pe = document.getElementById("pauseEditLayoutBtn"); if (pe) pe.addEventListener("click", goCustomize);
  /* Control size/opacity now live on the pause sliders only (the below-page
     sliders are gone): these functions own the resizing directly. */
- function applyCtrlSize(v) { v = parseInt(v, 10) || 100; var pv = document.getElementById("pauseCtrlSizeVal"); if (pv) pv.textContent = v + "%"; var mc = document.getElementById("mobileControls"); if (mc) mc.style.setProperty("--cs", v / 100); var _vm = Math.min(window.innerWidth, window.innerHeight) / 100; var _joy = Math.max(104, Math.min(140, 30 * _vm)); document.querySelectorAll(".joystick").forEach(function (j) { j.style.width = (_joy * v / 100) + "px"; j.style.height = (_joy * v / 100) + "px"; }); document.querySelectorAll(".act-btn").forEach(function (b) { var base = b.classList.contains("fire") ? Math.max(64, Math.min(82, 17.5 * _vm)) : Math.max(54, Math.min(68, 15 * _vm)); b.style.width = (base * v / 100) + "px"; b.style.height = (base * v / 100) + "px"; }); var dp2 = document.getElementById("dpadArena"); if (dp2) { dp2.style.transform = "scale(" + (v / 100) + ")"; dp2.style.transformOrigin = "bottom left"; } var pr2 = document.getElementById("pauseCtrlSize"); if (pr2 && pr2.value != v) pr2.value = v; }
+ function applyCtrlSize(v) { v = parseInt(v, 10) || 100; var pv = document.getElementById("pauseCtrlSizeVal"); if (pv) pv.textContent = v + "%"; document.documentElement.style.setProperty("--cs", v / 100); var pr2 = document.getElementById("pauseCtrlSize"); if (pr2 && pr2.value != v) pr2.value = v; }
  function applyCtrlOpacity(v) { v = parseInt(v, 10) || 100; var pv2 = document.getElementById("pauseCtrlOpVal"); if (pv2) pv2.textContent = v + "%"; var mc2 = document.getElementById("mobileControls"); if (mc2) mc2.style.opacity = v / 100; var pr3 = document.getElementById("pauseCtrlOpacity"); if (pr3 && pr3.value != v) pr3.value = v; }
  var pSizeEl = document.getElementById("pauseCtrlSize"); if (pSizeEl) pSizeEl.addEventListener("input", function () { applyCtrlSize(this.value); });
  var pOpEl = document.getElementById("pauseCtrlOpacity"); if (pOpEl) pOpEl.addEventListener("input", function () { applyCtrlOpacity(this.value); });
@@ -5196,7 +5507,7 @@
    if (!skinHi.gun) skinHi.gun = state.gunSkin;
    document.getElementById("skinTabChar").classList.toggle("on", skinTab === "char");
    document.getElementById("skinTabGun").classList.toggle("on", skinTab === "gun");
-   document.getElementById("skinsWallet").innerHTML = "🪙 " + state.coins + "<br>★ " + totalStars() + "/" + maxStars();
+   document.getElementById("skinsWallet").innerHTML = "<span>🪙 " + state.coins + "</span><span>★ " + totalStars() + "/" + maxStars() + "</span>";
    var row = document.getElementById("skinRow"); row.innerHTML = "";
    var unlocked = skinUnlockedMap(), eq = skinEquippedId(), hi = skinHi[skinTab];
    skinItems().forEach(function (it, idx) {
@@ -5259,7 +5570,7 @@
     condEl.innerHTML = "🔒 " + escapeHtml(cs.label) + (cs.need > 1 ? " <span class='prog'>— تقدمك: " + cs.cur + "/" + cs.need + "</span>" : "");
     act.textContent = "لسه مقفول"; act.disabled = true;
    }
-   document.getElementById("skinsWallet").innerHTML = "🪙 " + state.coins + "<br>★ " + totalStars() + "/" + maxStars();
+   document.getElementById("skinsWallet").innerHTML = "<span>🪙 " + state.coins + "</span><span>★ " + totalStars() + "/" + maxStars() + "</span>";
   }
   function skinToast(txt) {
    var t = document.getElementById("skinToast"); if (!t) return;
@@ -5298,16 +5609,38 @@
    }
    skinStageRaf = requestAnimationFrame(frame);
   }
+  /* The character lives in the free band between the top bar and the cards row:
+     measure .skin-spacer (the layout's empty area) so the preview is never covered
+     by buttons and always fits the height, on every screen size. Cached briefly
+     to avoid layout reads every frame. */
+  var _skinBandCache = { t: 0, W: 0, H: 0, band: null };
+  function skinBand(W, H) {
+   var now = performance.now();
+   if (_skinBandCache.band && _skinBandCache.W === W && _skinBandCache.H === H && now - _skinBandCache.t < 300) return _skinBandCache.band;
+   var band = { x: 0, y: H * 0.18, w: W, h: H * 0.5 };
+   try {
+    var ov = document.getElementById("skinsOverlay"), sp = ov ? ov.querySelector(".skin-spacer") : null;
+    if (ov && sp) {
+     var or2 = ov.getBoundingClientRect(), sr = sp.getBoundingClientRect();
+     if (sr.width > 40 && sr.height > 30) band = { x: sr.left - or2.left, y: sr.top - or2.top, w: sr.width, h: sr.height };
+    }
+   } catch (e) {}
+   _skinBandCache = { t: now, W: W, H: H, band: band };
+   return band;
+  }
   function drawSkinStage(c, W, H, t) {
    var it = skinTab === "char" ? findSkin(skinHi.char || state.skin) : findGunSkin(skinHi.gun || state.gunSkin);
    var rar = SKIN_RARITY[it.rarity];
-   var bg = c.createRadialGradient(W / 2, H * 0.4, 40, W / 2, H * 0.45, Math.max(W, H) * 0.75);
+   var band = skinBand(W, H);
+   var cx = band.x + band.w / 2;
+   var R = Math.max(26, Math.min(band.h * 0.34, band.w * 0.26, 150));
+   var cy = band.y + band.h * 0.5, groundY = cy + R * 0.1;
+   var bg = c.createRadialGradient(cx, cy, 40, cx, cy, Math.max(W, H) * 0.75);
    bg.addColorStop(0, "#26202a"); bg.addColorStop(0.55, "#141318"); bg.addColorStop(1, "#0a0a0d");
    c.fillStyle = bg; c.fillRect(0, 0, W, H);
-   var halo = c.createRadialGradient(W / 2, H * 0.42, 10, W / 2, H * 0.42, Math.min(W, H) * 0.52);
+   var halo = c.createRadialGradient(cx, cy, 10, cx, cy, Math.max(R * 2.6, Math.min(W, H) * 0.4));
    halo.addColorStop(0, rar.color + "3d"); halo.addColorStop(1, rar.color + "00");
    c.fillStyle = halo; c.fillRect(0, 0, W, H);
-   var cx = W / 2, groundY = H * (W > H ? 0.66 : 0.6), R = Math.min(W, H) * (W > H ? 0.17 : 0.2);
    /* arena floor grid */
    c.strokeStyle = "rgba(255,255,255,.05)"; c.lineWidth = 1;
    for (var gi = -6; gi <= 6; gi++) { c.beginPath(); c.moveTo(cx + gi * R * 0.55, groundY); c.lineTo(cx + gi * R * 1.5, H); c.stroke(); }
@@ -7748,6 +8081,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
   function applyA11y(withPreset, forcePreset) {
    var a = a11y();
    document.documentElement.style.fontSize = (16 * a.textScale / 100) + "px";
+   document.documentElement.style.setProperty("--ts", String(Math.min(1.15, Math.max(0.85, a.textScale / 100))));
    document.documentElement.style.setProperty("--fz-shake", String(1 - a.reduceShake / 100));
    document.documentElement.style.setProperty("--fz-flash", String(1 - a.reduceFlash / 100));
    document.body.classList.toggle("fz-reduce-motion", a.reduceMotion >= 50);
