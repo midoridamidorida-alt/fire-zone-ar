@@ -60,7 +60,7 @@
   {
    "@type": "Question",
    "name": "هل لعبة التصويب تشتغل على الموبايل؟",
-   "acceptedAnswer": { "@type": "Answer", "text": "أيوه، اللعبة مصممة تشتغل على الموبايل والكمبيوتر: على الموبايل فيه أزرار اتجاهات للحركة وزر ضرب بيصوّب على أقرب عدو تلقائياً، وتقدر كمان تلمس الساحة للتصويب والضرب." }
+   "acceptedAnswer": { "@type": "Answer", "text": "أيوه، اللعبة مصممة تشتغل على الموبايل والكمبيوتر: على الموبايل فيه جويستيك شمال للحركة وجويستيك يمين للتصويب والضرب يدوياً، أو أزرار اتجاهات وزر «اضرب» بيطلق في اتجاه حركتك أو آخر اتجاه صوّبت له، وتقدر كمان تلمس الساحة للتصويب والضرب." }
   },
   {
    "@type": "Question",
@@ -1054,7 +1054,7 @@
    <p class="sub-desc">6 خطوات وتبقى جاهز للساحة.</p>
    <div class="how-steps">
     <div class="how-step"><span class="hi">1</span><div><h3>اتحرك</h3><p>على الموبايل بالجويستيك الشمال، وعلى الكمبيوتر بـ WASD وShift للجري. متقفش مكانك والأعداء بيحاصروك.</p></div></div>
-    <div class="how-step"><span class="hi">2</span><div><h3>اضرب</h3><p>مساعدة التصويب شغالة على الموبايل — صوّب بالجويستيك اليمين ودوس «اضرب»، أو بالماوس على الكمبيوتر.</p></div></div>
+    <div class="how-step"><span class="hi">2</span><div><h3>اضرب</h3><p>التصويب يدوي بالكامل: صوّب بالجويستيك اليمين على الموبايل، أو بالماوس على الكمبيوتر. زر «اضرب» ومسافة بيطلقوا في اتجاه حركتك أو آخر اتجاه صوّبت له.</p></div></div>
     <div class="how-step"><span class="hi">3</span><div><h3>بدّل سلاحك</h3><p>مسدس ورشاش وشوتجن وقناصة وقاذف قنابل — زر «سلاح» على الموبايل أو مفاتيح 1–5 وQ. الشوتجن وحش من قريب، والقناصة للمدرّع والزعيم، والقاذف يمسح التجمعات بانفجاره.</p></div></div>
     <div class="how-step"><span class="hi">4</span><div><h3>القنبلة والداش والصعقة</h3><p>القنبلة بتمسح كل عدو حواليك لما تتحاصر، والداش بينطّ بيك بعيد عن الضربة، والصعقة (حرف C) بتضرب كل الأعداء اللي على الشاشة — بس ليها انتظار 30 ثانية. بتاخد قنبلة زيادة كل موجة.</p></div></div>
     <div class="how-step"><span class="hi">★</span><div><h3>العدو الذهبي</h3><p>سريع ونقاطه ×5 — خلّص عليه أول ما تشوفه. واجمع اللي بيقع من الأعداء: ❤ علاج و⚡ نار سريعة و🛡️ درع و💣 قنبلة و💪 ضرر ×2 و🔱 طلقات خارقة.</p></div></div>
@@ -1072,7 +1072,6 @@
    <div class="menu-set-list">
     <button type="button" id="msDiff"><span> مستوى الصعوبة</span><b>متوسط</b></button>
     <button type="button" id="msControl"><span> طريقة التحكم</span><b>جويستيك</b></button>
-    <button type="button" id="msAim"><span> مساعدة التصويب</span><b>شغالة</b></button>
     <button type="button" id="msSound"><span> الصوت</span><b>شغال</b></button>
     <button type="button" id="msCustomize"><span> تخصيص أماكن الزراير</span><b>اسحب وحطها مكانك</b></button>
    </div>
@@ -1360,7 +1359,6 @@
     </div>
     <div class="lbl2"> مساعدات اللعب</div>
     <div class="toggles">
-    <button type="button" id="pauseAimBtn" class="on"> مساعدة التصويب: شغالة</button>
     <button type="button" id="pauseVibBtn" class="on"> الاهتزاز: شغال</button>
     <button type="button" id="pauseSoundBtn"> الصوت: شغال</button>
    <button type="button" id="pauseQualityBtn"> الرسوم: عالية</button>
@@ -1424,9 +1422,9 @@
   </div>
   <div class="move-hints">
    <b> لاعب 1 — امشِ:</b> <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> · <b>اجري:</b> <span class="kbd">Shift أيسر</span><br />
-   <b>اضرب:</b> صوّب بالماوس ودوس مطولاً — أو <span class="kbd">مسافة</span> لأقرب عدو · <b>بدّل السلاح:</b> <span class="kbd">1</span>–<span class="kbd">5</span> أو <span class="kbd">Q</span><br />
+   <b>اضرب:</b> صوّب بالماوس ودوس مطولاً — أو <span class="kbd">مسافة</span> للإطلاق في اتجاه حركتك أو آخر اتجاه صوّبت له · <b>بدّل السلاح:</b> <span class="kbd">1</span>–<span class="kbd">5</span> أو <span class="kbd">Q</span><br />
    <b>صعقة:</b> <span class="kbd">C</span> · <b>قنبلة:</b> <span class="kbd">B</span> · <b>داش:</b> <span class="kbd">E</span><br />
-   <span id="p2Hints"><b> لاعب 2 — امشِ:</b> <span class="kbd">الأسهم ↑←↓→</span> · <b>اضرب:</b> <span class="kbd">Enter</span> أو <span class="kbd">,</span> أو <span class="kbd">.</span> (تصويب تلقائي على أقرب عدو) · <b>بدّل السلاح:</b> <span class="kbd">/</span> أو <span class="kbd">Shift أيمن</span> · <b>صعقة:</b> <span class="kbd">Numpad1</span></span>
+   <span id="p2Hints"><b> لاعب 2 — امشِ:</b> <span class="kbd">الأسهم ↑←↓→</span> · <b>اضرب:</b> <span class="kbd">Enter</span> أو <span class="kbd">,</span> أو <span class="kbd">.</span> (بيطلق في اتجاه حركة اللاعب 2 أو آخر اتجاه اتحرك له) · <b>بدّل السلاح:</b> <span class="kbd">/</span> أو <span class="kbd">Shift أيمن</span> · <b>صعقة:</b> <span class="kbd">Numpad1</span></span>
   </div>
   <button class="shoot-btn" id="shootBtn" type="button">🔫 اضرب (1)</button><button class="dash-btn touch-only" id="dashBtn" type="button">💨 داش (1)</button><button class="dash-btn" id="bombBtn" type="button" style="background:#92400e">💣 قنبلة (B)</button><button class="dash-btn" id="boltBtn" type="button" style="background:#854d0e">⚡ صعقة (C)</button><button class="dash-btn team-ult-btn" id="teamBtn" type="button" style="background:#7c3aed">🌩️ ألتميت الفريق (U)</button><button class="dash-btn" id="turretBtn" type="button" style="background:#0e7490">🔧 برج (T)</button><button class="dash-btn" id="slowmoBtn" type="button" style="background:#6d28d9">⏱️ وقت بطيء (V)</button>
   </div>
@@ -1438,7 +1436,7 @@
    <button class="right" data-move2="right" aria-label="لاعب 2 يمين">▶</button>
    <button class="down" data-move2="down" aria-label="لاعب 2 لتحت">▼</button>
   </div>
-  <div class="move-hints"><b> اللاعب 2 على الموبايل:</b> امشِ بالأزرار دي ودوس «اضرب (2)» — هيصوّب على أقرب عدو لوحده، و«بدّل سلاح (2)» بيقلّب بين الأسلحة الأربعة.</div>
+  <div class="move-hints"><b> اللاعب 2 على الموبايل:</b> امشِ بالأزرار دي عشان تحدد اتجاهك، ودوس «اضرب (2)» للإطلاق في نفس الاتجاه أو آخر اتجاه اتحركت له، و«بدّل سلاح (2)» بيقلّب بين الأسلحة.</div>
   <button class="shoot-btn" id="shootBtn2" type="button" style="background:#2563eb">🔫 اضرب (2)</button>
   <button class="weap-btn" id="weaponBtn2" type="button">🔄 بدّل سلاح (2)</button>
   <button class="weap-btn" id="boltBtn2" type="button">⚡ صعقة (2)</button>
@@ -1784,7 +1782,7 @@
    mouseX: 0, mouseY: 0, mouseIn: false, hurtTimer: 0,
    score: 0, kills: 0, shots: 0, hits: 0, combo: 0, comboTimer: 0, bestCombo: 0,
    weapon: "pistol", fireTimer: 0, rapidTimer: 0, dmgTimer: 0, pierceTimer: 0, combo5Rewarded: false, dashTimer: 0, dashCd: 0, boltCd: 0, shield: 0, dashDx: 0, dashDy: 0, bombs: 1, xp: 0, xpLevel: 0, xpNeed: 8, draftMods: null, orbitBlades: 0, turretCd: 0, slowmoCd: 0, teamUltCd: 0, secondWind: false, weaponRarity: null, weaponPerk: null, magnetTimer: 0, chain: 0, chainTimer: 0, burnDps: 0, role: null, heroId: null, killChainMul: 1,
-   joyX: 0, joyY: 0, aimX: 0, aimY: 0, aimActive: false, downed: false, downTimer: 0, reviveProgress: 0, name: '', skin: 'default', gunSkin: 'default', streak: 0, chatTxt: '', chatUntil: 0, netAuto: false, netAimAssist: true, slot: num };
+   joyX: 0, joyY: 0, aimX: 0, aimY: 0, aimActive: false, downed: false, downTimer: 0, reviveProgress: 0, name: '', skin: 'default', gunSkin: 'default', streak: 0, chatTxt: '', chatUntil: 0, slot: num };
   }
   var state = {
    playing: false, mode: "solo", keys: {},
@@ -1792,7 +1790,7 @@
    elapsed: 0, lastTs: 0, raf: null, seed: null,
    enemies: [], bullets: [], ebullets: [], particles: [], pickups: [], floaters: [],
    player: makePlayer(1), player2: makePlayer(2),
-   paused: false, bestScore: 0, bestWave: 0, waveTotal: 1, quality: 'high', aimAssist: true, vibrate: true, controlMode: 'joystick', orientLock: 'landscape', runType: 'endless', level: 1, unlockedLevel: 1, levelStars: {}, levelBest: {}, levelKills: 0, bossSpawned: false, waveBossSpawned: false, event: null, teamCombo: 0, teamComboTimer: 0, coopHitsTotal: 0, challenge: null, challengeIdx: 0, hintsShown: false, recordedEnd: false, bestKills: 0, bestComboAll: 0, duoWins: {1: 0, 2: 0}, netPlayers: null, coins: 0, skin: 'default', gunSkin: 'default', unlockedSkins: {default: true}, unlockedGuns: {default: true}, missionProgress: {}, missionClaimed: {}, diedThisRun: false, hudMap: true, hudFeed: true, hudClean: false, achievements: {}, dailyLastClaim: "", dailyStreak: 0
+   paused: false, bestScore: 0, bestWave: 0, waveTotal: 1, quality: 'high', aimAssist: false, vibrate: true, controlMode: 'joystick', orientLock: 'landscape', runType: 'endless', level: 1, unlockedLevel: 1, levelStars: {}, levelBest: {}, levelKills: 0, bossSpawned: false, waveBossSpawned: false, event: null, teamCombo: 0, teamComboTimer: 0, coopHitsTotal: 0, challenge: null, challengeIdx: 0, hintsShown: false, recordedEnd: false, bestKills: 0, bestComboAll: 0, duoWins: {1: 0, 2: 0}, netPlayers: null, coins: 0, skin: 'default', gunSkin: 'default', unlockedSkins: {default: true}, unlockedGuns: {default: true}, missionProgress: {}, missionClaimed: {}, diedThisRun: false, hudMap: true, hudFeed: true, hudClean: false, achievements: {}, dailyLastClaim: "", dailyStreak: 0
   };
   function isDuo() { return state.mode === "duo"; }
   function allPlayers() { if (state.netPlayers) return state.netPlayers; return isDuo() ? [state.player, state.player2] : [state.player]; }
@@ -1866,9 +1864,8 @@
  function setNetUI(){ var on=navigator.onLine; var d=document.getElementById("netDotTop"), tx=document.getElementById("netTextTop"); if(d) d.classList.toggle("off",!on); if(tx) tx.textContent = on?"النت: متصل":"النت: أوفلاين — اللعب شغال"; refreshSettingsInfo(); }
   window.addEventListener("online", setNetUI); window.addEventListener("offline", setNetUI);
  function bindSettings(){
- /* The below-page settings card is gone: every control now lives in the
-    pause menu / main-menu Settings. Only the mobile default remains here. */
- if(DEVICE.isMobile || DEVICE.isTablet){ state.aimAssist = true; }
+ /* Aiming is always manual on every device; no setting or device default
+    may enable aim assistance. The legacy aimAssist save field is inert. */
  }
   /* Wake Lock: keep the phone screen on for the whole round */
   var wakeLock = null, wakeLockWanted = false;
@@ -2088,7 +2085,6 @@
   function floater(x, y, txt, color) { state.floaters.push({ x: x, y: y, txt: txt, color: color || "#ffd23e", t: 0 }); }
   function tp2x(en) { var t = nearestAliveTo(en.x, en.y); return t ? t.x : en.x; }
   function tp2y(en) { var t = nearestAliveTo(en.x, en.y); return t ? t.y : en.y; }
-  function nearestEnemyFrom(p, maxDist) { var best = null, bestD = maxDist; for (var i = 0; i < state.enemies.length; i++) { var e = state.enemies[i]; var d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bestD) { bestD = d; best = e; } } return best; }
   function fireWeapon(p) {
    if (!p.alive) return; var w = WEAPONS[p.weapon]; ensureDraftMods(p);
    var _dm = p.draftMods;
@@ -2174,9 +2170,8 @@
    if (useJoy) { var runJ = false; var spdJ = 240 * Math.min(1, joyMag) * _fastMul; p.x += p.joyX * spdJ * dt; p.y += p.joyY * spdJ * dt; p.walkPhase += dt * 10; }
    else if (p.moving) { var len = Math.hypot(dx, dy) || 1; var run = p.num === 1 ? (state.keys.ShiftLeft) : false; var _onIce = false; var _mm2 = MAPS[mapCurrent] || MAPS.classic; if (_mm2.hazards) { var _sz7 = arenaSize(); for (var _ii = 0; _ii < _mm2.hazards.length; _ii++) { var _hz7 = _mm2.hazards[_ii]; if (_hz7.kind === "ice" && p.x > _hz7.x * _sz7.w && p.x < (_hz7.x + _hz7.w) * _sz7.w && p.y > _hz7.y * _sz7.h && p.y < (_hz7.y + _hz7.h) * _sz7.h) _onIce = true; } } var speed = (run ? 345 : 240) * (_onIce ? 1.25 : 1) * (p.heroId === "scout" ? 1.2 : 1) * (p.draftMods && p.draftMods.speedMul || 1) * (FXR.lowG ? 1.15 : 1) * (FXR.mutator && FXR.mutator.id === "fast" ? 1.25 : 1); p.x += (dx / len) * speed * dt; p.y += (dy / len) * speed * dt; p.walkPhase += dt * (run ? 13 : 10); }
    var _tin = (FXR.mutator && FXR.mutator.id === "tiny") ? 0.15 : 0; p.x = Math.max(size.w * _tin + p.r + 4, Math.min(size.w * (1 - _tin) - p.r - 4, p.x)); p.y = Math.max(size.h * _tin + p.r + 4, Math.min(size.h * (1 - _tin) - p.r - 4, p.y));
-   if ((p.num === 1 || isOnline()) && p.aimActive) { p.aim = Math.atan2(p.aimY, p.aimX); if (p === state.player ? state.aimAssist : p.netAimAssist) { var snap = null, snapDiff = 0.38; for (var si = 0; si < state.enemies.length; si++) { var se = state.enemies[si]; if (Math.hypot(se.x - p.x, se.y - p.y) > 540) continue; var sd = angleDiff(Math.atan2(se.y - p.y, se.x - p.x), p.aim); if (sd < snapDiff) { snapDiff = sd; snap = se; } } if (snap) p.aim = Math.atan2(snap.y - p.y, snap.x - p.x); } }
+   if ((p.num === 1 || isOnline()) && p.aimActive) { p.aim = Math.atan2(p.aimY, p.aimX); }
    else if (p.num === 1 && p.mouseIn) { p.aim = Math.atan2(p.mouseY - p.y, p.mouseX - p.x); }
-   else if ((p.firing || p.spaceFire) && (p === state.player ? (state.aimAssist || !DEVICE.touch) : (p.netAimAssist || isOnline()))) { var n = nearestEnemyFrom(p, 560); if (n) p.aim = Math.atan2(n.y - p.y, n.x - p.x); }
    else if (useJoy) { p.aim = Math.atan2(p.joyY, p.joyX); }
    else if (p.moving) { p.aim = Math.atan2(dy, dx); }
    for (var i = state.pickups.length - 1; i >= 0; i--) { var pk = state.pickups[i]; if (Math.hypot(pk.x - p.x, pk.y - p.y) < (pk.r + p.r + 4) * treeMul().magnet * (p.draftMods && p.draftMods.magnet || 1)) {
@@ -2920,7 +2915,6 @@
    var cm = { joystick: "جويستيك", buttons: "زراير اتجاهات", hybrid: "الاتنين" };
    function set(id, txt) { var b = document.querySelector("#" + id + " b"); if (b) b.textContent = txt; }
    set("msDiff", names[diffName]); set("msControl", cm[state.controlMode]);
-   set("msAim", state.aimAssist ? "شغالة" : "مقفولة");
    set("msSound", soundOn ? "شغال" : "مقفول");
    refreshSettingsInfo();
   }
@@ -3018,7 +3012,7 @@
   function updateJoystickVisibility() { var on = DEVICE.touch || DEVICE.isMobile || DEVICE.isTablet; document.body.classList.toggle("has-joystick", !!on); if (on) document.body.classList.add("force-desktop"); }
   updateJoystickVisibility();
   /* ===== Control mode: joystick vs buttons vs hybrid + pause-menu settings ===== */
-  var CM_HINTS = { joystick: "الجويستيك: حرّك العصاية الشمال للحركة واليمين للتصويب والضرب.", buttons: "الزراير: امشِ بأزرار الاتجاهات اللي على الشمال جوه الساحة (أو اللي تحتها)، ودوس «اضرب» — التصويب تلقائي على أقرب عدو.", hybrid: "الاتنين: الجويستيك شغال جوه الساحة وأزرار الاتجاهات اللي تحت الساحة شغالة كمان — استخدم اللي يريحك." };
+  var CM_HINTS = { joystick: "الجويستيك: حرّك العصاية الشمال للحركة واليمين للتصويب اليدوي والضرب.", buttons: "الزراير: امشِ بأزرار الاتجاهات اللي على الشمال جوه الساحة (أو اللي تحتها) عشان تحدد اتجاهك، ودوس «اضرب» للإطلاق في اتجاه حركتك أو آخر اتجاه صوّبت له.", hybrid: "الاتنين: الجويستيك شغال جوه الساحة (اليمين للتصويب اليدوي) وأزرار الاتجاهات اللي تحت الساحة شغالة كمان — استخدم اللي يريحك." };
   function applyControlMode(mode, silent) {
    if (["joystick", "buttons", "hybrid"].indexOf(mode) < 0) mode = "joystick";
    state.controlMode = mode;
@@ -3077,9 +3071,6 @@
    var mapBtn = document.getElementById("mapToggleBtn"); if (mapBtn) mapBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudMap = !state.hudMap; applyHUD(); });
    var hudBtn = document.getElementById("hudToggleBtn"); if (hudBtn) hudBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudClean = !state.hudClean; applyHUD(); });
    loadHUD();
-      var aimB = document.getElementById("pauseAimBtn");
-   function syncAim() { if (aimB) { aimB.classList.toggle("on", state.aimAssist); aimB.textContent = state.aimAssist ? " مساعدة التصويب: شغالة" : " مساعدة التصويب: مقفولة"; } }
-   if (aimB) aimB.addEventListener("click", function () { state.aimAssist = !state.aimAssist; syncAim(); }); syncAim();
    var vibB = document.getElementById("pauseVibBtn");
    function syncVib() { if (vibB) { vibB.classList.toggle("on", state.vibrate); vibB.textContent = state.vibrate ? " الاهتزاز: شغال" : " الاهتزاز: مقفول"; } }
    if (vibB) vibB.addEventListener("click", function () { state.vibrate = !state.vibrate; syncVib(); }); syncVib();
@@ -3176,7 +3167,6 @@
    var modes = ["joystick", "buttons", "hybrid"];
    applyControlMode(modes[(modes.indexOf(state.controlMode) + 1) % 3], true); syncMenuSettings();
    });
-   var mi = document.getElementById("msAim"); if (mi) mi.addEventListener("click", function () { state.aimAssist = !state.aimAssist; syncMenuSettings(); });
    var mso = document.getElementById("msSound"); if (mso) mso.addEventListener("click", function () { document.getElementById("soundBtn").click(); syncMenuSettings(); });
    var mcu = document.getElementById("msCustomize"); if (mcu) mcu.addEventListener("click", function () {
    MENU_SCREENS.forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
@@ -3890,7 +3880,7 @@
    pl.score = 0; pl.kills = 0; pl.shots = 0; pl.hits = 0; pl.combo = 0; pl.comboTimer = 0; pl.bestCombo = 0; pl.streak = 0;
    pl.fireTimer = 0; pl.rapidTimer = done >= 6 ? 8 : 0; pl.dmgTimer = 0; pl.pierceTimer = 0; pl.boltCd = 0; pl.combo5Rewarded = false; pl.bombs = 1 + (done >= 2 ? 1 : 0); pl.shield = done >= 45 ? 2 : done >= 4 ? 1 : 0;
    pl.x = size.w / 2 + (i - (list.length - 1) / 2) * 90; pl.y = size.h / 2 + 40;
-   pl.joyX = 0; pl.joyY = 0; pl.aimActive = false; pl.firing = false; pl.spaceFire = false; pl.touch = {};
+   pl.joyX = 0; pl.joyY = 0; pl.aimX = 0; pl.aimY = 0; pl.aimActive = false; pl.aim = -Math.PI / 2; pl.firing = false; pl.spaceFire = false; pl.touch = {};
    applySkinToPlayer(pl);
    });
    FXR.roleBuffs = {};
@@ -3921,7 +3911,6 @@
    else pl.aimActive = false;
    pl.spaceFire = !!msg.fire; pl.firing = !!msg.fire;
    if (msg.weapon && WEAPONS[msg.weapon]) pl.weapon = msg.weapon;
-   pl.netAuto = !!msg.auto; pl.netAimAssist = msg.aimAssist !== false;
    if (msg.skin && msg.skin !== pl.skin) { pl.skin = msg.skin; applySkinToPlayer(pl); }
    if (msg.gunSkin) pl.gunSkin = msg.gunSkin;
    if (msg.bomb) useBomb(pl);
@@ -4046,13 +4035,10 @@
    var len = Math.hypot(mx, my); if (len > 1) { mx /= len; my /= len; }
    var aim = null;
    if (p.aimActive) aim = Math.atan2(p.aimY, p.aimX);
-   else if (p.firing && p.mouseIn) aim = Math.atan2(p.mouseY - p.y, p.mouseX - p.x);
-   /* Button/Space fire must carry a real aim: the guest's local auto-aim at the
-      nearest enemy. Without this the message sent aim:null (or a stale cursor
-      position), so the host fired blind and button/Space scored nothing. */
-   else if (p.spaceFire || p.firing) { var ne = nearestEnemyFrom(p, 560); if (ne) aim = Math.atan2(ne.y - p.y, ne.x - p.x); }
    else if (p.mouseIn) aim = Math.atan2(p.mouseY - p.y, p.mouseX - p.x);
-   var msg = { t: "in", to: "host", mx: mx, my: my, aim: aim, fire: !!(p.spaceFire || p.firing), weapon: p.weapon, bomb: NET.pendingBomb, dash: NET.pendingDash, bolt: NET.pendingBolt, ult: NET.pendingUlt, aimAssist: !!state.aimAssist, skin: state.skin, gunSkin: state.gunSkin };
+   /* Button/Space fire sends no computed target. With aim:null the host keeps
+      the guest's last explicit aim, or updates facing from mx/my movement. */
+   var msg = { t: "in", to: "host", mx: mx, my: my, aim: aim, fire: !!(p.spaceFire || p.firing), weapon: p.weapon, bomb: NET.pendingBomb, dash: NET.pendingDash, bolt: NET.pendingBolt, ult: NET.pendingUlt, skin: state.skin, gunSkin: state.gunSkin };
    NET.pendingBomb = false; NET.pendingDash = false; NET.pendingBolt = false; NET.pendingUlt = false;
    return msg;
   }
@@ -4066,9 +4052,14 @@
   function guestTick(dt, ts) {
    var lp = state.player;
    if (lp.aimActive) lp.aim = Math.atan2(lp.aimY, lp.aimX);
-   else if (lp.firing && lp.mouseIn) lp.aim = Math.atan2(lp.mouseY - lp.y, lp.mouseX - lp.x);
-   else if (lp.spaceFire || lp.firing) { var ne = nearestEnemyFrom(lp, 560); if (ne) lp.aim = Math.atan2(ne.y - lp.y, ne.x - lp.x); }
    else if (lp.mouseIn) lp.aim = Math.atan2(lp.mouseY - lp.y, lp.mouseX - lp.x);
+   else {
+    var _gk = state.keys;
+    var _gdx = ((_gk.KeyD || _gk.ArrowRight || lp.touch.right) ? 1 : 0) - ((_gk.KeyA || _gk.ArrowLeft || lp.touch.left) ? 1 : 0);
+    var _gdy = ((_gk.KeyS || _gk.ArrowDown || lp.touch.down) ? 1 : 0) - ((_gk.KeyW || _gk.ArrowUp || lp.touch.up) ? 1 : 0);
+    if (Math.hypot(lp.joyX || 0, lp.joyY || 0) > 0.18) { _gdx = lp.joyX; _gdy = lp.joyY; }
+    if (_gdx || _gdy) lp.aim = Math.atan2(_gdy, _gdx);
+   }
    if (!NET.spectating && ts - NET.lastInput >= 50 && NET.rtReady) {
    NET.lastInput = ts;
    sendRoomMsg(guestInputMsg());
