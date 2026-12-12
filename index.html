@@ -1193,6 +1193,58 @@
   }
   .sys-grid .menu-btn{grid-column:auto}
   @media (max-width:700px){.objective-pill{transform:scale(.85)}.objective-pill.show{transform:scale(1)}}
+  /* ===== Stage A: FTUE + juice + HUD polish ===== */
+  .hpbar-wrap{position:absolute;top:calc(46px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;width:min(340px,52vw);height:12px;background:rgba(10,12,16,.75);border:1px solid rgba(255,255,255,.28);border-radius:999px;overflow:hidden;display:none;pointer-events:none}
+  body.in-game .hpbar-wrap{display:block}
+  .hpbar-fill{height:100%;width:100%;background:linear-gradient(90deg,#2e9e5b,#7be3a8);border-radius:999px;transition:width .18s ease}
+  .hpbar-wrap.low .hpbar-fill{background:linear-gradient(90deg,#d92c2c,#ff8a5c)}
+  .xpbar-wrap{position:absolute;top:calc(62px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;width:min(340px,52vw);height:7px;background:rgba(10,12,16,.7);border:1px solid rgba(168,85,247,.55);border-radius:999px;overflow:hidden;display:none;pointer-events:none}
+  body.in-game .xpbar-wrap{display:block}
+  .xpbar-fill{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#e9d5ff);border-radius:999px;transition:width .2s ease}
+  .xpbar-label{position:absolute;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;color:#e9d5ff;font-weight:900;font-size:.68rem;text-shadow:0 1px 4px #000;display:none;pointer-events:none}
+  body.in-game .xpbar-label{display:block}
+  .arena-hud .ah-combo.hot{color:#ffb25c;border-color:rgba(255,138,92,.8)}
+  .boss-bar{position:absolute;top:calc(88px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;width:min(460px,72vw);display:none;pointer-events:none;text-align:center}
+  .boss-bar.show{display:block}
+  .boss-bar .bb-name{color:#ffd23e;font-weight:900;font-size:.85rem;text-shadow:0 2px 6px #000;margin-bottom:3px}
+  .boss-bar .bb-track{height:14px;background:rgba(10,12,16,.8);border:1px solid rgba(255,210,62,.7);border-radius:999px;overflow:hidden}
+  .boss-bar .bb-fill{height:100%;width:100%;background:linear-gradient(90deg,#d92c2c,#ff6b1a,#ffd23e);transition:width .2s ease}
+  .lowhp-vignette{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(217,44,44,.55) 100%)}
+  body.in-game.lowhp-on .lowhp-vignette{animation:lowhpPulse 1s ease-in-out infinite}
+  @keyframes lowhpPulse{0%,100%{opacity:.35}50%{opacity:.95}}
+  .dmg-dir{position:absolute;z-index:8;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .15s}
+  .dmg-dir::before{content:"▲";position:absolute;transform:translate(-50%,-50%);color:#ff3b30;font-size:30px;font-weight:900;text-shadow:0 0 10px rgba(255,59,48,.9),0 2px 4px #000}
+  .ghost-hint{position:absolute;bottom:120px;z-index:8;width:104px;height:104px;border:3px dashed rgba(255,210,62,.85);border-radius:50%;display:none;pointer-events:none}
+  .ghost-hint.show{display:block}
+  .ghost-hint .ghost-thumb{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;background:rgba(255,210,62,.85);transform:translate(-50%,-50%);animation:ghostMove 1.6s ease-in-out infinite}
+  .ghost-hint.ghost-aim .ghost-thumb{animation-name:ghostAim}
+  @keyframes ghostMove{0%,100%{transform:translate(-90%,-50%)}50%{transform:translate(-10%,-50%)}}
+  @keyframes ghostAim{0%,100%{transform:translate(-50%,-95%)}50%{transform:translate(-50%,-5%)}}
+  #ghostMove{left:26px}#ghostAim{right:26px}
+  .coin-fly{position:fixed;z-index:9999;font-size:22px;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+  .red-dot{position:absolute;top:6px;inset-inline-end:6px;width:12px;height:12px;border-radius:50%;background:#ff3b30;border:2px solid #fff;box-shadow:0 0 8px rgba(255,59,48,.9);z-index:3}
+  .menu-btn{position:relative}
+  .sys-locked{opacity:.55;filter:grayscale(.55)}
+  .next-goal{color:#ffd23e!important;border-color:rgba(255,210,62,.6)!important}
+  .act-btn{position:relative}
+  .act-btn .cd-badge{position:absolute;top:-7px;inset-inline-end:-7px;background:#14161a;color:#ffd23e;border:1.5px solid #ffd23e;border-radius:999px;font-size:.66rem;font-weight:900;padding:1px 6px;display:none;z-index:2}
+  .act-btn.cd-on .cd-badge{display:block}
+  .act-btn.cd-on{filter:grayscale(.7) brightness(.75)}
+  #clusterMain{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:700px){.arena-hud .ah-weapon{display:inline-block}}
+  body.no-touch .mobile-controls{display:none!important}
+  body.no-touch .touch-only{display:none!important}
+  .menu-toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-16px);z-index:9998;background:linear-gradient(135deg,#3a2410,#14161a);color:#ffd23e;border:1.5px solid #ffd23e;border-radius:999px;padding:10px 22px;font-weight:900;font-size:.95rem;box-shadow:0 10px 30px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+  .menu-toast.show{opacity:1;transform:translate(-50%,0)}
+  .btn-huge{font-size:1.25rem!important;padding:16px 34px!important;animation:btnHugePulse 1.2s ease-in-out infinite}
+  @keyframes btnHugePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .audio-rows{margin:10px 0}
+  .audio-rows .prow{display:flex;align-items:center;gap:10px;margin:7px 0;font-weight:800}
+  .audio-rows .prow span{min-width:118px}
+  .audio-rows .prow input[type=range]{flex:1;accent-color:#e2481d}
+  .audio-rows .prow b{min-width:44px;text-align:center}
+  @media(max-width:700px){.objective-pill{top:auto}.wave-banner{top:calc(118px + env(safe-area-inset-top))}}
+  @media(prefers-reduced-motion:reduce){.ghost-hint .ghost-thumb,.btn-huge{animation:none}body.in-game.lowhp-on .lowhp-vignette{animation:none;opacity:.6}}
 </style>
  <link rel="manifest" href="manifest.webmanifest" />
  <link rel="apple-touch-icon" href="icon.svg" />
@@ -1242,8 +1294,8 @@
   <div class="stage" id="stage">
   <div class="arena" id="arena" tabindex="0" aria-label="ساحة القتال — اتحرك بـ WASD أو الأسهم وصوّب بالماوس">
   <canvas id="game"></canvas>
-  <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="hud-btn" id="mapToggleBtn" type="button" title="إظهار / إخفاء الخريطة">🗺️ خريطة</button><button class="hud-btn" id="hudToggleBtn" type="button" title="إخفاء كل الواجهة لرؤية أوضح">👁️ إخفاء الواجهة</button><div class="bomb-pill" id="bombPill" hidden>💣 قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div><div class="arena-hud" id="arenaHud"><span>🎯 النقاط <b id="ahScore">0</b></span><span>🌊 الموجة <b id="ahWave">1</b></span><span>❤ الصحة <b id="ahHp">100</b></span><span class="ah-weapon">السلاح <b id="ahWeapon">مسدس</b></span><span>⚡ الصعقة <b id="ahBolt">جاهزة</b></span></div>
-  <div class="edit-banner" id="editBanner"> وضع التعديل: اسحب أي جويستيك أو زر لمكانه الجديد، وبعدين دوس هنا للحفظ</div>
+  <button class="pause-btn" id="pauseBtn" type="button" hidden>⏸ إيقاف</button><button class="arena-fs-btn" id="arenaFsBtn" type="button" aria-label="ملء الشاشة">⛶ ملء الشاشة</button><button class="hud-btn" id="mapToggleBtn" type="button" title="إظهار / إخفاء الخريطة">🗺️ خريطة</button><button class="hud-btn" id="hudToggleBtn" type="button" title="إخفاء كل الواجهة لرؤية أوضح">👁️ إخفاء الواجهة</button><div class="bomb-pill" id="bombPill" hidden>💣 قنابل: <span id="bombCount">1</span></div><div class="wave-banner" id="waveBanner"></div><div class="objective-pill" id="objectivePill"></div><div class="hint-pill" id="hintPill"></div><div class="streak-tag" id="streakTag"></div><div class="arena-hud" id="arenaHud"><span>🎯 النقاط <b id="ahScore">0</b></span><span>🌊 الموجة <b id="ahWave">1</b></span><span>❤ الصحة <b id="ahHp">100</b></span><span class="ah-weapon">السلاح <b id="ahWeapon">مسدس</b></span><span>⚡ الصعقة <b id="ahBolt">جاهزة</b></span><span class="ah-combo" id="ahCombo">🔥 كومبو <b>×1</b></span></div>
+  <div class="hpbar-wrap" id="hpBarWrap"><div class="hpbar-fill" id="hpBarFill"></div></div><div class="xpbar-wrap" id="xpBarWrap"><div class="xpbar-fill" id="xpBarFill"></div></div><div class="xpbar-label" id="xpBarLabel">⭐ لفل 0 (0/8)</div><div class="boss-bar" id="bossBar"><div class="bb-name" id="bossBarName">👹 الزعيم</div><div class="bb-track"><div class="bb-fill" id="bossBarFill"></div></div></div><div class="lowhp-vignette" id="lowHpVignette"></div><div class="dmg-dir" id="dmgDir"></div><div class="ghost-hint" id="ghostMove"><div class="ghost-thumb"></div></div><div class="ghost-hint ghost-aim" id="ghostAim"><div class="ghost-thumb"></div></div><div class="edit-banner" id="editBanner"> وضع التعديل: اسحب أي جويستيك أو زر لمكانه الجديد، وبعدين دوس هنا للحفظ</div>
   <div class="mobile-controls" id="mobileControls" aria-label="تحكم اللمس داخل ساحة اللعب — التحكم شمال والأوامر يمين">
    <span class="side-cap left-cap">◀ التحكم — شمال</span><span class="side-cap right-cap">الأوامر — يمين ▶</span>
    <div class="joystick" id="joyMove" aria-label="جويستيك الحركة — على الشمال"><span class="joy-label"> تحكم — حرّك</span><div class="joy-knob" id="joyMoveKnob"></div></div>
@@ -1258,10 +1310,10 @@
    <div class="action-cluster" id="clusterMain" aria-label="أزرار الأوامر — على اليمين">
    <button class="act-btn fire" id="touchFireBtn" type="button"><span class="ic">◆</span>اضرب</button>
    <button class="act-btn bombb" id="touchBombBtn" type="button"><span class="ic">💣</span>قنبلة</button>
-   <button class="act-btn dashb" id="touchDashBtn" type="button"><span class="ic">»</span>داش</button>
+   <button class="act-btn dashb" id="touchDashBtn" type="button"><span class="ic">»</span>داش<span class="cd-badge"></span></button>
    <button class="act-btn boltb" id="touchBoltBtn" type="button"><span class="ic">⚡</span>صعقة</button>
    <button class="act-btn team-ult-btn" id="touchTeamBtn" type="button"><span class="ic">🌩️</span>ألتميت</button>
-   <button class="act-btn weapb" id="touchWeapBtn" type="button"><span class="ic">↻</span>سلاح</button>
+   <button class="act-btn turretb" id="touchTurretBtn" type="button" style="display:none;background:rgba(14,116,144,.92)"><span class="ic">🔧</span>برج<span class="cd-badge"></span></button><button class="act-btn slowmob" id="touchSlowmoBtn" type="button" style="display:none;background:rgba(109,40,217,.92)"><span class="ic">⏱️</span>بطيء<span class="cd-badge"></span></button><button class="act-btn weapb" id="touchWeapBtn" type="button"><span class="ic">↻</span>سلاح</button>
    </div>
   </div>
   <canvas class="minimap" id="minimap" width="264" height="168" aria-hidden="true"></canvas><div class="kill-feed" id="killFeed" aria-live="polite"></div><button type="button" class="chat-btn" id="chatBtn">💬 رسالة سريعة</button><div class="chat-panel" id="chatPanel" role="group" aria-label="رسائل سريعة وإيموجي"></div><div class="rotate-hint show-portrait" id="rotateHint"><span> العرضي أفضل</span><button type="button" id="rotateGoBtn">بالعرض ⛶</button><button type="button" id="rotateDismiss" aria-label="إخفاء التلميح">✕</button></div>
@@ -1283,7 +1335,7 @@
    <div class="menu-kicker">🔥 ساحة القتال</div>
    <h2 class="menu-title">فاير <span>زون</span></h2>
    <p class="menu-sub">اختار هتلعب إزاي النهاردة — لوحدك، في المستويات، أو مع صحابك على نفس الجهاز أو في غرفة أونلاين.</p>
-   <div class="menu-stats"><span id="menuBest">🏆 أفضل سكور: 0</span><span id="menuLevels">🗺️ المستويات المفتوحة: 1/50</span></div>
+   <div class="menu-stats"><span id="menuBest">🏆 أفضل سكور: 0</span><span class="next-goal" id="nextGoalMenu">🎯 الهدف الجاي: المستوى 1</span></div>
    <div class="play-hero">
     <button type="button" class="menu-btn primary" id="startBtn"><span class="mi">🎯</span><span><span class="mt">العب منفرد</span><br /><span class="md">موجات لا نهائية — اصمد واجمع أعلى سكور</span></span></button>
     <div class="play-row">
@@ -1382,7 +1434,7 @@
     <button type="button" id="msDiff"><span> مستوى الصعوبة</span><b>متوسط</b></button>
     <button type="button" id="msControl"><span> طريقة التحكم</span><b>جويستيك</b></button>
     <button type="button" id="msSound"><span> الصوت</span><b>شغال</b></button>
-    <button type="button" id="msCustomize"><span> تخصيص أماكن الزراير</span><b>اسحب وحطها مكانك</b></button>
+    <button type="button" id="msCustomize"><span> تخصيص أماكن الزراير</span><b>اسحب وحطها مكانك</b></button></div><div class="audio-rows"><div class="lbl2">🔊 مستويات الصوت</div><div class="prow"><span>الصوت العام</span><input type="range" class="audio-slider" data-bus="master" min="0" max="100" value="90" /><b>90%</b></div><div class="prow"><span>المؤثرات</span><input type="range" class="audio-slider" data-bus="sfx" min="0" max="100" value="100" /><b>100%</b></div><div class="prow"><span>أصوات الواجهة</span><input type="range" class="audio-slider" data-bus="ui" min="0" max="100" value="80" /><b>80%</b></div><div class="prow"><span>أجواء الساحة</span><input type="range" class="audio-slider" data-bus="amb" min="0" max="100" value="50" /><b>50%</b></div><button type="button" class="wide-btn vignette-toggle on">تحذير الصحة القليلة: شغال</button></div><div class="menu-set-list" style="display:none">
    </div>
    <button type="button" class="btn" id="pwaInstallBtn" hidden>ثبّت اللعبة على جهازك</button>
    <div class="recovery-reminder" id="recoveryReminder" hidden><h3>استرجاع كلمة السر</h3><p>حسابك باسم لاعب من غير إيميل مربوط — لو نسيت كلمة السر مش هنقدر نبعتهالك. اربط إيميل عشان تقدر تسترجع حسابك.</p><button type="button" class="btn" id="recoveryReminderBtn">اربط إيميل</button></div>
@@ -1432,7 +1484,7 @@
    <div class="sub-panel">
    <h2>📋 مهام اليوم</h2>
    <p class="sub-desc">3 مهام جديدة كل يوم — خلّصها واكسب نقاط مكافآت تفتح بيها سكنات. تقدمك بيتحسب طول ما الصفحة مفتوحة. <b style="color:#ffd23e" id="missionsCoins"></b></p>
-   <div class="mission-list" id="missionList"></div>
+   <div class="mission-list" id="missionList"></div><button type="button" class="btn" id="claimAllBtn" hidden>🎁 استلم كل المكافآت الجاهزة</button>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -1617,7 +1669,7 @@
     <div>الوقت<b id="resultTime">0:00</b></div>
     <div>الدقة<b id="resultAcc">0%</b></div>
    </div>
-   <p id="resultReward" style="color:#ffd23e;font-weight:900"></p>
+   <p id="resultReward" style="color:#ffd23e;font-weight:900"></p><p id="resultNextGoal" style="color:#7be3a8;font-weight:900"></p>
    <div class="result-actions">
     <button type="button" class="btn" id="nextLevelBtn">المستوى اللي بعده ▶</button>
     <button type="button" class="btn-ghost-dark" id="replayLevelBtn">↩ العبها تاني</button>
@@ -1634,13 +1686,13 @@
    <h2 id="endTitle">وقعت في المعركة! </h2>
    <div class="final-stats">
    <div>نقاط لاعب 1<b id="finalScore">0</b></div>
-   <div>نقاط لاعب 2<b id="finalScore2">—</b></div>
+   <div id="finalScore2Wrap">نقاط لاعب 2<b id="finalScore2">—</b></div>
    <div>أعداء وقّعتهم<b id="finalKills">0</b></div>
    <div>وصلت لموجة<b id="finalWave">1</b></div>
    <div>الدقة<b id="finalAcc">0%</b></div>
    </div>
    <p id="finalMsg"></p>
-   <p id="winnerMsg" style="color:#ffd23e;font-weight:900"></p>
+   <p id="winnerMsg" style="color:#ffd23e;font-weight:900"></p><p id="endNextGoal" style="color:#7be3a8;font-weight:900"></p>
    <div class="result-actions"><button class="btn" id="againBtn">العب تاني</button><button type="button" class="btn-ghost-dark" id="endMenuBtn"> القائمة الرئيسية</button><button type="button" class="btn-ghost-dark" id="shareEndBtn">شارك نتيجتك</button></div>
    <a class="btn-ghost-dark share-wa" id="shareEndWa" href="https://wa.me/" target="_blank" rel="noopener" hidden>شارك على واتساب</a>
    <p class="share-note" id="shareEndNote" hidden></p>
@@ -1685,7 +1737,7 @@
    <button type="button" id="pauseQualityBtn"> الرسوم: عالية</button>
     <button type="button" id="pauseOrientBtn"> اتجاه اللعب: بالعرض</button>
     </div>
-    <p style="margin:10px 0 0;color:#cfc8ba;font-weight:700;font-size:.85rem;line-height:1.8"> جديد وممتع: معاك <b style="color:#ffd23e"> قنبلة</b> بتمسح كل عدو قريب منك (زر القنبلة على اليمين أو حرف <b style="color:#fff">B</b>) — بتاخد قنبلة زيادة كل موجة وبتقع من الأعداء أوقات. وبيقع من الأعداء كمان: <b style="color:#ffd23e">💪 ضرر ×2</b> لمدة 10 ثواني و<b style="color:#ffd23e">🔱 طلقات خارقة</b> لمدة 8 ثواني — ولو وصلت كومبو ×5 بتاخد قنبلة زيادة (لحد 4 لو خلّصت 30 مستوى). وخلي عينك على <b style="color:#ffd23e">العدو الذهبي ★</b> السريع: نقاطه ×5! ومعاك كمان <b style="color:#ffd23e">⚡ صعقة</b> (حرف <b style="color:#fff">C</b>) بتضرب كل الأعداء اللي على الشاشة — بس ليها انتظار 30 ثانية.</p>
+    <div class="audio-rows"><div class="lbl2">🔊 مستويات الصوت</div><div class="prow"><span>الصوت العام</span><input type="range" class="audio-slider" data-bus="master" min="0" max="100" value="90" /><b>90%</b></div><div class="prow"><span>المؤثرات</span><input type="range" class="audio-slider" data-bus="sfx" min="0" max="100" value="100" /><b>100%</b></div><div class="prow"><span>أصوات الواجهة</span><input type="range" class="audio-slider" data-bus="ui" min="0" max="100" value="80" /><b>80%</b></div><div class="prow"><span>أجواء الساحة</span><input type="range" class="audio-slider" data-bus="amb" min="0" max="100" value="50" /><b>50%</b></div><button type="button" class="wide-btn vignette-toggle on">تحذير الصحة القليلة: شغال</button></div><p style="margin:10px 0 0;color:#cfc8ba;font-weight:700;font-size:.85rem;line-height:1.8"> جديد وممتع: معاك <b style="color:#ffd23e"> قنبلة</b> بتمسح كل عدو قريب منك (زر القنبلة على اليمين أو حرف <b style="color:#fff">B</b>) — بتاخد قنبلة زيادة كل موجة وبتقع من الأعداء أوقات. وبيقع من الأعداء كمان: <b style="color:#ffd23e">💪 ضرر ×2</b> لمدة 10 ثواني و<b style="color:#ffd23e">🔱 طلقات خارقة</b> لمدة 8 ثواني — ولو وصلت كومبو ×5 بتاخد قنبلة زيادة (لحد 4 لو خلّصت 30 مستوى). وخلي عينك على <b style="color:#ffd23e">العدو الذهبي ★</b> السريع: نقاطه ×5! ومعاك كمان <b style="color:#ffd23e">⚡ صعقة</b> (حرف <b style="color:#fff">C</b>) بتضرب كل الأعداء اللي على الشاشة — بس ليها انتظار 30 ثانية.</p>
    </div>
    </div>
   </div>
@@ -2063,7 +2115,7 @@
   function weatherToday() { var kinds = ["clear", "rain", "sand", "snow", "neon"]; var seed = 0; var k = daySeedStr(); for (var i = 0; i < k.length; i++) seed = (seed * 31 + k.charCodeAt(i)) >>> 0; return kinds[seed % kinds.length]; }
   function rankLeague(score) { if (score >= 50000) return "ماستر"; if (score >= 30000) return "ماسي"; if (score >= 15000) return "ذهبي"; if (score >= 7000) return "فضي"; return "برونزي"; }
   /* Persistent feature data (saved with progress) */
-  var FXS = { seasonXP: 0, seasonTier: 0, seasonId: seasonId(), prestige: 0, hero: "scout", unlockedHeroes: { scout: true }, skillTree: {}, title: "none", weaponXP: {}, weaponMastery: {}, codex: {}, clan: null, clanXP: 0, clanGoal: 0, weeklyProgress: {}, weeklyClaimed: {}, dungeons: {}, dailySeedBest: 0, dailySeedDate: "", seasonScore: 0, rankedSeason: "", ghost: null, ghostScore: 0, mvpBonus: 0, loginCal: {}, forgiveUsed: "", dungeonBest: {}, titlesWon: {}, ghostOn: false };
+  var FXS = { seasonXP: 0, seasonTier: 0, seasonId: seasonId(), prestige: 0, hero: "scout", unlockedHeroes: { scout: true }, skillTree: {}, title: "none", weaponXP: {}, weaponMastery: {}, codex: {}, clan: null, clanXP: 0, clanGoal: 0, weeklyProgress: {}, weeklyClaimed: {}, dungeons: {}, dailySeedBest: 0, dailySeedDate: "", seasonScore: 0, rankedSeason: "", ghost: null, ghostScore: 0, mvpBonus: 0, loginCal: {}, forgiveUsed: "", dungeonBest: {}, titlesWon: {}, ghostOn: false, ftueDone: false, seenUnlocks: null };
   /* Per-run feature data (reset every run) */
   var FXR = {};
   function fxResetRun() {
@@ -2124,17 +2176,17 @@
   /* Sound */
   var audioCtx = null, soundOn = true;
   try { if (localStorage.getItem("firezone-sound-v1") === "off") soundOn = false; } catch (e) {}
-  function ac() { if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
-  function tone(freq, dur, type, vol, slideTo) { if (!soundOn) return; var c = ac(); if (!c) return; var o = c.createOscillator(), g = c.createGain(); o.type = type || "square"; o.frequency.setValueAtTime(freq, c.currentTime); if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), c.currentTime + dur); g.gain.setValueAtTime(vol || 0.12, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + dur); }
-  function noiseBurst(dur, vol, freq) { if (!soundOn) return; var c = ac(); if (!c) return; var len = Math.floor(c.sampleRate * dur); var buf = c.createBuffer(1, len, c.sampleRate); var d = buf.getChannelData(0); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len); var src = c.createBufferSource(); src.buffer = buf; var g = c.createGain(); g.gain.value = vol; var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = freq || 900; src.connect(f); f.connect(g); g.connect(c.destination); src.start(); }
-  function sfxShot(w) { if (w === "launcher") { noiseBurst(0.22, 0.4, 500); tone(110, 0.2, "sawtooth", 0.12, 45); } else if (w === "shotgun") { noiseBurst(0.16, 0.4, 700); tone(140, 0.14, "square", 0.08, 50); } else if (w === "sniper") { noiseBurst(0.2, 0.4, 1400); tone(320, 0.16, "sawtooth", 0.08, 60); } else if (w === "smg") { noiseBurst(0.05, 0.2, 1100); tone(260, 0.05, "square", 0.05, 90); } else { noiseBurst(0.09, 0.28, 1000); tone(220, 0.08, "square", 0.06, 60); } }
-  function sfxEnemyHit() { tone(500, 0.06, "square", 0.07, 300); }
-  function sfxDie() { tone(340, 0.16, "sawtooth", 0.12, 60); noiseBurst(0.14, 0.2, 600); }
+  function ac() { if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { audioCtx = new AC(); try { var comp = audioCtx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 8; comp.connect(audioCtx.destination); var master = audioCtx.createGain(); master.connect(comp); var sfxF = audioCtx.createBiquadFilter(); sfxF.type = "lowpass"; sfxF.frequency.value = 18000; var sfxG = audioCtx.createGain(); sfxG.connect(sfxF); sfxF.connect(master); var uiG = audioCtx.createGain(); uiG.connect(master); var ambG = audioCtx.createGain(); ambG.connect(master); AUDIO_BUSES = { master: master, sfx: sfxG, ui: uiG, amb: ambG, sfxFilter: sfxF }; applyAudioVol(); } catch (e) {} } } if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
+  function tone(freq, dur, type, vol, slideTo, bus) { if (!soundOn) return; var c = ac(); if (!c) return; var o = c.createOscillator(), g = c.createGain(); o.type = type || "square"; var _f = freq * (bus === "ui" ? 1 : (0.95 + Math.random() * 0.1)); o.frequency.setValueAtTime(_f, c.currentTime); if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo * (_f / freq)), c.currentTime + dur); g.gain.setValueAtTime(vol || 0.12, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur); o.connect(g); g.connect(AUDIO_BUSES ? (AUDIO_BUSES[bus] || AUDIO_BUSES.sfx) : c.destination); o.start(); o.stop(c.currentTime + dur); }
+  function noiseBurst(dur, vol, freq, bus) { if (!soundOn) return; var c = ac(); if (!c) return; var len = Math.floor(c.sampleRate * dur); var buf = c.createBuffer(1, len, c.sampleRate); var d = buf.getChannelData(0); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len); var src = c.createBufferSource(); src.buffer = buf; var g = c.createGain(); g.gain.value = vol; var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = (freq || 900) * (0.95 + Math.random() * 0.1); src.connect(f); f.connect(g); g.connect(AUDIO_BUSES ? (AUDIO_BUSES[bus] || AUDIO_BUSES.sfx) : c.destination); src.start(); }
+  function sfxShot(w) { noiseBurst(0.045, 0.07, 2800); if (w === "launcher") { noiseBurst(0.22, 0.4, 500); tone(110, 0.2, "sawtooth", 0.12, 45); } else if (w === "shotgun") { noiseBurst(0.16, 0.4, 700); tone(140, 0.14, "square", 0.08, 50); } else if (w === "sniper") { noiseBurst(0.2, 0.4, 1400); tone(320, 0.16, "sawtooth", 0.08, 60); } else if (w === "smg") { noiseBurst(0.05, 0.2, 1100); tone(260, 0.05, "square", 0.05, 90); } else { noiseBurst(0.09, 0.28, 1000); tone(220, 0.08, "square", 0.06, 60); } }
+  function sfxEnemyHit() { noiseBurst(0.04, 0.1, 2400); tone(500, 0.06, "square", 0.07, 300); tone(190, 0.08, "triangle", 0.06, 120); }
+  function sfxDie() { noiseBurst(0.05, 0.16, 2000); tone(340, 0.16, "sawtooth", 0.12, 60); tone(120, 0.2, "sine", 0.14, 45); noiseBurst(0.16, 0.14, 500); }
   function sfxHurt() { tone(150, 0.18, "sawtooth", 0.16, 70); noiseBurst(0.12, 0.25, 500); }
   function sfxPickup() { tone(760, 0.09, "sine", 0.14); setTimeout(function(){ tone(1140, 0.13, "sine", 0.13); }, 60); }
   function sfxWave() { tone(520, 0.12, "square", 0.1); setTimeout(function(){ tone(780, 0.16, "square", 0.1); }, 110); }
   function sfxEnd() { tone(660, .15, "sine", .15); setTimeout(function(){tone(520,.15,"sine",.15);},160); setTimeout(function(){tone(330,.35,"sine",.15);},330); }
-  function sfxClick() { tone(880, 0.05, "sine", 0.07); }
+  function sfxClick() { tone(880, 0.05, "sine", 0.07, null, "ui"); }
   function sfxWin() { tone(523, .14, "sine", .14); setTimeout(function(){tone(659,.14,"sine",.14);},130); setTimeout(function(){tone(784,.14,"sine",.14);},260); setTimeout(function(){tone(1046,.3,"sine",.14);},390); }
   function sfxStars() { tone(990, .1, "sine", .12); setTimeout(function(){tone(1320,.12,"sine",.12);},90); setTimeout(function(){tone(1760,.18,"sine",.12);},180); }
   function sfxError() { tone(160, 0.14, "square", 0.09, 110); }
@@ -2185,7 +2237,367 @@
    if(DEVICE.isMobile && DEVICE.smallCores){ state.quality="low"; }
 
   }
- function setNetUI(){ var on=navigator.onLine; var d=document.getElementById("netDotTop"), tx=document.getElementById("netTextTop"); if(d) d.classList.toggle("off",!on); if(tx) tx.textContent = on?"النت: متصل":"النت: أوفلاين — اللعب شغال"; refreshSettingsInfo(); }
+   /* ===== Stage A: FTUE + juice/audio + HUD polish ===== */
+  var AUDIO_VOL = { master: 0.9, sfx: 1, ui: 0.8, amb: 0.5 };
+  try { var _av = JSON.parse(localStorage.getItem("firezone-audio-v1") || "null"); if (_av) for (var _ak in AUDIO_VOL) if (typeof _av[_ak] === "number") AUDIO_VOL[_ak] = Math.max(0, Math.min(1, _av[_ak])); } catch (e) {}
+  var AUDIO_BUSES = null;
+  var LOWHP_VIGNETTE = true;
+  try { LOWHP_VIGNETTE = localStorage.getItem("firezone-lowhp-v1") !== "off"; } catch (e) {}
+  function saveAudioVol() { try { localStorage.setItem("firezone-audio-v1", JSON.stringify(AUDIO_VOL)); } catch (e) {} }
+  function applyAudioVol() {
+   if (!AUDIO_BUSES || !audioCtx) return; var t = audioCtx.currentTime;
+   AUDIO_BUSES.master.gain.setTargetAtTime(AUDIO_VOL.master, t, 0.03);
+   AUDIO_BUSES.sfx.gain.setTargetAtTime(AUDIO_VOL.sfx, t, 0.03);
+   AUDIO_BUSES.ui.gain.setTargetAtTime(AUDIO_VOL.ui, t, 0.03);
+   AUDIO_BUSES.amb.gain.setTargetAtTime(AUDIO_VOL.amb, t, 0.03);
+  }
+  function buzzPat(kind) {
+   if (!state.vibrate || !navigator.vibrate) return;
+   var pat = kind === "large" ? [60, 50, 90] : kind === "medium" ? [30, 40, 30] : [15];
+   try { navigator.vibrate(pat); } catch (e) {}
+  }
+  function addTrauma(x) { FXR.trauma = Math.min(1, (FXR.trauma || 0) + x); }
+  var AMB = { src: null, gain: null, duckUntil: 0 };
+  function startAmbience() {
+   stopAmbience(); if (!soundOn) return; var c = ac(); if (!c || !AUDIO_BUSES) return;
+   try {
+    var len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.0; }
+    var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+    var f = c.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 0.6;
+    f.frequency.value = mapCurrent === "moon" ? 220 : mapCurrent === "desert" ? 520 : mapCurrent === "jungle" ? 340 : mapCurrent === "snow" ? 720 : mapCurrent === "neon" ? 180 : 300;
+    var g = c.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(0.045, c.currentTime, 0.8);
+    src.connect(f); f.connect(g); g.connect(AUDIO_BUSES.amb); src.start();
+    AMB.src = src; AMB.gain = g; AMB.duckUntil = 0;
+   } catch (e) {}
+  }
+  function stopAmbience() { if (AMB.src) { try { AMB.src.stop(); } catch (e) {} AMB.src = null; AMB.gain = null; } }
+  function duckAmbience(sec) {
+   if (AMB.gain && audioCtx) { AMB.gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.05); AMB.duckUntil = performance.now() + (sec || 4) * 1000; }
+  }
+  function announceStinger(big) {
+   tone(196, 0.4, "sawtooth", 0.1, 185); setTimeout(function () { tone(294, 0.45, "sawtooth", 0.1, 277); }, 90);
+   if (big) { setTimeout(function () { tone(392, 0.55, "sawtooth", 0.11, 370); noiseBurst(0.3, 0.16, 700); }, 190); buzzPat("large"); }
+  }
+  function sfxGem() {
+   var now = performance.now();
+   FXR.gemCombo = (FXR.gemLast && now - FXR.gemLast < 2000) ? Math.min(14, (FXR.gemCombo || 0) + 1) : 0;
+   FXR.gemLast = now;
+   var f = 660 * Math.pow(2, FXR.gemCombo / 12);
+   tone(f, 0.09, "sine", 0.1); setTimeout(function () { tone(f * 1.5, 0.12, "sine", 0.055); }, 40);
+  }
+  function flyCoin(x, y) {
+   try {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var r = arena.getBoundingClientRect();
+    var el = document.createElement("div"); el.className = "coin-fly"; el.textContent = "🪙";
+    el.style.left = (r.left + x - 11) + "px"; el.style.top = (r.top + y - 11) + "px";
+    document.body.appendChild(el);
+    var hud = document.getElementById("arenaHud"); var hr = hud ? hud.getBoundingClientRect() : { left: innerWidth / 2, top: 10, width: 0 };
+    var dx = (hr.left + hr.width / 2) - (r.left + x), dy = (hr.top + 8) - (r.top + y);
+    var anim = el.animate([
+     { transform: "translate(0,0) scale(1.25)", opacity: 1 },
+     { transform: "translate(" + dx * 0.55 + "px," + (dy - 70) + "px) scale(1)", opacity: 1, offset: 0.55 },
+     { transform: "translate(" + dx + "px," + dy + "px) scale(.55)", opacity: 0.25 }
+    ], { duration: 650, easing: "cubic-bezier(.3,.7,.4,1)" });
+    anim.onfinish = function () { el.remove(); };
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 900);
+   } catch (e) {}
+  }
+  function showDmgDir(p, src) {
+   var el = document.getElementById("dmgDir"); if (!el || !src) return;
+   var ang = Math.atan2(src.y - p.y, src.x - p.x);
+   var size = arenaSize();
+   var rad = Math.min(size.w, size.h) * 0.34;
+   el.style.left = (p.x + Math.cos(ang) * rad) + "px";
+   el.style.top = (p.y + Math.sin(ang) * rad) + "px";
+   el.style.transform = "rotate(" + (ang * 180 / Math.PI + 90) + "deg)";
+   el.style.opacity = "1";
+   clearTimeout(showDmgDir._t);
+   showDmgDir._t = setTimeout(function () { el.style.opacity = "0"; }, 750);
+  }
+  /* --- Progressive disclosure: systems unlock by completed levels.
+     Veterans already past a threshold pass instantly — nothing re-locks. --- */
+  var UNLOCKS = {
+   daily: { lvl: 5, name: "المكافأة اليومية" },
+   heroes: { lvl: 5, name: "الأبطال" },
+   season: { lvl: 5, name: "الموسم" },
+   skins: { lvl: 8, name: "السكنات" },
+   tree: { lvl: 8, name: "شجرة المهارات" },
+   missions: { lvl: 10, name: "مهام اليوم" }
+  };
+  function systemUnlocked(key) { var u = UNLOCKS[key]; return !u || completedMaxLevel() >= u.lvl; }
+  function roomsUnlocked() { return completedMaxLevel() >= 5; }
+  function clanUnlocked() { return completedMaxLevel() >= 15; }
+  function isNewPlayer() { return !FXS.ftueDone && completedMaxLevel() === 0 && totalStars() === 0 && (state.bestScore || 0) === 0; }
+  function nextGoalText() {
+   var done = completedMaxLevel(), cands = [];
+   for (var k in UNLOCKS) if (done < UNLOCKS[k].lvl) cands.push({ lvl: UNLOCKS[k].lvl, name: UNLOCKS[k].name });
+   if (done < 5) cands.push({ lvl: 5, name: "غرف الأونلاين" });
+   if (done < 15) cands.push({ lvl: 15, name: "العشيرة" });
+   cands.sort(function (a, b) { return a.lvl - b.lvl; });
+   if (cands.length) { var c = cands[0]; return "🎯 الهدف الجاي: " + c.name + " — باقي " + (c.lvl - done) + (c.lvl - done === 1 ? " مستوى" : " مستويات"); }
+   if (state.unlockedLevel <= LEVELS.length) return "🎯 الهدف الجاي: المستوى " + state.unlockedLevel + " — " + LEVELS[state.unlockedLevel - 1].name;
+   return "🏆 خلّصت كل المستويات — اكسر رقمك في اللا نهائي!";
+  }
+  var _toastQ = [], _toastBusy = false;
+  function menuToast(txt) {
+   _toastQ.push(txt); if (_toastBusy) return; _toastBusy = true;
+   (function next() {
+    var t = _toastQ.shift();
+    if (!t) { _toastBusy = false; return; }
+    var el = document.getElementById("menuToast");
+    if (!el) { el = document.createElement("div"); el.id = "menuToast"; el.className = "menu-toast"; document.body.appendChild(el); }
+    el.textContent = t; el.classList.add("show");
+    setTimeout(function () { el.classList.remove("show"); setTimeout(next, 280); }, 2600);
+   })();
+  }
+  function ensureDot(btn, show) {
+   if (!btn) return;
+   var d = btn.querySelector(".red-dot");
+   if (show && !d) { d = document.createElement("span"); d.className = "red-dot"; btn.appendChild(d); }
+   if (!show && d) d.remove();
+  }
+  function weeklyClaimable() {
+   var wk = weekNumber(), n = 0;
+   WEEKLY_QUESTS.forEach(function (q) {
+    var prog = (FXS.weeklyProgress || {})[wk + "_" + q.metric] || 0;
+    if (prog >= q.target && !(FXS.weeklyClaimed || {})[wk + "_" + q.id]) n++;
+   });
+   return n;
+  }
+  function refreshRedDots() {
+   /* Red dots ONLY for claimable value — never for ads/shop. */
+   ensureDot(document.querySelector('[data-menu="daily"]'), systemUnlocked("daily") && !dailyClaimedToday());
+   ensureDot(document.querySelector('[data-menu="missions"]'), systemUnlocked("missions") && weeklyClaimable() > 0);
+   var ca = document.getElementById("claimAllBtn");
+   if (ca) ca.hidden = !(weeklyClaimable() > 0 || (systemUnlocked("daily") && !dailyClaimedToday()));
+  }
+  function claimAll() {
+   var got = 0, wk = weekNumber();
+   FXS.weeklyClaimed = FXS.weeklyClaimed || {};
+   WEEKLY_QUESTS.forEach(function (q) {
+    var prog = (FXS.weeklyProgress || {})[wk + "_" + q.metric] || 0;
+    if (prog >= q.target && !FXS.weeklyClaimed[wk + "_" + q.id]) { FXS.weeklyClaimed[wk + "_" + q.id] = true; state.coins += 200; got += 200; }
+   });
+   var allDone = WEEKLY_QUESTS.every(function (q) { return FXS.weeklyClaimed[wk + "_" + q.id]; });
+   if (allDone && !(FXS.weeklyChainDone || {})[wk]) { FXS.weeklyChainDone = FXS.weeklyChainDone || {}; FXS.weeklyChainDone[wk] = true; state.coins += 500; got += 500; }
+   if (systemUnlocked("daily") && !dailyClaimedToday()) { dailyClaim(); }
+   if (got > 0) { saveProgress(); menuToast("🎁 استلمت الكل: +" + got + " نقطة"); sfxWin(); }
+   refreshMenuStats(); refreshRedDots();
+   if (typeof renderMissions === "function") renderMissions();
+  }
+  function applyUnlockGates() {
+   var done = completedMaxLevel();
+   document.querySelectorAll("[data-menu]").forEach(function (btn) {
+    var key = btn.getAttribute("data-menu"), u = UNLOCKS[key];
+    if (!u) return;
+    var locked = done < u.lvl;
+    btn.classList.toggle("sys-locked", locked);
+    var md = btn.querySelector(".md");
+    if (md) {
+     if (!md.dataset.orig) md.dataset.orig = md.textContent;
+     md.textContent = locked ? "🔒 بيتفتح بعد ما تخلص المستوى " + u.lvl : md.dataset.orig;
+    }
+   });
+   var rb = document.getElementById("openRoomsBtn");
+   if (rb) rb.classList.toggle("sys-locked", !roomsUnlocked());
+   var sb = document.getElementById("startBtn");
+   if (sb) {
+    var mt = sb.querySelector(".mt"), md2 = sb.querySelector(".md");
+    if (mt && !mt.dataset.orig) { mt.dataset.orig = mt.textContent; if (md2) md2.dataset.orig = md2.textContent; }
+    if (isNewPlayer()) { if (mt) mt.textContent = "العب المستوى الأول"; if (md2) md2.textContent = "أول معركة — هنتعلمها مع بعض في دقيقة واحدة"; }
+    else { if (mt) mt.textContent = mt.dataset.orig; if (md2) md2.textContent = md2.dataset.orig; }
+   }
+   var ng = document.getElementById("nextGoalMenu");
+   if (ng) ng.textContent = nextGoalText();
+   /* Unlock celebrations — first sight after progress load marks silently,
+      so veterans never get spammed for systems they already use. */
+   if (window.__progressLoaded) {
+    var all = {};
+    for (var k in UNLOCKS) all[k] = { lvl: UNLOCKS[k].lvl, name: UNLOCKS[k].name };
+    all.rooms = { lvl: 5, name: "غرف الأونلاين" };
+    all.clan = { lvl: 15, name: "العشيرة" };
+    if (!FXS.seenUnlocks) {
+     FXS.seenUnlocks = {};
+     for (var k2 in all) if (done >= all[k2].lvl) FXS.seenUnlocks[k2] = true;
+     saveProgress();
+    } else {
+     var changed = false;
+     for (var k3 in all) {
+      if (done >= all[k3].lvl && !FXS.seenUnlocks[k3]) {
+       FXS.seenUnlocks[k3] = true; changed = true;
+       menuToast("🎉 اتفتح نظام جديد: " + all[k3].name + "!");
+       sfxWin(); buzzPat("medium");
+      }
+     }
+     if (changed) saveProgress();
+    }
+   }
+   refreshRedDots();
+  }
+  /* --- FTUE: scripted first minute --- */
+  function ftueActive() { return !!(FXR.ftue && FXR.ftue.active); }
+  function hideGhosts() {
+   ["ghostMove", "ghostAim"].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.remove("show"); });
+  }
+  function ftueStart() {
+   FXR.ftue = { active: true, t: 0, kills: 0, drafted: false, draftShown: false, draftT: 0, ability: false, firstKill: false };
+   FXR.bloodMoon = false;
+   state.spawnQueue = 12; state.waveTotal = 12; state.spawnTimer = 0.5;
+   var touch = DEVICE.touch || DEVICE.isMobile || DEVICE.isTablet;
+   if (touch) {
+    var gm = document.getElementById("ghostMove"), ga = document.getElementById("ghostAim");
+    if (gm) gm.classList.add("show"); if (ga) ga.classList.add("show");
+    showHint("حرّك بالجويستيك الشمال 👈 وصوّب باليمين");
+   } else showHint("اتحرك بـ WASD وصوّب بالماوس ودوس للضرب");
+  }
+  function ftueOnKill(e) {
+   if (!ftueActive()) return;
+   var f = FXR.ftue; f.kills++;
+   flyCoin(e.x, e.y);
+   if (!f.firstKill) {
+    f.firstKill = true;
+    burst(e.x, e.y, "#ffd23e", 26, 260); addTrauma(0.18); buzzPat("small");
+    var touch = DEVICE.touch || DEVICE.isMobile || DEVICE.isTablet;
+    showHint(touch ? "أحسنت! 🎯 كمّل صوّب بالجويستيك اليمين" : "أحسنت! 🎯 كمّل كده");
+    setTimeout(hideGhosts, 3500);
+   }
+  }
+  function ftueTick(dt) {
+   if (!ftueActive() || state.paused || !state.playing) return;
+   var f = FXR.ftue; f.t += dt;
+   if (f.t > 16) hideGhosts();
+   if (!f.drafted && (f.kills >= 4 || f.t >= 20)) {
+    f.drafted = true; f.draftT = f.t;
+    addXP(state.player, Math.max(1, state.player.xpNeed - state.player.xp));
+   }
+   if (f.drafted && !f.ability && f.t >= Math.max(38, f.draftT + 10)) {
+    f.ability = true;
+    state.player.boltCd = 0; updateHUD();
+    var p = state.player, size = arenaSize();
+    for (var i = 0; i < 5; i++) {
+     var a = i / 5 * Math.PI * 2;
+     var ex = Math.max(40, Math.min(size.w - 40, p.x + Math.cos(a) * 230));
+     var ey = Math.max(40, Math.min(size.h - 40, p.y + Math.sin(a) * 230));
+     spawnEnemy("grunt", ex, ey);
+     var ne = state.enemies[state.enemies.length - 1];
+     if (ne) ne.speed *= 0.55;
+    }
+    state.waveTotal += 5;
+    showHint("اتحاصرت؟ دوس ⚡ الصعقة ومسح اللي حواليك!");
+    announceStinger(false);
+   }
+  }
+  /* --- HUD stage-A refresh (called from updateHUD) --- */
+  function stageAHud(p) {
+   var pct = Math.max(0, Math.min(100, p.hp / p.maxHp * 100));
+   var hw = document.getElementById("hpBarWrap"), hf = document.getElementById("hpBarFill");
+   if (hw) hw.classList.toggle("low", pct <= 30);
+   if (hf) hf.style.width = pct + "%";
+   var xf = document.getElementById("xpBarFill"), xl = document.getElementById("xpBarLabel");
+   if (xf) xf.style.width = Math.min(100, (p.xp / Math.max(1, p.xpNeed)) * 100) + "%";
+   if (xl) xl.textContent = "⭐ لفل " + p.xpLevel + " (" + Math.floor(p.xp) + "/" + p.xpNeed + ")";
+   var cc = document.getElementById("ahCombo");
+   if (cc) { cc.innerHTML = "🔥 كومبو <b>×" + mult(p) + "</b>"; cc.classList.toggle("hot", mult(p) >= 3); }
+   var boss = null;
+   for (var i = 0; i < state.enemies.length; i++) if (state.enemies[i].type === "boss") { boss = state.enemies[i]; break; }
+   var bb = document.getElementById("bossBar");
+   if (bb) {
+    bb.classList.toggle("show", !!boss && state.playing);
+    if (boss) {
+     var bf = document.getElementById("bossBarFill");
+     if (bf) bf.style.width = Math.max(0, boss.hp / boss.maxHp * 100) + "%";
+     var bn = document.getElementById("bossBarName");
+     if (bn) bn.textContent = boss.waveBoss ? "👹 زعيم الموجة " + state.wave : "👹 الزعيم";
+    }
+   }
+   var low = state.playing && p.alive && pct <= 30;
+   document.body.classList.toggle("lowhp-on", !!(low && LOWHP_VIGNETTE));
+   if (AUDIO_BUSES && AUDIO_BUSES.sfxFilter && audioCtx) {
+    AUDIO_BUSES.sfxFilter.frequency.setTargetAtTime(low ? 850 : 18000, audioCtx.currentTime, 0.12);
+   }
+   var dm = p.draftMods || {};
+   function abilityBtn(id, unlocked, cd) {
+    var b = document.getElementById(id); if (!b) return;
+    b.style.display = unlocked ? "" : "none";
+    b.classList.toggle("cd-on", cd > 0);
+    var badge = b.querySelector(".cd-badge");
+    if (badge) badge.textContent = cd > 0 ? Math.ceil(cd) + "ث" : "";
+   }
+   abilityBtn("touchTurretBtn", !!dm.turret, p.turretCd || 0);
+   abilityBtn("touchSlowmoBtn", !!dm.slowmo, p.slowmoCd || 0);
+   var db = document.getElementById("touchDashBtn");
+   if (db) {
+    db.classList.toggle("cd-on", (p.dashCd || 0) > 0);
+    var dbadge = db.querySelector(".cd-badge");
+    if (dbadge) dbadge.textContent = p.dashCd > 0 ? Math.ceil(p.dashCd * 10) / 10 + "ث" : "";
+   }
+   ["touchTeamBtn", "teamBtn"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.style.display = isMulti() ? "" : "none";
+   });
+  }
+  /* --- Settings UI (audio buses + low-HP vignette) --- */
+  function syncAudioUI() {
+   document.querySelectorAll(".audio-slider").forEach(function (inp) {
+    var bus = inp.getAttribute("data-bus");
+    inp.value = Math.round((AUDIO_VOL[bus] || 0) * 100);
+    var out = inp.parentNode ? inp.parentNode.querySelector("b") : null;
+    if (out) out.textContent = inp.value + "%";
+   });
+   document.querySelectorAll(".vignette-toggle").forEach(function (b) {
+    b.textContent = "تحذير الصحة القليلة: " + (LOWHP_VIGNETTE ? "شغال" : "مقفول");
+    b.classList.toggle("on", LOWHP_VIGNETTE);
+   });
+  }
+  (function stageABind() {
+   document.querySelectorAll(".audio-slider").forEach(function (inp) {
+    inp.addEventListener("input", function () {
+     AUDIO_VOL[inp.getAttribute("data-bus")] = Math.max(0, Math.min(1, inp.value / 100));
+     saveAudioVol(); ac(); applyAudioVol(); syncAudioUI();
+    });
+   });
+   document.querySelectorAll(".vignette-toggle").forEach(function (b) {
+    b.addEventListener("click", function () {
+     LOWHP_VIGNETTE = !LOWHP_VIGNETTE;
+     try { localStorage.setItem("firezone-lowhp-v1", LOWHP_VIGNETTE ? "on" : "off"); } catch (e) {}
+     syncAudioUI(); updateHUD();
+    });
+   });
+   var tt = document.getElementById("touchTurretBtn");
+   if (tt) tt.addEventListener("pointerdown", function (e) { e.preventDefault(); placeTurret(state.player); }, { passive: false });
+   var ts = document.getElementById("touchSlowmoBtn");
+   if (ts) ts.addEventListener("pointerdown", function (e) { e.preventDefault(); useSlowmo(state.player); }, { passive: false });
+   var ca = document.getElementById("claimAllBtn");
+   if (ca) ca.addEventListener("click", claimAll);
+   /* Locked-system click intercept (capture, before menu bindings) */
+   document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-menu]") : null;
+    if (btn) {
+     var key = btn.getAttribute("data-menu"), u = UNLOCKS[key];
+     if (u && !systemUnlocked(key)) {
+      e.preventDefault(); e.stopPropagation();
+      sfxError();
+      menuToast("🔒 " + u.name + " بيتفتح بعد ما تخلص المستوى " + u.lvl + " — باقي " + (u.lvl - completedMaxLevel()) + " مستوى");
+      return;
+     }
+    }
+    if (e.target && e.target.closest && e.target.closest("#openRoomsBtn") && !roomsUnlocked()) {
+     e.preventDefault(); e.stopPropagation();
+     sfxError();
+     menuToast("🔒 غرف الأونلاين بتتفتح بعد ما تهزم أول زعيم (المستوى 5) — باقي " + (5 - completedMaxLevel()) + " مستوى");
+     return;
+    }
+    if (e.target && e.target.closest && e.target.closest("#prerunHeroBtn") && !systemUnlocked("heroes")) {
+     e.preventDefault(); e.stopPropagation();
+     sfxError();
+     menuToast("🔒 الأبطال بيفتحوا بعد ما تخلص المستوى 5 — باقي " + (5 - completedMaxLevel()) + " مستوى");
+    }
+   }, true);
+   syncAudioUI();
+  })();
+  function setNetUI(){ var on=navigator.onLine; var d=document.getElementById("netDotTop"), tx=document.getElementById("netTextTop"); if(d) d.classList.toggle("off",!on); if(tx) tx.textContent = on?"النت: متصل":"النت: أوفلاين — اللعب شغال"; refreshSettingsInfo(); }
   window.addEventListener("online", setNetUI); window.addEventListener("offline", setNetUI);
  function bindSettings(){
  /* Aiming is always manual on every device; no setting or device default
@@ -2272,6 +2684,7 @@
    var tb=document.getElementById("touchBombBtn"); if(tb) tb.disabled = !(p.bombs>0);
    var tbB=document.getElementById("touchBoltBtn"); if(tbB) tbB.disabled = p.boltCd > 0;
    var wpEl = document.getElementById("waveProgress"); if (wpEl) { var tot = Math.max(1, state.waveTotal||1); var done = Math.max(0, tot - state.spawnQueue - state.enemies.length); wpEl.style.width = Math.min(100, done/tot*100) + "%"; }
+   stageAHud(p);
    updateBoostTag();
    if (isDuo()) {
    [["1", state.player], ["2", state.player2]].forEach(function (pair) {
@@ -2288,11 +2701,11 @@
    });
    }
   }
-  function showWaveBanner(txt) { waveBanner.textContent = txt; waveBanner.classList.add("show"); clearTimeout(showWaveBanner._t); showWaveBanner._t = setTimeout(function(){ waveBanner.classList.remove("show"); }, 1400); }
+  function showWaveBanner(txt) { showWaveBanner._q = showWaveBanner._q || []; if (showWaveBanner._busy) { if (showWaveBanner._q.length < 3) showWaveBanner._q.push(txt); return; } showWaveBanner._busy = true; waveBanner.textContent = txt; waveBanner.classList.add("show"); clearTimeout(showWaveBanner._t); showWaveBanner._t = setTimeout(function(){ waveBanner.classList.remove("show"); showWaveBanner._busy = false; var nx = (showWaveBanner._q || []).shift(); if (nx) setTimeout(function () { showWaveBanner(nx); }, 160); }, 1400); }
   /* Hide every in-arena transient overlay (match header, wave/rescue banner, hint,
      streak tag) so none of them can linger on top of a menu screen after a match. */
   function hideArenaOverlays() {
-   if (showWaveBanner._t) { clearTimeout(showWaveBanner._t); showWaveBanner._t = null; }
+   if (showWaveBanner._t) { clearTimeout(showWaveBanner._t); showWaveBanner._t = null; } showWaveBanner._q = []; showWaveBanner._busy = false; hideGhosts(); var _bb2 = document.getElementById("bossBar"); if (_bb2) _bb2.classList.remove("show"); document.body.classList.remove("lowhp-on");
    if (typeof showHint === "function" && showHint._t) { clearTimeout(showHint._t); showHint._t = null; }
    ["waveBanner", "objectivePill", "hintPill", "streakTag"].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.remove("show"); });
    var pill = document.getElementById("objectivePill"); if (pill) { pill.innerHTML = ""; pill._txt = ""; }
@@ -2348,7 +2761,7 @@
    { id: "chaos", banner: "🌀 فوضى النار الصديقة! رصاصك ممكن يشفي أو يوجع صحابك لمدة 15 ثانية" }
   ];
   function waveEventById(id) { for (var i = 0; i < WAVE_EVENTS.length; i++) if (WAVE_EVENTS[i].id === id) return WAVE_EVENTS[i]; return null; }
-  function spawnWaveBoss() {
+  function spawnWaveBoss() { announceStinger(true); duckAmbience(4); addTrauma(0.35);
    var tier = Math.max(1, Math.round(state.wave / 10));
    if (state.wave % 30 === 0) { spawnTwinBoss(tier); return; }
    spawnEnemy("boss");
@@ -2401,12 +2814,12 @@
    state.spawnQueue = isDuo() ? Math.round(base * 1.35) : base; state.waveTotal = state.spawnQueue;
    if (state.runType === "bossrush") { state.spawnQueue = 3 + n; state.waveTotal = state.spawnQueue + 1; spawnEnemy("boss"); var _bb = state.enemies[state.enemies.length - 1]; if (_bb) { var _bh = Math.round(60 * diff.hpMul * (1 + (n - 1) * 0.5)); _bb.hp = _bh; _bb.maxHp = _bh; _bb.score = 300 + n * 50; } showWaveBanner("👹 زعيم " + n + " من 10"); }
    if (state.runType === "dungeon_tower") { state.spawnQueue = 0; state.waveTotal = 1; }
-   state.spawnTimer = 0.4; showWaveBanner("🌊 الموجة " + n); sfxWave(); missionProgress("wave", n, true); updateHUD();
+   state.spawnTimer = 0.4; showWaveBanner("🌊 الموجة " + n); sfxWave(); if (n === 9 && state.runType === "endless") setTimeout(function () { if (state.playing && state.wave === 9) { showWaveBanner("⚠️ الموجة الجاية: زعيم! جهّز قنابلك"); announceStinger(false); } }, 1700); missionProgress("wave", n, true); updateHUD();
    if (state.event) { (function (w, evId) { setTimeout(function () { if (state.playing && state.wave === w && state.event === evId) { var ev2 = waveEventById(evId); if (ev2) showWaveBanner(ev2.banner); } }, 1500); })(n, state.event); }
    if (state.event === "chaos") { FXR.chaos = 15; FXR.chaosMode = Math.random() < 0.5 ? "heal" : "hurt"; }
   }
   function burst(x, y, color, n, speed) { if (state.quality==="low") n = Math.ceil(n*0.45); for (var i = 0; i < n; i++) { var a = rand(0, Math.PI * 2), s = rand(speed * 0.3, speed); state.particles.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(0.25, 0.55), t: 0, color: color, r: rand(2, 4.5) }); } }
-  function floater(x, y, txt, color) { state.floaters.push({ x: x, y: y, txt: txt, color: color || "#ffd23e", t: 0 }); }
+  function floater(x, y, txt, color, size) { state.floaters.push({ x: x, y: y, txt: txt, color: color || "#ffd23e", t: 0, size: size || 16 }); if (state.floaters.length > 24) state.floaters.splice(0, state.floaters.length - 24); }
   function tp2x(en) { var t = nearestAliveTo(en.x, en.y); return t ? t.x : en.x; }
   function tp2y(en) { var t = nearestAliveTo(en.x, en.y); return t ? t.y : en.y; }
   function fireWeapon(p) {
@@ -2425,12 +2838,12 @@
    for (var i = 0; i < _pellets; i++) { var a = p.aim + rand(-w.spread, w.spread); var b = { x: gx, y: gy, vx: Math.cos(a) * w.speed, vy: Math.sin(a) * w.speed, dmg: w.dmg * (p.dmgTimer > 0 ? 2 : 1) * _dmgMul, life: w.life * (FXR.lowG ? 1.5 : 1), t: 0, pierce: _pierce, r: p.weapon === "launcher" ? 5 : p.weapon === "sniper" ? 4 : 3, hitSet: _pierce ? [] : null, owner: p, aoe: w.aoe || 0, aoeDmg: w.aoeDmg || 0, bounce: (w.bounce || 0) + ((FXR.mutator && FXR.mutator.id === "bounce") ? 3 : 0), burn: w.burn || 0, beam: !!w.beam, returnBlade: !!w.returnBlade, pull: w.pull || 0 }; state.bullets.push(b); }
    if (w.beam) { state.particles.push({ x: gx, y: gy, vx: Math.cos(p.aim) * 120, vy: Math.sin(p.aim) * 120, life: 0.12, t: 0, color: "#fff", r: 8 }); }
    state.particles.push({ x: gx, y: gy, vx: Math.cos(p.aim) * 60, vy: Math.sin(p.aim) * 60, life: 0.08, t: 0, color: "#ffd23e", r: 6 });
-   p.x -= Math.cos(p.aim) * w.kick * 0.4; p.y -= Math.sin(p.aim) * w.kick * 0.4;
+   p.x -= Math.cos(p.aim) * w.kick * 0.55; p.y -= Math.sin(p.aim) * w.kick * 0.55; p.muzzleT = 0.05; p.recoil = 1;
   }
   function killEnemy(e, idx, owner) {
    state.enemies.splice(idx, 1); var p = owner || state.player; p.kills++; p.combo++; p.streak = (p.streak || 0) + 1; onKillStreak(p, e); p.comboTimer = 3; if (p.combo > p.bestCombo) p.bestCombo = p.combo;
    if (mult(p) >= 5 && !p.combo5Rewarded) { p.combo5Rewarded = true; if ((p.bombs || 0) < bombCap()) { p.bombs = (p.bombs || 0) + 1; floater(p.x, p.y - 26, "كومبو ×5! قنبلة +1 💣", "#ffd23e"); } }
-   if (state.runType === "level") { state.levelKills++; var _lc = LEVELS[state.level - 1]; if (_lc && !FXR.levelEventDone && state.levelKills >= Math.ceil(_lc.total / 2)) { FXR.levelEventDone = true; var _ev = WAVE_EVENTS[Math.floor(Math.random() * WAVE_EVENTS.length)]; state.event = _ev.id; if (_ev.id === "chaos") { FXR.chaos = 15; FXR.chaosMode = Math.random() < 0.5 ? "heal" : "hurt"; } showWaveBanner(_ev.banner); } }
+   if (state.runType === "level") { state.levelKills++; var _lc = LEVELS[state.level - 1]; if (_lc && !ftueActive() && !FXR.levelEventDone && state.levelKills >= Math.ceil(_lc.total / 2)) { FXR.levelEventDone = true; var _ev = WAVE_EVENTS[Math.floor(Math.random() * WAVE_EVENTS.length)]; state.event = _ev.id; if (_ev.id === "chaos") { FXR.chaos = 15; FXR.chaosMode = Math.random() < 0.5 ? "heal" : "hurt"; } showWaveBanner(_ev.banner); } }
    p.chain = (p.chainTimer > 0) ? (p.chain || 0) + 1 : 1; p.chainTimer = 2;
    var _cm = Math.min(8, 1 + Math.floor(p.chain / 3));
    var pts = e.score * mult(p) * _cm;
@@ -2444,7 +2857,7 @@
    if (FXR.mutator && FXR.mutator.id === "explode" && e.type !== "bomber") { burst(e.x, e.y, "#ff6b1a", 16, 220); for (var _mx = state.enemies.length - 1; _mx >= 0; _mx--) { var _me = state.enemies[_mx]; if (Math.hypot(_me.x - e.x, _me.y - e.y) <= 110 + _me.r) { _me.hp -= 4; _me.flash = 0.09; if (_me.hp <= 0) killEnemy(_me, _mx, p); } } }
    if (p.weaponRarity && p.weaponRarity.perk === "lifesteal") { p._ls = (p._ls || 0) + 1; if (p._ls >= 10) { p._ls = 0; p.hp = Math.min(p.maxHp, p.hp + 5); floater(p.x, p.y - 26, "🩸 +5 صحة", "#f87171"); } }
    if (p.weaponRarity && p.weaponRarity.perk === "explodekill") { for (var _ek = state.enemies.length - 1; _ek >= 0; _ek--) { var _ee2 = state.enemies[_ek]; if (Math.hypot(_ee2.x - e.x, _ee2.y - e.y) <= 60 + _ee2.r) { _ee2.hp -= 2; _ee2.flash = 0.09; if (_ee2.hp <= 0) killEnemy(_ee2, _ek, p); } } }
-   FXR.hitStop = 0.04;
+   FXR.hitStop = e.type === "boss" ? 0.1 : (e.elite || e.type === "bomber") ? 0.05 : 0; if (e.elite) addTrauma(0.3);
    if (p === state.player) { if (e.type === "boss") achUnlock("boss"); if (e.type === "boss" && e.waveBoss) achUnlock("waveboss"); if (p.bestCombo >= 5) achUnlock("combo5"); if (p.score >= 10000) achUnlock("score10k"); }
    if (e.type === "splitter") { spawnEnemy("mini", e.x - 18, e.y); spawnEnemy("mini", e.x + 18, e.y); spawnEnemy("mini", e.x, e.y - 18); floater(e.x, e.y - e.r - 4, " انقسم لتلاتة!", "#67e8f9"); }
    if (e.type === "mini") { spawnEnemy("tiny", e.x - 12, e.y); spawnEnemy("tiny", e.x + 12, e.y); }
@@ -2452,13 +2865,13 @@
    if (e.elite) { state.pickups.push({ x: e.x - 16, y: e.y, kind: "dmg", r: 13, t: 0 }); state.pickups.push({ x: e.x, y: e.y - 10, kind: "shield", r: 13, t: 0 }); state.pickups.push({ x: e.x + 16, y: e.y, kind: "rapid", r: 13, t: 0 }); floater(e.x, e.y - e.r - 26, "👑 النخبة وقع — صندوق مضمون!", "#c084fc"); if (e.eliteMod === "explosive") { burst(e.x, e.y, "#ff6b1a", 22, 240); for (var _ei = state.enemies.length - 1; _ei >= 0; _ei--) { var _ee = state.enemies[_ei]; if (Math.hypot(_ee.x - e.x, _ee.y - e.y) <= 120 + _ee.r) { _ee.hp -= 4; _ee.flash = 0.09; if (_ee.hp <= 0) killEnemy(_ee, _ei, p); } } } }
    codexAdd(e.type, 1); weaponXPAdd(p.weapon, 1); weeklyProgress("kills", 1); if (e.golden) weeklyProgress("golden", 1); if (e.type === "boss") { weeklyProgress("boss", 1); if (FXR.noDamageWave) weeklyProgress("bossClean", 1); }
    if (FXR.draftOn && Math.random() < 0.35) state.pickups.push({ x: e.x, y: e.y, kind: "xp", r: 11, t: 0 });
-   if (e.type === "boss") { burst(e.x, e.y, "#ffd23e", 46, 320); showWaveBanner("👹 الزعيم وقع! +" + pts); buzz(120); FXR.bossSlowmo = 0.5; FXS.worldBossDmg = (FXS.worldBossDmg || 0) + (e.maxHp || 0); if (FXS.worldBossDmg >= 100000) { FXS.worldBossDmg = 0; state.coins += 500; showWaveBanner("🌍 الزعيم العالمي وقع! +500 نقطة لكل المشاركين"); logEvent("world_boss", { dmg: 100000 }); } saveProgress(); for (var _ci = 0; _ci < 8; _ci++) state.pickups.push({ x: e.x + rand(-60, 60), y: e.y + rand(-60, 60), kind: "coin", r: 11, t: 0 }); if (FXR.bloodMoon) { for (var _bm = 0; _bm < 5; _bm++) state.pickups.push({ x: e.x + rand(-70, 70), y: e.y + rand(-70, 70), kind: "coin", r: 11, t: 0 }); floater(e.x, e.y - 40, "🌑 صندوق ذهبي من القمر الدموي!", "#f87171"); } if (e.secret) { state.coins += 500; achUnlock("secretboss"); showWaveBanner("🌟 الزعيم السري وقع! +500 نقطة مكافآت"); } if (e.linked) { for (var _li = 0; _li < state.enemies.length; _li++) { var _lb = state.enemies[_li]; if (_lb.type === "boss" && _lb.linked && _lb !== e) { _lb.speed *= 1.5; _lb.dmg *= 1.3; _lb.color = "#dc2626"; showWaveBanner("😡 التوأم التاني غضب! أسرع وأقوى"); } } } }
-   if (e.type === "bomber") { var R = 120; burst(e.x, e.y, "#ff6b1a", 26, 260); burst(e.x, e.y, "#ffd23e", 16, 200); floater(e.x, e.y - e.r - 26, "💥 انفجر المتفجر!", "#ff6b1a"); sfxBomb(); allPlayers().forEach(function (pl) { if (pl.alive && Math.hypot(pl.x - e.x, pl.y - e.y) <= R + pl.r) hurtPlayer(pl, Math.round(22 * diff.dmgMul)); }); var victims = []; for (var bi = 0; bi < state.enemies.length; bi++) { var be = state.enemies[bi]; if (Math.hypot(be.x - e.x, be.y - e.y) <= R + be.r) victims.push(be); } for (var vi = victims.length - 1; vi >= 0; vi--) { var vb = victims[vi]; var vIdx = state.enemies.indexOf(vb); if (vIdx < 0) continue; vb.hp -= 4; vb.flash = 0.09; if (vb.hp <= 0) killEnemy(vb, vIdx, p); } }
-   checkChallenge(); addKillFeed(p, e, pts); if (p === state.player) { missionProgress("kills", 1); if (e.golden) missionProgress("golden", 1); if (e.type === "boss") missionProgress("boss", 1); missionProgress("scoreRun", p.score, true); } floater(e.x, e.y - e.r - 4, "+" + pts, p.num === 2 ? "#93c5fd" : "#ffd23e"); burst(e.x, e.y, e.color, e.type === "tank" ? 22 : 12, 170); sfxDie();
+   if (e.type === "boss") { burst(e.x, e.y, "#ffd23e", 46, 320); showWaveBanner("👹 الزعيم وقع! +" + pts); buzzPat("large"); addTrauma(0.65); announceStinger(true); FXR.bossSlowmo = 0.5; FXS.worldBossDmg = (FXS.worldBossDmg || 0) + (e.maxHp || 0); if (FXS.worldBossDmg >= 100000) { FXS.worldBossDmg = 0; state.coins += 500; showWaveBanner("🌍 الزعيم العالمي وقع! +500 نقطة لكل المشاركين"); logEvent("world_boss", { dmg: 100000 }); } saveProgress(); for (var _ci = 0; _ci < 8; _ci++) state.pickups.push({ x: e.x + rand(-60, 60), y: e.y + rand(-60, 60), kind: "coin", r: 11, t: 0 }); if (FXR.bloodMoon) { for (var _bm = 0; _bm < 5; _bm++) state.pickups.push({ x: e.x + rand(-70, 70), y: e.y + rand(-70, 70), kind: "coin", r: 11, t: 0 }); floater(e.x, e.y - 40, "🌑 صندوق ذهبي من القمر الدموي!", "#f87171"); } if (e.secret) { state.coins += 500; achUnlock("secretboss"); showWaveBanner("🌟 الزعيم السري وقع! +500 نقطة مكافآت"); } if (e.linked) { for (var _li = 0; _li < state.enemies.length; _li++) { var _lb = state.enemies[_li]; if (_lb.type === "boss" && _lb.linked && _lb !== e) { _lb.speed *= 1.5; _lb.dmg *= 1.3; _lb.color = "#dc2626"; showWaveBanner("😡 التوأم التاني غضب! أسرع وأقوى"); } } } }
+   if (e.type === "bomber") { var R = 120; burst(e.x, e.y, "#ff6b1a", 26, 260); burst(e.x, e.y, "#ffd23e", 16, 200); floater(e.x, e.y - e.r - 26, "💥 انفجر المتفجر!", "#ff6b1a"); sfxBomb(); allPlayers().forEach(function (pl) { if (pl.alive && Math.hypot(pl.x - e.x, pl.y - e.y) <= R + pl.r) hurtPlayer(pl, Math.round(22 * diff.dmgMul), e); }); var victims = []; for (var bi = 0; bi < state.enemies.length; bi++) { var be = state.enemies[bi]; if (Math.hypot(be.x - e.x, be.y - e.y) <= R + be.r) victims.push(be); } for (var vi = victims.length - 1; vi >= 0; vi--) { var vb = victims[vi]; var vIdx = state.enemies.indexOf(vb); if (vIdx < 0) continue; vb.hp -= 4; vb.flash = 0.09; if (vb.hp <= 0) killEnemy(vb, vIdx, p); } }
+   ftueOnKill(e); checkChallenge(); addKillFeed(p, e, pts); if (p === state.player) { missionProgress("kills", 1); if (e.golden) missionProgress("golden", 1); if (e.type === "boss") missionProgress("boss", 1); missionProgress("scoreRun", p.score, true); } floater(e.x, e.y - e.r - 4, "+" + pts, p.num === 2 ? "#93c5fd" : "#ffd23e"); burst(e.x, e.y, e.color, e.type === "tank" ? 22 : 12, 170); sfxDie();
    var roll = Math.random(); if (roll < 0.14 && state.runType !== "blitz") state.pickups.push({ x: e.x, y: e.y, kind: "hp", r: 13, t: 0 }); else if (roll < 0.22) state.pickups.push({ x: e.x, y: e.y, kind: "rapid", r: 13, t: 0 }); else if (roll < 0.28) state.pickups.push({ x: e.x, y: e.y, kind: "shield", r: 13, t: 0 }); else if (roll < 0.34) state.pickups.push({ x: e.x, y: e.y, kind: "bomb", r: 13, t: 0 }); else if (roll < 0.40) state.pickups.push({ x: e.x, y: e.y, kind: "dmg", r: 13, t: 0 }); else if (roll < 0.45) state.pickups.push({ x: e.x, y: e.y, kind: "pierce", r: 13, t: 0 }); updateHUD();
   }
-  function hurtPlayer(p, dmg) {
-   if (!p.alive || p.hurtTimer > 0) return; FXR.noDamageWave = false; if (FXR.director) FXR.director.untouched = 0; if (p.shield > 0) { p.shield--; p.hurtTimer = 0.6; floater(p.x, p.y - 30, " الدرع صد الضربة!", "#93c5fd"); burst(p.x, p.y, "#93c5fd", 10, 150); sfxPickup(); updateHUD(); return; } p.hurtTimer = 0.45; p.hp -= dmg; buzz(60); p.combo = 0; p.combo5Rewarded = false; p.streak = 0; p.comboTimer = 0; sfxHurt(); arena.classList.remove("hurt"); void arena.offsetWidth; arena.classList.add("hurt"); burst(p.x, p.y, "#d92c2c", 8, 140);
+  function hurtPlayer(p, dmg, src) {
+   if (!p.alive || p.hurtTimer > 0) return; FXR.noDamageWave = false; if (FXR.director) FXR.director.untouched = 0; if (p.shield > 0) { p.shield--; p.hurtTimer = 0.6; floater(p.x, p.y - 30, " الدرع صد الضربة!", "#93c5fd"); burst(p.x, p.y, "#93c5fd", 10, 150); sfxPickup(); updateHUD(); return; } p.hurtTimer = 0.45; p.hp -= dmg; if (ftueActive() && p === state.player && p.hp < 25) p.hp = 25; buzzPat("medium"); addTrauma(0.22); if (src && p === state.player) showDmgDir(p, src); p.combo = 0; p.combo5Rewarded = false; p.streak = 0; p.comboTimer = 0; sfxHurt(); arena.classList.remove("hurt"); void arena.offsetWidth; arena.classList.add("hurt"); burst(p.x, p.y, "#d92c2c", 8, 140);
    if (p.hp <= 0) { p.hp = 0;
    if (!isMulti() && p.draftMods && p.draftMods.secondWind && !p.secondWindUsed) { p.secondWindUsed = true; p.hp = 50; p.hurtTimer = 1.5; showWaveBanner("😤 نفس تاني! رجعت بـ 50 صحة"); sfxPickup(); burst(p.x, p.y, "#7be3a8", 20, 200); updateHUD(); return; }
    p.alive = false; if (p === state.player) state.diedThisRun = true; p.firing = false; p.spaceFire = false; burst(p.x, p.y, p.num === 2 ? "#2563eb" : "#e2481d", 24, 210); if (isMulti() && alivePlayers().length > 0) { p.downed = true; p.downTimer = 12; p.reviveProgress = 0; floater(p.x, p.y - 30, "🆘 " + playerLabel(p) + " وقع — صاحبه ينقذه!", "#ff8a8a"); showWaveBanner("🆘 " + playerLabel(p) + " وقع! قرّب منه 3 ثواني للإنقاذ"); netEvent({kind:"banner", txt:"🆘 " + playerLabel(p) + " وقع! قرّب منه 3 ثواني للإنقاذ"}); } else floater(p.x, p.y - 30, p.num === 2 ? "🆘 اللاعب 2 وقع!" : "🆘 اللاعب 1 وقع!", "#ff8a8a");    if (state.runType === "defend" && (FXR.coreHp || 0) > 0 && !isMulti()) { FXR.respawnP = 5; floater(p.x, p.y - 30, "💎 النواة لسه شغالة — هترجع بعد 5 ثواني", "#7dd3fc"); updateHUD(); return; }
@@ -2498,15 +2911,20 @@
    else if (p.num === 1 && p.mouseIn) { p.aim = Math.atan2(p.mouseY - p.y, p.mouseX - p.x); }
    else if (useJoy) { p.aim = Math.atan2(p.joyY, p.joyX); }
    else if (p.moving) { p.aim = Math.atan2(dy, dx); }
-   for (var i = state.pickups.length - 1; i >= 0; i--) { var pk = state.pickups[i]; if (Math.hypot(pk.x - p.x, pk.y - p.y) < (pk.r + p.r + 4) * treeMul().magnet * (p.draftMods && p.draftMods.magnet || 1)) {
+   for (var i = state.pickups.length - 1; i >= 0; i--) { var pk = state.pickups[i]; if ((pk.kind === "xp" || pk.kind === "coin") && p.alive) { var _pd2 = Math.hypot(p.x - pk.x, p.y - pk.y), _mr = 135 * treeMul().magnet * (p.draftMods && p.draftMods.magnet || 1); if (_pd2 < _mr && _pd2 > 1) { var _pull = 340 * (1 - _pd2 / _mr) + 130; pk.x += (p.x - pk.x) / _pd2 * _pull * (1 / 60); pk.y += (p.y - pk.y) / _pd2 * _pull * (1 / 60); } } if (Math.hypot(pk.x - p.x, pk.y - p.y) < (pk.r + p.r + 4) * treeMul().magnet * (p.draftMods && p.draftMods.magnet || 1)) {
    if (pk.kind === "portal") { state.pickups.splice(i, 1); FXR.secretPortal = false; spawnSecretBoss(); sfxPickup(); updateHUD(); continue; }
-   if (pk.kind === "coin") { state.coins += 5; floater(p.x, p.y - 26, "+5 🪙", "#ffd23e"); sfxPickup(); state.pickups.splice(i, 1); updateHUD(); continue; }
-   if (pk.kind === "xp") { addXP(p, 1); sfxPickup(); state.pickups.splice(i, 1); updateHUD(); continue; }
+   if (pk.kind === "coin") { state.coins += 5; floater(p.x, p.y - 26, "+5 🪙", "#ffd23e"); sfxGem(); flyCoin(pk.x, pk.y); state.pickups.splice(i, 1); updateHUD(); continue; }
+   if (pk.kind === "xp") { addXP(p, 1); sfxGem(); state.pickups.splice(i, 1); updateHUD(); continue; }
    if (pk.kind === "magnet") { p.magnetTimer = 10; for (var _mi = state.pickups.length - 1; _mi >= 0; _mi--) { var _mp = state.pickups[_mi]; if (_mp.kind !== "magnet") { _mp.x = p.x; _mp.y = p.y; } } floater(p.x, p.y - 26, "🧲 مغناطيس! جمع كل اللي على الشاشة", "#38bdf8"); sfxPickup(); state.pickups.splice(i, 1); updateHUD(); continue; }
    if (pk.kind === "hp") { p.hp = Math.min(p.maxHp, p.hp + 30); floater(p.x, p.y - 26, "+30 صحة ❤", "#7be3a8"); } else if (pk.kind === "shield") { p.shield = Math.min(2, p.shield + 1); floater(p.x, p.y - 26, " درع!", "#93c5fd"); } else if (pk.kind === "bomb") { p.bombs = Math.min(bombCap(), (p.bombs || 0) + 1); floater(p.x, p.y - 26, " قنبلة +1!", "#ffd23e"); if (p === state.player) missionProgress("bombs", 1); } else if (pk.kind === "dmg") { p.dmgTimer = 10; floater(p.x, p.y - 26, "💪 ضرر ×2 لمدة 10 ثواني!", "#f97316"); } else if (pk.kind === "pierce") { p.pierceTimer = 8; floater(p.x, p.y - 26, "🔱 طلقات خارقة لمدة 8 ثواني!", "#c4b5fd"); } else { p.rapidTimer = 8; floater(p.x, p.y - 26, "⚡ نار سريعة!", "#7be3a8"); } sfxPickup(); state.pickups.splice(i, 1); updateHUD(); } }
   }
   function update(dt) {
    state.elapsed += dt;
+   if (FXR.trauma > 0) FXR.trauma = Math.max(0, FXR.trauma - dt * 1.7);
+   ftueTick(dt);
+   if (AMB.gain && AMB.duckUntil && performance.now() > AMB.duckUntil) { AMB.duckUntil = 0; AMB.gain.gain.setTargetAtTime(0.045, audioCtx.currentTime, 0.6); }
+   if (AMB.src && Math.random() < dt * 0.8) noiseBurst(0.03, 0.035, 2600, "amb");
+   if (state.player.alive && state.player.hp <= state.player.maxHp * 0.3) { FXR.heartT = (FXR.heartT || 0) - dt; if (FXR.heartT <= 0) { FXR.heartT = 0.95; tone(56, 0.14, "sine", 0.22, 42); setTimeout(function () { tone(52, 0.11, "sine", 0.15, 40); }, 170); } }
    if (FXR.slowmo > 0) FXR.slowmo -= dt;
    if (FXR.bossSlowmo > 0) FXR.bossSlowmo -= dt;
    var edt = (FXR.slowmo > 0 || FXR.bossSlowmo > 0) ? dt * 0.4 : dt;
@@ -2525,10 +2943,10 @@
    } else pl.reviveProgress = Math.max(0, pl.reviveProgress - dt * 0.6);
    if (pl.downTimer <= 0 && pl.downed) { pl.downed = false; floater(pl.x, pl.y - 30, "⏰ هيرجع مع الموجة الجاية", "#ff8a8a"); updateHUD(); }
    });
-   allPlayers().forEach(function (p) { if (p.fireTimer > 0) p.fireTimer -= dt; if (p.rapidTimer > 0) { p.rapidTimer -= dt; if (p.rapidTimer <= 0) updateHUD(); } if (p.dmgTimer > 0) { p.dmgTimer -= dt; if (p.dmgTimer <= 0) updateHUD(); } if (p.pierceTimer > 0) { p.pierceTimer -= dt; if (p.pierceTimer <= 0) updateHUD(); } if (p.hurtTimer > 0) p.hurtTimer -= dt; if (p.dashCd > 0) { p.dashCd -= dt; if (p.dashCd <= 0) updateHUD(); } if (p.boltCd > 0) { p.boltCd -= dt; if (p.boltCd <= 0) updateHUD(); } if (p.turretCd > 0) p.turretCd -= dt; if (p.slowmoCd > 0) p.slowmoCd -= dt; if (p.teamUltCd > 0) p.teamUltCd -= dt; if (p.magnetTimer > 0) p.magnetTimer -= dt; if (p.chainTimer > 0) { p.chainTimer -= dt; if (p.chainTimer <= 0) p.chain = 0; } if (p.comboTimer > 0) { p.comboTimer -= dt; if (p.comboTimer <= 0) { p.combo = 0; p.combo5Rewarded = false; updateHUD(); } } movePlayer(p, dt); if (p.alive && (p.firing || p.spaceFire)) fireWeapon(p); });
+   allPlayers().forEach(function (p) { if (p.fireTimer > 0) p.fireTimer -= dt; if (p.rapidTimer > 0) { p.rapidTimer -= dt; if (p.rapidTimer <= 0) updateHUD(); } if (p.dmgTimer > 0) { p.dmgTimer -= dt; if (p.dmgTimer <= 0) updateHUD(); } if (p.pierceTimer > 0) { p.pierceTimer -= dt; if (p.pierceTimer <= 0) updateHUD(); } if (p.hurtTimer > 0) p.hurtTimer -= dt; if (p.dashCd > 0) { p.dashCd -= dt; if (p.dashCd <= 0) updateHUD(); } if (p.boltCd > 0) { p.boltCd -= dt; if (p.boltCd <= 0) updateHUD(); } if (p.turretCd > 0) p.turretCd -= dt; if (p.slowmoCd > 0) p.slowmoCd -= dt; if (p.teamUltCd > 0) p.teamUltCd -= dt; if (p.magnetTimer > 0) p.magnetTimer -= dt; if (p.muzzleT > 0) p.muzzleT -= dt; if (p.recoil > 0) p.recoil = Math.max(0, p.recoil - dt * 9); if (p.chainTimer > 0) { p.chainTimer -= dt; if (p.chainTimer <= 0) p.chain = 0; } if (p.comboTimer > 0) { p.comboTimer -= dt; if (p.comboTimer <= 0) { p.combo = 0; p.combo5Rewarded = false; updateHUD(); } } movePlayer(p, dt); if (p.alive && (p.firing || p.spaceFire)) fireWeapon(p); });
    if (!state.playing) return;
-   if (state.spawnQueue > 0) { state.spawnTimer -= dt; if (state.spawnTimer <= 0) { spawnEnemy(); state.spawnQueue--; state.spawnTimer = Math.max(0.32, 1.15 * diff.spawnMul - state.wave * 0.05) * rand(0.7, 1.2); } }
-   else if (state.runType === "level" && LEVELS[state.level - 1].boss && !state.bossSpawned) { state.bossSpawned = true; if (state.level === 45) spawnTwinBoss(3); else spawnEnemy("boss"); updateHUD(); }
+   if (state.spawnQueue > 0) { state.spawnTimer -= dt; if (state.spawnTimer <= 0) { spawnEnemy(); state.spawnQueue--; var _sne = state.enemies[state.enemies.length - 1]; if (_sne) { if (ftueActive()) { _sne.speed *= 0.55; if ((12 - state.spawnQueue) <= 3) _sne.hp = Math.min(_sne.hp, 1); } else if (state.runType === "endless" && state.wave <= 2 && completedMaxLevel() < 2) { _sne.speed *= 0.8; } } state.spawnTimer = ftueActive() ? (state.spawnQueue > 8 ? 1.7 : 2.1) : (state.runType === "endless" && state.wave <= 2 && completedMaxLevel() < 2) ? Math.max(0.32, 1.15 * diff.spawnMul - state.wave * 0.05) * 1.5 : Math.max(0.32, 1.15 * diff.spawnMul - state.wave * 0.05) * rand(0.7, 1.2); } }
+   else if (state.runType === "level" && LEVELS[state.level - 1].boss && !state.bossSpawned) { state.bossSpawned = true; if (state.level === 45) spawnTwinBoss(3); else spawnEnemy("boss"); announceStinger(true); duckAmbience(4); addTrauma(0.35); showWaveBanner("👹 الزعيم وصل!"); updateHUD(); }
    else if (state.runType !== "level" && state.wave % 10 === 0 && !state.waveBossSpawned) { state.waveBossSpawned = true; spawnWaveBoss(); updateHUD(); }
    else if (state.enemies.length === 0 && state.playing) {
    if (FXR.noDamageWave && state.runType !== "level" && state.wave >= 5 && !FXR.secretPortal && Math.random() < 0.5) { FXR.secretPortal = true; var _sz = arenaSize(); state.pickups.push({ x: _sz.w / 2, y: _sz.h / 2, kind: "portal", r: 18, t: 0 }); showWaveBanner("🌟 بوابة ذهبية ظهرت! ادخلها للزعيم السري"); }
@@ -2573,7 +2991,7 @@
    else { e.x += ux * e.speed * edt; e.y += uy * e.speed * edt; }
    e.x = Math.max(e.r + 2, Math.min(size.w - e.r - 2, e.x)); e.y = Math.max(e.r + 2, Math.min(size.h - e.r - 2, e.y));
    for (var j = 0; j < state.enemies.length; j++) { if (j === i) continue; var o = state.enemies[j]; var sx = e.x - o.x, sy = e.y - o.y; var sd = Math.hypot(sx, sy); var minD = e.r + o.r - 2; if (sd > 0 && sd < minD) { e.x += (sx / sd) * (minD - sd) * 0.4; e.y += (sy / sd) * (minD - sd) * 0.4; } }
-   if (dist < e.r + tp.r - 2 && e.atkTimer <= 0) { e.atkTimer = 0.85; if (tp.isCore) { FXR.coreHp -= e.dmg; burst(FXR.core.x, FXR.core.y, "#7dd3fc", 6, 120); if (FXR.coreHp <= 0) { FXR.coreHp = 0; showWaveBanner("💎 النواة اتدمرت!"); endGame(); return; } updateHUD(); } else if (e.type === "goblin") { var stolen = Math.min(30, state.coins); state.coins -= stolen; floater(e.x, e.y - 24, "💰 سرق " + stolen + " نقطة!", "#a3e635"); var _gi2 = state.enemies.indexOf(e); if (_gi2 >= 0) state.enemies.splice(_gi2, 1); updateHUD(); } else { hurtPlayer(tp, e.dmg); if (!state.playing) return; } }
+   if (dist < e.r + tp.r - 2 && e.atkTimer <= 0) { e.atkTimer = 0.85; if (tp.isCore) { FXR.coreHp -= e.dmg; burst(FXR.core.x, FXR.core.y, "#7dd3fc", 6, 120); if (FXR.coreHp <= 0) { FXR.coreHp = 0; showWaveBanner("💎 النواة اتدمرت!"); endGame(); return; } updateHUD(); } else if (e.type === "goblin") { var stolen = Math.min(30, state.coins); state.coins -= stolen; floater(e.x, e.y - 24, "💰 سرق " + stolen + " نقطة!", "#a3e635"); var _gi2 = state.enemies.indexOf(e); if (_gi2 >= 0) state.enemies.splice(_gi2, 1); updateHUD(); } else { hurtPlayer(tp, e.dmg, e); if (!state.playing) return; } }
    }
    for (var _hz2 = FXR.hazards.length - 1; _hz2 >= 0; _hz2--) { var hz = FXR.hazards[_hz2]; hz.t -= edt; if (hz.t <= 0) { FXR.hazards.splice(_hz2, 1); continue; } hz.tick = (hz.tick || 0) - edt; if (hz.tick <= 0) { hz.tick = 0.5; allPlayers().forEach(function (pl) { if (pl.alive && Math.hypot(pl.x - hz.x, pl.y - hz.y) < hz.r) { pl.hp -= 4; pl.hurtTimer = Math.max(pl.hurtTimer, 0.3); burst(pl.x, pl.y, "#ff6b1a", 3, 90); if (pl.hp <= 0) { pl.hp = 0; hurtPlayer(pl, 0); } updateHUD(); } }); for (var _he = 0; _he < state.enemies.length; _he++) { var _hen = state.enemies[_he]; if (_hen.type !== "boss" && Math.hypot(_hen.x - hz.x, _hen.y - hz.y) < hz.r) { _hen.hp -= 2; _hen.flash = 0.09; if (_hen.hp <= 0) killEnemy(_hen, _he, state.player); } } } }
    for (var b = state.bullets.length - 1; b >= 0; b--) {
@@ -2587,16 +3005,16 @@
    if (en.type === "shield") { var _fa = Math.atan2(tp2y(en) - en.y, tp2x(en) - en.x); var _ba = Math.atan2(bl.vy, bl.vx); if (Math.abs(angleDiff(_fa, _ba)) < 1.1) { burst(bl.x, bl.y, "#94a3b8", 4, 120); tone(300, 0.06, "square", 0.05); dead = true; break; } }
    if (bl.owner) bl.owner.hits++; if (isMulti() && bl.owner && en.lastHitBy && en.lastHitBy !== bl.owner && state.elapsed - en.lastHitAt < 2.5) { en.coopHits++; state.teamCombo++; state.teamComboTimer = 4; state.coopHitsTotal++; floater(en.x, en.y - en.r - 18, " كومبو تعاوني ×" + state.teamCombo, "#7be3a8"); checkChallenge(); } if (bl.owner) { en.lastHitBy = bl.owner; en.lastHitAt = state.elapsed; } var _dmg = bl.dmg * (bl.owner ? (bl.owner.draftMods && bl.owner.draftMods.dmgMul || 1) : 1);
    if (en.type === "boss" && (en.weakOpen || 0) > 0) { _dmg *= 2; floater(en.x, en.y - en.r - 30, "نقطة ضعف! ×2", "#ffd23e"); }
-   if (bl.owner && bl.owner.draftMods && bl.owner.draftMods.crit && Math.random() < 0.15) { _dmg *= 2; floater(bl.x, bl.y - 10, "💥 " + Math.round(_dmg), "#ff8a5c"); }
+   var _crit = false; if (bl.owner && bl.owner.draftMods && bl.owner.draftMods.crit && Math.random() < 0.15) { _dmg *= 2; _crit = true; }
    if (bl.burn) en.burnT = (FXS.hero === "pyro" ? 3 : 2);
-   en.hp -= _dmg; en.flash = 0.09; burst(bl.x, bl.y, en.color, 3, 110);
-   if (state.floaters.length < 14 && Math.random() < 0.5) floater(bl.x, bl.y - 8, "" + Math.round(_dmg), "#fff");
+   en.hp -= _dmg; en.flash = 0.08; burst(bl.x, bl.y, en.color, 6, 130); var _kb = en.type === "boss" ? 1.5 : en.type === "tank" ? 3.5 : 7; var _kbl = Math.hypot(bl.vx, bl.vy) || 1; en.x += (bl.vx / _kbl) * _kb; en.y += (bl.vy / _kbl) * _kb;
+   floater(bl.x + rand(-6, 6), bl.y - 8, (_crit ? "💥 " : "") + Math.round(_dmg), _crit ? "#ffd23e" : "#fff", _crit ? 23 : 16);
    if (bl.aoe) { burst(bl.x, bl.y, "#f97316", 12, 180); tone(120, 0.18, "sawtooth", 0.1, 45); for (var ai = state.enemies.length - 1; ai >= 0; ai--) { var ae = state.enemies[ai]; if (ae === en) continue; if (Math.hypot(ae.x - bl.x, ae.y - bl.y) <= bl.aoe + ae.r) { ae.hp -= bl.aoeDmg; ae.flash = 0.09; if (ae.hp <= 0) killEnemy(ae, ai, bl.owner); } } var ki = state.enemies.indexOf(en); if (en.hp <= 0 && ki >= 0) killEnemy(en, ki, bl.owner); else if (en.hp > 0) sfxEnemyHit(); }
    else if (en.hp <= 0) killEnemy(en, k, bl.owner); else sfxEnemyHit(); if (bl.pierce) { bl.hitSet.push(en); } else { dead = true; } break; } } }
    if (!dead && (FXR.pvp || FXR.chaos > 0)) { fxBulletVsPlayers(bl); if (bl._hitP) dead = true; }
    if (dead) state.bullets.splice(b, 1);
    }
-   for (var eb = state.ebullets.length - 1; eb >= 0; eb--) { var ep = state.ebullets[eb]; ep.t += edt; ep.x += ep.vx * edt; ep.y += ep.vy * edt; var gone = ep.t > ep.life || ep.x < -10 || ep.x > size.w + 10 || ep.y < -10 || ep.y > size.h + 10; if (!gone) { var hitP = nearestAliveTo(ep.x, ep.y); if (hitP && Math.hypot(ep.x - hitP.x, ep.y - hitP.y) < ep.r + hitP.r - 2) { hurtPlayer(hitP, ep.dmg); gone = true; if (!state.playing) return; } } if (gone) state.ebullets.splice(eb, 1); }
+   for (var eb = state.ebullets.length - 1; eb >= 0; eb--) { var ep = state.ebullets[eb]; ep.t += edt; ep.x += ep.vx * edt; ep.y += ep.vy * edt; var gone = ep.t > ep.life || ep.x < -10 || ep.x > size.w + 10 || ep.y < -10 || ep.y > size.h + 10; if (!gone) { var hitP = nearestAliveTo(ep.x, ep.y); if (hitP && Math.hypot(ep.x - hitP.x, ep.y - hitP.y) < ep.r + hitP.r - 2) { hurtPlayer(hitP, ep.dmg, ep); gone = true; if (!state.playing) return; } } if (gone) state.ebullets.splice(eb, 1); }
    for (var q = state.particles.length - 1; q >= 0; q--) { var pt = state.particles[q]; pt.t += dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vx *= 0.92; pt.vy *= 0.92; if (pt.t > pt.life) state.particles.splice(q, 1); }
    /* map hazards (33) + arena shift (35) */
    var _mm = MAPS[mapCurrent] || MAPS.classic;
@@ -2621,13 +3039,13 @@
    ctx.beginPath(); ctx.arc(p.x - 7, p.y + p.r - 3 + Math.max(0, legSwing), 4.5, 0, Math.PI * 2); ctx.fill();
    ctx.beginPath(); ctx.arc(p.x + 7, p.y + p.r - 3 + Math.max(0, -legSwing), 4.5, 0, Math.PI * 2); ctx.fill();
    drawSkinBody(p, bobY);
-   drawSkinGun(p, bobY);
+   drawSkinGun(p, bobY); if (p.muzzleT > 0) { var _mx = p.x + Math.cos(p.aim) * (p.r + 16), _my = p.y + bobY + Math.sin(p.aim) * (p.r + 16); ctx.beginPath(); ctx.arc(_mx, _my, 9, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,210,62,.85)"; ctx.fill(); ctx.beginPath(); ctx.arc(_mx, _my, 4.5, 0, Math.PI * 2); ctx.fillStyle = "#fff7d6"; ctx.fill(); }
    ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; var hat = skinHat(p.skin); if (hat) { ctx.font = Math.round(p.r * 1.05) + "px sans-serif"; ctx.textAlign = "center"; ctx.fillText(hat, p.x, p.y + bobY - p.r * 1.55); }
    if (!p.noLabel) { ctx.font = "900 12px sans-serif"; var label = (isOnline() ? playerLabel(p) : (p.num === 2 ? "2 " : "1 ")) + (p.shield > 0 ? " " : ""); ctx.strokeText(label, p.x, p.y - p.r - (hat ? 30 : 14)); ctx.fillText(label, p.x, p.y - p.r - (hat ? 30 : 14)); }
    if (p.chatTxt && performance.now() < p.chatUntil) { ctx.font = "900 13px sans-serif"; var tw = ctx.measureText(p.chatTxt).width + 18; var bx = Math.max(4, Math.min(arenaSize().w - tw - 4, p.x - tw / 2)), by = p.y - p.r - 62; ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, tw, 24, 12); else ctx.rect(bx, by, tw, 24); ctx.fill(); ctx.fillStyle = "#14161a"; ctx.fillText(p.chatTxt, bx + tw / 2, by + 13); }
   }
   function draw() {
-   var size = arenaSize(); ctx.clearRect(0, 0, size.w, size.h); mapDrawObstacles(size);
+   var size = arenaSize(); ctx.clearRect(0, 0, size.w, size.h); ctx.save(); if (FXR.trauma > 0) { var _sh = FXR.trauma * FXR.trauma * 16; ctx.translate((Math.random() * 2 - 1) * _sh, (Math.random() * 2 - 1) * _sh); } mapDrawObstacles(size);
    if (FXR.weather && FXR.weather !== "clear" && FXR.weatherParts) { FXR.weatherParts.forEach(function (w) { ctx.fillStyle = FXR.weather === "rain" ? "rgba(148,163,184,.5)" : FXR.weather === "snow" ? "rgba(255,255,255,.7)" : FXR.weather === "sand" ? "rgba(210,180,140,.5)" : "rgba(192,132,252,.55)"; ctx.beginPath(); ctx.arc(w.x, w.y, FXR.weather === "snow" ? 2.5 : 1.8, 0, Math.PI * 2); ctx.fill(); }); }
    for (var _hzi = 0; _hzi < FXR.hazards.length; _hzi++) { var _hz3 = FXR.hazards[_hzi]; ctx.beginPath(); ctx.arc(_hz3.x, _hz3.y, _hz3.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,107,26,.22)"; ctx.fill(); ctx.strokeStyle = "rgba(255,107,26,.8)"; ctx.lineWidth = 3; ctx.setLineDash([10, 6]); ctx.stroke(); ctx.setLineDash([]); ctx.font = "20px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🔥", _hz3.x, _hz3.y + 7); }
    if (FXR.cover) { var _sz6 = arenaSize(); for (var _ci3 = 0; _ci3 < FXR.cover.length; _ci3++) { var _cv2 = FXR.cover[_ci3]; ctx.fillStyle = "#8a6d3b"; ctx.fillRect(_cv2.x * _sz6.w, _cv2.y * _sz6.h, _cv2.w * _sz6.w, _cv2.h * _sz6.h); ctx.strokeStyle = "#5d4a26"; ctx.lineWidth = 2; ctx.strokeRect(_cv2.x * _sz6.w, _cv2.y * _sz6.h, _cv2.w * _sz6.w, _cv2.h * _sz6.h); ctx.fillStyle = "rgba(255,255,255,.15)"; ctx.fillRect(_cv2.x * _sz6.w, _cv2.y * _sz6.h, _cv2.w * _sz6.w, 4); ctx.font = "900 11px sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.fillText("📦×" + _cv2.hp, _cv2.x * _sz6.w + _cv2.w * _sz6.w / 2, _cv2.y * _sz6.h + _cv2.h * _sz6.h / 2 + 4); } }
@@ -2672,16 +3090,16 @@
    if (FXR.supply) { var _sp2 = FXR.supply; ctx.beginPath(); ctx.arc(_sp2.x, _sp2.y, _sp2.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,210,62,.15)"; ctx.fill(); ctx.strokeStyle = "#ffd23e"; ctx.lineWidth = 3; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]); if (_sp2.prog > 0) { ctx.beginPath(); ctx.arc(_sp2.x, _sp2.y, _sp2.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (_sp2.prog / 3)); ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 5; ctx.stroke(); } ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("📦", _sp2.x, _sp2.y + 8); }
    if (FXR.portalOpen && FXR.portalPos) { var _pp3 = FXR.portalPos; ctx.beginPath(); ctx.arc(_pp3.x, _pp3.y, 34 + Math.sin(state.elapsed * 4) * 4, 0, Math.PI * 2); ctx.fillStyle = "rgba(168,85,247,.3)"; ctx.fill(); ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 3; ctx.stroke(); ctx.font = "24px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🌀", _pp3.x, _pp3.y + 9); ctx.font = "900 12px sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText("البوابة — اقف فيها 3 ثواني", _pp3.x, _pp3.y - 44); }
    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-   for (var f = 0; f < state.floaters.length; f++) { var fl = state.floaters[f]; ctx.globalAlpha = Math.max(0, 1 - fl.t / 0.8); ctx.font = "900 16px sans-serif"; ctx.fillStyle = fl.color; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; ctx.strokeText(fl.txt, fl.x, fl.y); ctx.fillText(fl.txt, fl.x, fl.y); } ctx.globalAlpha = 1;
+   for (var f = 0; f < state.floaters.length; f++) { var fl = state.floaters[f]; ctx.globalAlpha = Math.max(0, 1 - fl.t / 0.8); ctx.font = "900 " + (fl.size || 16) + "px sans-serif"; ctx.fillStyle = fl.color; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; ctx.strokeText(fl.txt, fl.x, fl.y); ctx.fillText(fl.txt, fl.x, fl.y); } ctx.globalAlpha = 1;
    var p = state.player; if (p.mouseIn && state.playing && p.alive) { ctx.beginPath(); ctx.arc(p.mouseX, p.mouseY, 9, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,210,62,.9)"; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.arc(p.mouseX, p.mouseY, 1.8, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,210,62,.9)"; ctx.fill(); }
-   drawMinimap(size);
+   drawMinimap(size); ctx.restore();
   }
-  function loop(ts) { if (!state.playing) return; var dt = Math.min(0.05, (ts - state.lastTs) / 1000 || 0); state.lastTs = ts; if (ts - (loop._bt || 0) > 250) { loop._bt = ts; updateBoostTag(); } if (isNetGuest()) { guestTick(dt, ts); draw(); state.raf = requestAnimationFrame(loop); return; } if (state.paused) { if (isNetHost()) hostSnapshotTick(ts); state.raf = requestAnimationFrame(loop); return; } update(dt); if (!state.playing) { draw(); return; } if (isNetHost()) hostSnapshotTick(ts); draw(); state.raf = requestAnimationFrame(loop); }
+  function loop(ts) { if (!state.playing) return; var dt = Math.min(0.05, (ts - state.lastTs) / 1000 || 0); state.lastTs = ts; if (ts - (loop._bt || 0) > 250) { loop._bt = ts; updateBoostTag(); updateHUD(); } if (isNetGuest()) { guestTick(dt, ts); draw(); state.raf = requestAnimationFrame(loop); return; } if (state.paused) { if (isNetHost()) hostSnapshotTick(ts); state.raf = requestAnimationFrame(loop); return; } update(dt); if (!state.playing) { draw(); return; } if (isNetHost()) hostSnapshotTick(ts); draw(); state.raf = requestAnimationFrame(loop); }
   function resetPlayers() { var size = arenaSize(); var p = state.player; p.joyX = 0; p.joyY = 0; p.aimX = 0; p.aimY = 0; p.aimActive = false; p.x = isDuo() ? size.w / 2 - 60 : size.w / 2; p.y = size.h / 2 + 40; p.hp = p.maxHp; p.alive = true; p.aim = -Math.PI / 2; p.moving = false; p.firing = false; p.spaceFire = false; p.hurtTimer = 0; p.dashTimer = 0; p.dashCd = 0; p.boltCd = 0; p.shield = 0; p.dmgTimer = 0; p.pierceTimer = 0; p.combo5Rewarded = false; p.downed = false; p.reviveProgress = 0; var p2 = state.player2; p2.x = size.w / 2 + 60; p2.y = size.h / 2 + 40; p2.hp = p2.maxHp; p2.alive = true; p2.aim = -Math.PI / 2; p2.moving = false; p2.firing = false; p2.spaceFire = false; p2.hurtTimer = 0; p2.dashTimer = 0; p2.dashCd = 0; p2.boltCd = 0; p2.shield = 0; p2.dmgTimer = 0; p2.pierceTimer = 0; p2.combo5Rewarded = false; p2.downed = false; p2.reviveProgress = 0; }
 
   /* ===== Draft upgrades (27) + turret (28) + bullet-time (29) ===== */
   function ensureDraftMods(p) { if (!p.draftMods) p.draftMods = { dmgMul: 1, rateMul: 1, speedMul: 1, projectiles: 0, pierce: false, dashCdMul: 1, crit: false, secondWind: false, turret: false, slowmo: false, orbit: 0, magnet: 1 }; return p.draftMods; }
-  function rollRarity(p) { var r = Math.random(); var t = r < 0.6 ? RARITY_TIERS[0] : r < 0.85 ? RARITY_TIERS[1] : r < 0.95 ? RARITY_TIERS[2] : RARITY_TIERS[3]; p.weaponRarity = { id: t.id, name: t.name, color: t.color, mul: t.mul, perk: t.id === "white" ? null : RARITY_PERKS[Math.floor(Math.random() * RARITY_PERKS.length)] }; return p.weaponRarity; }
+  function rollRarity(p) { var r = Math.random(); var t = r < 0.6 ? RARITY_TIERS[0] : r < 0.85 ? RARITY_TIERS[1] : r < 0.95 ? RARITY_TIERS[2] : RARITY_TIERS[3]; p.weaponRarity = { id: t.id, name: t.name, color: t.color, mul: t.mul, perk: t.id === "white" ? null : RARITY_PERKS[Math.floor(Math.random() * RARITY_PERKS.length)].id }; return p.weaponRarity; }
   function addXP(p, n) {
    if (!FXR.draftOn || !p.alive) return; ensureDraftMods(p);
    p.xp += n * treeMul().xp * (FXR.bloodMoon ? 2 : 1);
@@ -2706,10 +3124,10 @@
    var ov = document.getElementById("draftOverlay"); if (!ov) { state.paused = false; return; }
    var box = document.getElementById("draftCards"); box.innerHTML = "";
    var sub = document.getElementById("draftSub"); if (sub) sub.textContent = "لفل " + p.xpLevel + " — اختار واحدة من 3، الترقيات بتفضل معاك لحد آخر الجولة.";
-   draftChoicesFor(p).forEach(function (c) {
+   var _choices = draftChoicesFor(p); if (ftueActive() && !FXR.ftue.draftShown) { FXR.ftue.draftShown = true; _choices = DRAFT_CARDS.filter(function (c) { return c.id === "dmg" || c.id === "speed"; }); var _ds = document.getElementById("draftSub"); if (_ds) _ds.textContent = "لفّلت! اختار ترقية واحدة — هتقويك باقي الجولة."; } _choices.forEach(function (c) {
     var b = document.createElement("button"); b.type = "button"; b.className = "draft-card";
     b.innerHTML = '<div class="di">' + c.icon + '</div><div class="dn">' + c.name + '</div><div class="dd">' + c.desc + '</div>';
-    b.addEventListener("click", function () { applyDraftCard(p, c); ov.hidden = true; state.paused = false; state.lastTs = performance.now(); updateHUD(); });
+    b.addEventListener("click", function () { applyDraftCard(p, c); buzzPat("small"); ov.hidden = true; state.paused = false; state.lastTs = performance.now(); updateHUD(); });
     box.appendChild(b);
    });
    ov.hidden = false; tone(990, 0.12, "sine", 0.12);
@@ -2857,8 +3275,8 @@
    /* AI director (39) */
    if (state.playing && state.runType !== "level") {
     var _dp = state.player; var _dd = FXR.director;
-    if (Math.hypot(_dp.x - _dd.lastX, _dp.y - _dd.lastY) < 5) { _dd.still += dt; if (_dd.still >= 4) { _dd.still = 0; spawnEnemy("dasher", _dp.x + 140, _dp.y); spawnEnemy("dasher", _dp.x - 140, _dp.y); showWaveBanner("👁️ المخرج لاحظ إنك واقف مكانك — بعت لك داشرين!"); } } else { _dd.still = 0; _dd.lastX = _dp.x; _dd.lastY = _dp.y; }
-    _dd.untouched += dt; if (_dd.untouched >= 20) { _dd.untouched = 0; FXR.forceElite = true; spawnEnemy(); showWaveBanner("👁️ المخرج بعت لك عدو نخبة عشان متحمس!"); }
+    if (Math.hypot(_dp.x - _dd.lastX, _dp.y - _dd.lastY) < 5) { _dd.still += dt; if (_dd.still >= 4 && state.elapsed >= 30) { _dd.still = 0; spawnEnemy("dasher", _dp.x + 140, _dp.y); spawnEnemy("dasher", _dp.x - 140, _dp.y); showWaveBanner("👁️ المخرج لاحظ إنك واقف مكانك — بعت لك داشرين!"); } } else { _dd.still = 0; _dd.lastX = _dp.x; _dd.lastY = _dp.y; }
+    _dd.untouched += dt; if (_dd.untouched >= 20 && state.elapsed >= 30) { _dd.untouched = 0; FXR.forceElite = true; spawnEnemy(); showWaveBanner("👁️ المخرج بعت لك عدو نخبة عشان متحمس!"); }
     _dd.heartT -= dt; if (_dp.hp < _dp.maxHp * 0.3 && _dd.heartT <= 0) { _dd.heartT = 15; state.pickups.push({ x: _dp.x + 60, y: _dp.y, kind: "hp", r: 13, t: 0 }); showWaveBanner("❤️ المخرج رمى لك قلب — خد بالك من صحتك"); }
     /* support role heal */
     if (FXR.roleBuffs && FXR.roleBuffs.support && isOnline()) { allPlayers().forEach(function (pl) { if (!pl.alive) return; var _mate = allPlayers().filter(function (q) { return q !== pl && q.alive && Math.hypot(q.x - pl.x, q.y - pl.y) < 150; })[0]; if (_mate && _mate.hp < _mate.maxHp) _mate.hp = Math.min(_mate.maxHp, _mate.hp + 2 * dt); }); }
@@ -2951,7 +3369,7 @@
    } else if (section === "ranked") {
     var sc = FXS.seasonScore || 0;
     h = '<div class="fx-panel"><h3>🏆 التصنيف الموسمي — ' + seasonId() + '</h3><p>أحسن نتيجة في الموسم: <b>' + sc + '</b> · دوريك: <b>' + rankLeague(sc) + '</b></p><p>الدوريات: برونزي &lt; 7000 · فضي 7000+ · ذهبي 15000+ · ماسي 30000+ · ماستر 50000+</p>';
-    h += '<h4>🏰 عشيرتك</h4><p>' + (FXS.clan ? ('عشيرتك: <b>' + escapeHtml(FXS.clan.name) + '</b> [' + escapeHtml(FXS.clan.tag) + '] · هدف العشيرة: ' + (FXS.clanGoal || 0) + ' نقطة') : 'لسه معندكش عشيرة — اعمل واحدة وادعو صحابك.') + '</p><div class="room-row"><input id="fxClanName" class="code-in" maxlength="20" placeholder="اسم العشيرة" /><button type="button" class="btn" id="fxClanBtn">🏰 اعمل عشيرة</button></div>';
+   h += (clanUnlocked() || FXS.clan) ? ('<h4>🏰 عشيرتك</h4><p>' + (FXS.clan ? ('عشيرتك: <b>' + escapeHtml(FXS.clan.name) + '</b> [' + escapeHtml(FXS.clan.tag) + '] · هدف العشيرة: ' + (FXS.clanGoal || 0) + ' نقطة') : 'لسه معندكش عشيرة — اعمل واحدة وادعو صحابك.') + '</p><div class="room-row"><input id="fxClanName" class="code-in" maxlength="20" placeholder="اسم العشيرة" /><button type="button" class="btn" id="fxClanBtn">🏰 اعمل عشيرة</button></div>') : '<h4>🏰 العشيرة</h4><p>🔒 العشيرة بتتفتح بعد ما تخلص المستوى 15 — باقي ' + Math.max(0, 15 - completedMaxLevel()) + ' مستوى.</p>';
     h += '<h4>👻 شبح أحسن جولة</h4><p>أحسن نتيجة مسجلة للشبح: <b>' + (FXS.ghostScore || 0) + '</b></p><button type="button" class="btn" id="fxGhostBtn">' + (FXS.ghostOn ? '👻 الشبح شغال — دوس تقفله' : '👻 شغّل الشبح — شوف نسخة من أحسن جولاتك بتلعب جنبك') + '</button></div>';
    } else if (section === "world") {
     var wb = FXS.worldBossDmg || 0;
@@ -3014,7 +3432,7 @@
    else if (state.runType === "versus") setMode("duo");
    else if (state.runType === "online") { state.mode = "online"; document.body.classList.remove("duo"); document.body.classList.add("online"); if (playersHud) playersHud.hidden = true; }
    else setMode("solo");
-   ac(); requestWakeLock(); 
+   FXR.ftuePending = state.runType === "level" && state.level === 1 && isNewPlayer(); if (FXR.ftuePending) FXR.bloodMoon = false; ac(); requestWakeLock(); 
    var rh0 = document.getElementById("rotateHint"); if (rh0 && rh0.classList.contains("show-portrait")) setTimeout(function () { rh0.classList.remove("show-portrait"); }, 6000);
    document.body.classList.add("in-game"); state.paused = false; state.recordedEnd = false;
    ["pauseOverlay","startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","heroesOverlay","seasonOverlay","treeOverlay","progressOverlay","draftOverlay","voteOverlay"].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
@@ -3034,7 +3452,7 @@
    weaponBtns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-weapon") === state.player.weapon); });
    if (FXR.bloodMoon) setTimeout(function () { if (state.playing) showWaveBanner("🌑 قمر دموي! الأعداء أقوى 25% بس الخبرة ×2 — والزعيم معاه صندوق ذهبي"); }, 600);
    if (findHero(FXS.hero).passive === "turret") setTimeout(function () { if (state.playing) placeTurret(state.player); }, 900);
-   (function () { var _rr = state.player.weaponRarity; if (_rr && _rr.id !== "white") setTimeout(function () { if (state.playing) showWaveBanner("سلاحك: " + _rr.name + " " + (WEAPONS[state.player.weapon] ? WEAPONS[state.player.weapon].name : "") + (_rr.perk ? " — ميزة: " + (RARITY_PERKS.filter(function (x) { return x.id === _rr.perk; })[0] || {}).name : "")); }, 1200); })();
+   (function () { var _rr = state.player.weaponRarity; if (_rr && _rr.id !== "white") setTimeout(function () { if (state.playing) showWaveBanner("سلاحك: " + _rr.name + " " + (WEAPONS[state.player.weapon] ? WEAPONS[state.player.weapon].name : "") + (_rr.perk ? " — ميزة: " + ((RARITY_PERKS.filter(function (x) { return x.id === _rr.perk; })[0] || {}).name || "ميزة خاصة") : "")); }, 1200); })();
    state.diedThisRun = false; if (state.runType !== "online") { document.body.classList.remove("online"); state.netPlayers = null; }
    state.enemies = []; state.bullets = []; state.ebullets = []; state.particles = []; state.pickups = []; state.floaters = []; state.elapsed = 0; state.betweenWaves = 2.2;
    state.levelKills = 0; state.bossSpawned = false; state.waveBossSpawned = false; state.event = null; state.teamCombo = 0; state.teamComboTimer = 0; state.coopHitsTotal = 0; state.challenge = null; state.challengeIdx = 0;
@@ -3045,19 +3463,19 @@
    if (state.runType === "level") {
    var cfg = LEVELS[state.level - 1];
    state.wave = state.level; state.spawnQueue = cfg.total; state.waveTotal = cfg.total + (cfg.boss ? 1 : 0); state.spawnTimer = 0.5;
-   showWaveBanner("🗺️ المستوى " + state.level + ": " + cfg.name); sfxWave();
+   showWaveBanner("🗺️ المستوى " + state.level + ": " + cfg.name); sfxWave(); if (FXR.ftuePending) ftueStart();
    } else {
    if (state.runType === "versus") { newChallenge(0); showWaveBanner("⚔️ الماتش بدأ — مين هيكسب؟"); }
    if (state.runType === "online") showWaveBanner("⚔️ ماتش الغرفة بدأ — مين الـ MVP؟");
    startWave(1);
    }
-   updateHUD(); draw(); state.lastTs = performance.now(); cancelAnimationFrame(state.raf); state.raf = requestAnimationFrame(loop);
+   startAmbience(); updateHUD(); draw(); state.lastTs = performance.now(); cancelAnimationFrame(state.raf); state.raf = requestAnimationFrame(loop);
    if (!state.hintsShown) {
    state.hintsShown = true;
    var hints = (DEVICE.isMobile || DEVICE.isTablet)
     ? [" حرّك بالجويستيك الشمال وصوّب باليمين", " بدّل سلاحك من زر «سلاح» على اليمين", " اتحاصرت؟ دوس القنبلة ومسح اللي حواليك"]
     : ["⌨ اتحرك بـ WASD وصوّب بالماوس ودوس للضرب", " بدّل سلاحك بمفاتيح 1–4 أو Q", " اتحاصرت؟ دوس B للقنبلة"];
-   /* hints disabled: keep the view clean — the how-to screen explains the controls */
+   if (!ftueActive()) hints.forEach(function (h, hi) { setTimeout(function () { if (state.playing && !state.paused) showHint(h); }, 600 + hi * 4200); });
    }
   }
   function startGame() { startRun(state.runType, state.level); }
@@ -3086,12 +3504,12 @@
    state.keys = {}; cancelAnimationFrame(state.raf); draw();
    var cfg = LEVELS[state.level - 1], p = state.player;
    var hpPct = Math.max(0, p.hp / p.maxHp);
-   var stars = 1 + (hpPct >= 0.45 ? 1 : 0) + ((hpPct >= 0.75 || p.score >= cfg.par) ? 1 : 0);
+   var stars = 1 + (hpPct >= 0.45 ? 1 : 0) + ((hpPct >= 0.75 || p.score >= cfg.par) ? 1 : 0); var _ftueWin = ftueActive(); if (_ftueWin) { stars = 3; FXS.ftueDone = true; FXR.ftue.active = false; }
    var firstTime = !(state.levelStars[state.level] > 0);
    if (stars > (state.levelStars[state.level] || 0)) state.levelStars[state.level] = stars;
    if (p.score > (state.levelBest[state.level] || 0)) state.levelBest[state.level] = p.score;
    if (state.level < LEVELS.length) state.unlockedLevel = Math.max(state.unlockedLevel, state.level + 1);
-   recordRun(); state.coins += stars * 40; addSeasonXP(50); saveProgress(); logEvent("level_complete", { level: state.level, score: p.score }); achCheck(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
+   recordRun(); state.coins += stars * 40 + (_ftueWin ? 100 : 0); addSeasonXP(50); saveProgress(); logEvent("level_complete", { level: state.level, score: p.score }); achCheck(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
    sfxWin();
    document.getElementById("resultTitle").textContent = state.level >= LEVELS.length ? "👑 بقيت إمبراطور الظلام!" : state.level === 10 ? " بقيت ملك الساحة!" : " خلّصت المستوى " + state.level + ": " + cfg.name;
    var st = ""; for (var i = 1; i <= 3; i++) st += i <= stars ? "★" : '<span class="off">★</span>';
@@ -3101,7 +3519,7 @@
    document.getElementById("resultTime").textContent = fmtTime(state.elapsed);
    document.getElementById("resultAcc").textContent = p.shots ? Math.min(100, Math.round(p.hits / Math.max(1, p.shots) * 100)) + "%" : "0%";
    document.getElementById("resultReward").textContent = ((firstTime && cfg.reward) ? cfg.reward : (state.level < LEVELS.length ? " اتفتح المستوى " + (state.level + 1) + ": " + LEVELS[state.level].name : "★ نجومك كلها: " + totalStars() + "/" + maxStars()) + " · +" + (stars * 40) + " نقطة مكافآت");
-   document.getElementById("nextLevelBtn").hidden = state.level >= LEVELS.length;
+   document.getElementById("nextLevelBtn").hidden = state.level >= LEVELS.length; var _nlb = document.getElementById("nextLevelBtn"); if (_nlb) { _nlb.textContent = "العب اللي بعده ▶"; _nlb.classList.toggle("btn-huge", !!_ftueWin); } if (_ftueWin) document.getElementById("resultReward").textContent += " · 🎁 صندوق البداية اتفتح: +100 عملة"; var _rng = document.getElementById("resultNextGoal"); if (_rng) _rng.textContent = nextGoalText(); state.floaters = []; var _kf = document.getElementById("killFeed"); if (_kf) _kf.innerHTML = ""; hideGhosts(); stopAmbience();
    var pb = document.getElementById("pauseBtn"); if (pb) pb.hidden = true;
    var bp = document.getElementById("bombPill"); if (bp) bp.hidden = true;
    updateObjective();
@@ -3195,7 +3613,7 @@
    hideArenaOverlays();
    if (screenId === "roomsOverlay" && typeof NET !== "undefined" && !NET.active) setRoomStatus("");
    if (screenId === "roomsOverlay") ensureLobbyChannel(); else if (screenId !== "mvpOverlay") leaveLobbyChannel();
-   var targetId = screenId || "startOverlay";
+   var targetId = screenId || "startOverlay"; stopAmbience(); if (targetId === "startOverlay") applyUnlockGates();
    MENU_SCREENS.forEach(function (id) { var el = document.getElementById(id); if (!el) return;
     if (id === targetId) { el.classList.remove("closing"); el.hidden = false; }
     else if (!el.hidden) { el.classList.add("closing"); (function (elm) { setTimeout(function () { if (elm.classList.contains("closing")) { elm.hidden = true; elm.classList.remove("closing"); } }, 180); })(el); } });
@@ -3274,7 +3692,7 @@
    if (!state.playing && endOverlay.hidden === false) return; state.playing = false; releaseWakeLock(); document.body.classList.remove("in-game"); allPlayers().forEach(function (pl) { pl.firing = false; pl.spaceFire = false; pl.touch = {}; }); state.keys = {}; cancelAnimationFrame(state.raf); fitCanvas(); draw(); sfxEnd();
    var p = state.player, p2 = state.player2;
    document.getElementById("finalScore").textContent = p.score;
-   document.getElementById("finalScore2").textContent = isDuo() ? p2.score : "—";
+   document.getElementById("finalScore2").textContent = isDuo() ? p2.score : "—"; var _fs2w = document.getElementById("finalScore2Wrap"); if (_fs2w) _fs2w.style.display = isDuo() ? "" : "none";
    document.getElementById("finalKills").textContent = isDuo() ? (p.kills + p2.kills) : p.kills;
    document.getElementById("finalWave").textContent = Math.max(1, state.wave);
    var shots = p.shots + (isDuo() ? p2.shots : 0), hits = p.hits + (isDuo() ? p2.hits : 0);
@@ -3298,7 +3716,7 @@
    FXS.seasonScore = Math.max(FXS.seasonScore || 0, p.score || 0);
    if (state.runType === "daily" && (p.score || 0) > (FXS.dailySeedBest || 0)) { FXS.dailySeedBest = p.score; FXS.dailySeedDate = daySeedStr(); logEvent("daily_seed", { score: p.score }); }
    if (state.playing === false && FXR.ghostRec && FXR.ghostRec.length > 10 && (p.score || 0) > (FXS.ghostScore || 0)) { FXS.ghostScore = p.score; FXS.ghost = FXR.ghostRec.slice(); saveProgress(); }
-   recordRun(); logEvent("game_over", { level: (state.runType === "level" ? state.level : null), wave: state.wave, score: p.score }); achCheck(); state.recordedEnd = true; document.getElementById("finalMsg").textContent = msg + " · أفضل نتيجة في الجلسة دي: " + state.bestScore + " نقطة" + (state.bestWave ? " (موجة " + state.bestWave + ")" : ""); updateObjective(); var pb3 = document.getElementById("pauseBtn"); if (pb3) pb3.hidden = true; var bpEnd = document.getElementById("bombPill"); if (bpEnd) bpEnd.hidden = true; var pov2 = document.getElementById("pauseOverlay"); if (pov2) pov2.hidden = true; state.paused = false; setTimeout(function(){ endOverlay.hidden = false; }, 450);
+   recordRun(); logEvent("game_over", { level: (state.runType === "level" ? state.level : null), wave: state.wave, score: p.score }); achCheck(); state.recordedEnd = true; document.getElementById("finalMsg").textContent = msg + " · أفضل نتيجة في الجلسة دي: " + state.bestScore + " نقطة" + (state.bestWave ? " (موجة " + state.bestWave + ")" : ""); updateObjective(); var pb3 = document.getElementById("pauseBtn"); if (pb3) pb3.hidden = true; var bpEnd = document.getElementById("bombPill"); if (bpEnd) bpEnd.hidden = true; var pov2 = document.getElementById("pauseOverlay"); if (pov2) pov2.hidden = true; state.paused = false; state.floaters = []; var _kf2 = document.getElementById("killFeed"); if (_kf2) _kf2.innerHTML = ""; hideGhosts(); stopAmbience(); var _eng = document.getElementById("endNextGoal"); if (_eng) _eng.textContent = nextGoalText(); setTimeout(function(){ endOverlay.hidden = false; }, 450);
   }
   window.addEventListener("keydown", function (e) {
    var gameKey = ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].indexOf(e.code) >= 0; if (gameKey && state.playing) e.preventDefault();
@@ -3360,7 +3778,7 @@
   })();
   window.addEventListener("blur", resetTouchControls);
   document.addEventListener("visibilitychange", function () { if (document.hidden) resetTouchControls(); });
-  function updateJoystickVisibility() { var on = DEVICE.touch || DEVICE.isMobile || DEVICE.isTablet; document.body.classList.toggle("has-joystick", !!on); if (on) document.body.classList.add("force-desktop"); }
+  function updateJoystickVisibility() { var on = DEVICE.touch || DEVICE.isMobile || DEVICE.isTablet; document.body.classList.toggle("has-joystick", !!on); document.body.classList.toggle("no-touch", !on); if (on) document.body.classList.add("force-desktop"); }
   updateJoystickVisibility();
   /* ===== Control mode: joystick vs buttons vs hybrid + pause-menu settings ===== */
   var CM_HINTS = { joystick: "الجويستيك: حرّك العصاية الشمال للحركة واليمين للتصويب اليدوي والضرب.", buttons: "الزراير: امشِ بأزرار الاتجاهات اللي على الشمال جوه الساحة (أو اللي تحتها) عشان تحدد اتجاهك، ودوس «اضرب» للإطلاق في اتجاه حركتك أو آخر اتجاه صوّبت له.", hybrid: "الاتنين: الجويستيك شغال جوه الساحة (اليمين للتصويب اليدوي) وأزرار الاتجاهات اللي تحت الساحة شغالة كمان — استخدم اللي يريحك." };
@@ -3370,7 +3788,7 @@
    document.body.classList.toggle("control-buttons", mode === "buttons");
    document.body.classList.toggle("control-hybrid", mode === "hybrid");
    document.body.classList.toggle("control-joystick", mode === "joystick");
-   var hasTouchUI = mode !== "buttons" || true;
+   var hasTouchUI = !!(DEVICE.touch || DEVICE.isMobile || DEVICE.isTablet);
    document.body.classList.toggle("has-joystick", !!hasTouchUI);
    var p1bar = document.querySelector(".move-bar.p1bar");
    if (p1bar) p1bar.style.display = (mode === "joystick") ? "none" : "flex";
@@ -3418,7 +3836,7 @@
  var pSizeEl = document.getElementById("pauseCtrlSize"); if (pSizeEl) pSizeEl.addEventListener("input", function () { applyCtrlSize(this.value); });
  var pOpEl = document.getElementById("pauseCtrlOpacity"); if (pOpEl) pOpEl.addEventListener("input", function () { applyCtrlOpacity(this.value); });
    function applyHUD(){ document.body.classList.toggle("map-hidden", !state.hudMap); document.body.classList.toggle("hud-clean", !!state.hudClean); var mt=document.getElementById("mapToggleBtn"); if(mt) mt.textContent = state.hudMap ? " خريطة" : " خريطة: مخفية"; var ht=document.getElementById("hudToggleBtn"); if(ht) ht.textContent = state.hudClean ? " إظهار الواجهة" : " إخفاء الواجهة"; try{ localStorage.setItem("firezone-hud-v1", JSON.stringify({map:state.hudMap, feed:state.hudFeed, clean:!!state.hudClean})); }catch(e){} }
-   function loadHUD(){ try{ var h=JSON.parse(localStorage.getItem("firezone-hud-v1")||"null"); if(h){ if(typeof h.map==="boolean") state.hudMap=h.map; if(typeof h.feed==="boolean") state.hudFeed=h.feed; if(typeof h.clean==="boolean") state.hudClean=h.clean; } }catch(e){} applyHUD(); }
+   function loadHUD(){ try{ var h=JSON.parse(localStorage.getItem("firezone-hud-v1")||"null"); if(h){ if(typeof h.map==="boolean") state.hudMap=h.map; if(typeof h.feed==="boolean") state.hudFeed=h.feed; if(typeof h.clean==="boolean") state.hudClean=h.clean; } else if (DEVICE.isMobile) { state.hudMap = false; } }catch(e){} applyHUD(); }
    var mapBtn = document.getElementById("mapToggleBtn"); if (mapBtn) mapBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudMap = !state.hudMap; applyHUD(); });
    var hudBtn = document.getElementById("hudToggleBtn"); if (hudBtn) hudBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudClean = !state.hudClean; applyHUD(); });
    loadHUD();
@@ -3491,7 +3909,7 @@
   document.querySelectorAll("[data-preset]").forEach(function (b) { b.addEventListener("click", function () { applyPreset(b.getAttribute("data-preset")); }); });
  var prlb = document.getElementById("pauseResetLayoutBtn"); if (prlb) prlb.addEventListener("click", function () { applyPreset("classic"); applyCtrlSize(100); applyCtrlOpacity(100); });
   window.addEventListener("resize", function () { fitCanvas(); var size = arenaSize(); allPlayers().forEach(function (p) { if (!p.x) resetPlayers(); p.x = Math.max(p.r + 4, Math.min(size.w - p.r - 4, p.x)); p.y = Math.max(p.r + 4, Math.min(size.h - p.r - 4, p.y)); }); if (!state.playing) draw(); });
-  document.getElementById("startBtn").addEventListener("click", function () { startRun("endless"); });
+  document.getElementById("startBtn").addEventListener("click", function () { if (isNewPlayer()) startRun("level", 1); else startRun("endless"); });
   var phb = document.getElementById("prerunHeroBtn"); if (phb) phb.addEventListener("click", function () { showMenu("heroesOverlay"); });
   document.getElementById("againBtn").addEventListener("click", startGame);
   document.getElementById("duoStartBtn").addEventListener("click", function () { startRun("versus"); });
@@ -3536,7 +3954,7 @@
    while (box.children.length > 3) box.removeChild(box.firstChild);
    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3000);
   }
-  function addKillFeed(p, e, pts) {
+  function addKillFeed(p, e, pts) { if ((DEVICE.isMobile || DEVICE.isTablet) && !(e.golden || e.elite || e.type === "boss")) return;
    var en = e.golden ? "🌟 العدو الذهبي" : (ENEMY_NAMES[e.type] || "عدو");
    pushFeedText("💀 " + playerLabel(p) + " قضى على " + en + " +" + pts);
    var sz = arenaSize();
@@ -3554,7 +3972,7 @@
    var title = STREAK_TITLES[p.streak];
    if (!title) return;
    var txt = title + " " + playerLabel(p) + " — " + p.streak + " قتلات ورا بعض من غير ما يتضرب";
-   if (p === state.player) { showStreakTag("🔥 " + title + " ×" + p.streak); tone(880, 0.14, "square", 0.1); setTimeout(function () { tone(1180, 0.16, "square", 0.1); }, 110); }
+   if (p === state.player) { showStreakTag("🔥 " + title + " ×" + p.streak); if (p.streak >= 12) announceStinger(false); tone(880, 0.14, "square", 0.1); setTimeout(function () { tone(1180, 0.16, "square", 0.1); }, 110); }
    pushFeedText(" " + playerLabel(p) + " " + title + " ×" + p.streak);
    netEvent({ kind: "streak", slot: p.slot || p.num, txt: txt });
    netEvent({ kind: "feed", txt: " " + playerLabel(p) + " " + title + " ×" + p.streak });
@@ -4875,7 +5293,7 @@
   function applyProgress(pr){ if(!pr) return; if(pr.fx){ for(var fk in pr.fx){ if(pr.fx[fk]!==undefined && pr.fx[fk]!==null) FXS[fk]=pr.fx[fk]; } } ["unlockedLevel","levelStars","levelBest","bestScore","bestWave","bestKills","bestComboAll","coins","skin","gunSkin","unlockedSkins","unlockedGuns","missionProgress","missionClaimed","duoWins","controlMode","aimAssist","quality","achievements","dailyLastClaim","dailyStreak"].forEach(function(k){ if(pr[k]!==undefined && pr[k]!==null) state[k]=pr[k]; }); state.unlockedLevel=Math.max(1,Math.min(LEVELS.length,state.unlockedLevel||1)); }
   function saveProgressLocal(){ try{ localStorage.setItem("firezone-save-v1", JSON.stringify({v:1, at:Date.now(), progress:collectProgress()})); }catch(e){} }
   function loadProgressLocal(){ try{ var raw=localStorage.getItem("firezone-save-v1"); if(!raw) return null; var d=JSON.parse(raw); return d.progress||null; }catch(e){ return null; } }
-  function refreshMenuStats(){ animateStat(document.getElementById("menuStars"),"★ ",totalStars(),"/"+maxStars()); animateStat(document.getElementById("menuBest"),"🏆 أفضل سكور: ",state.bestScore,""); animateStat(document.getElementById("menuLevels"),"🗺️ المستويات المفتوحة: ",state.unlockedLevel,"/"+LEVELS.length); animateStat(document.getElementById("menuCoins"),"🪙 ",state.coins,""); renderTopBar(); lbRefreshRank(); lbRefreshDailyBtn(); }
+  function refreshMenuStats(){ animateStat(document.getElementById("menuStars"),"★ ",totalStars(),"/"+maxStars()); animateStat(document.getElementById("menuBest"),"🏆 أفضل سكور: ",state.bestScore,""); applyUnlockGates(); animateStat(document.getElementById("menuCoins"),"🪙 ",state.coins,""); renderTopBar(); lbRefreshRank(); lbRefreshDailyBtn(); }
   /* ===== LB: leaderboard / achievements / ranks / daily reward ===== */
   function lbRankName(){ var s=totalStars(); if(s>=140) return "أسطوري"; if(s>=110) return "بلاتيني"; if(s>=70) return "ذهبي"; if(s>=30) return "فضي"; return "برونزي"; }
   function lbRefreshRank(){ var el=document.getElementById("lbRankTag"); if(el) el.textContent="· رتبة: "+lbRankName(); }
@@ -5113,7 +5531,7 @@
    out.fx=mergeFx(cloud.fx, local.fx, newerIsCloud);
    return out;
   }
-  function afterLogin(user){ sbUser=user; if(_oauthReturn){ _oauthReturn=false; logEvent("login"); } refreshAuthUI(); var saved=loadLocalSave(); var local=saved?saved.progress:null; var localAt=saved?(saved.at||0):0; if(sb){ sb.from("player_profiles").select("progress,updated_at").eq("id", user.id).maybeSingle().then(function(r){ if(r.error){ if(local) applyProgress(local); refreshMenuStats(); updateHUD(); return; } var cloud=r.data&&r.data.progress; var cloudAt=(r.data&&r.data.updated_at)?Date.parse(r.data.updated_at):0; if(cloud){ var merged=mergeProgress(cloud, local, cloudAt, localAt); applyProgress(merged); saveProgress(); } else if(local){ applyProgress(local); saveProgress(); } refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
+  function afterLogin(user){ window.__progressLoaded = true; sbUser=user; if(_oauthReturn){ _oauthReturn=false; logEvent("login"); } refreshAuthUI(); var saved=loadLocalSave(); var local=saved?saved.progress:null; var localAt=saved?(saved.at||0):0; if(sb){ sb.from("player_profiles").select("progress,updated_at").eq("id", user.id).maybeSingle().then(function(r){ if(r.error){ if(local) applyProgress(local); refreshMenuStats(); updateHUD(); return; } var cloud=r.data&&r.data.progress; var cloudAt=(r.data&&r.data.updated_at)?Date.parse(r.data.updated_at):0; if(cloud){ var merged=mergeProgress(cloud, local, cloudAt, localAt); applyProgress(merged); saveProgress(); } else if(local){ applyProgress(local); saveProgress(); } refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
   function bindAuth(){
    var si=document.getElementById("authSignIn"), su=document.getElementById("authSignUp"), gg=document.getElementById("authGoogle"), gu=document.getElementById("authGuest"), lo=document.getElementById("authLogout");
    if(si) si.addEventListener("click", function(){ var e=authEmailFor(false); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(e.error){ authMsg(e.error); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري الدخول…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } function trySignIn(email, isRetry){ sb.auth.signInWithPassword({email:email, password:pw}).then(function(r){ if(r.error){ if(!isRetry && r.error.message==="Invalid login credentials" && !e.isEmail && email!==legacyPlayerEmailFor(e.name)){ trySignIn(legacyPlayerEmailFor(e.name), true); return; } authMsg("الدخول فشل: " + (r.error.message==="Invalid login credentials" ? (e.isEmail?"الإيميل أو كلمة السر غلط.":"الاسم أو كلمة السر غلط.") : "جرّب تاني.")); return; } afterLogin(r.data.user); logEvent("login"); authMsg("أهلاً بيك تاني!"); showMenu(); }); } trySignIn(e.email, false); }); });
@@ -5126,7 +5544,7 @@
    document.querySelectorAll('[data-menu="auth"]').forEach(function(ab){ ab.addEventListener("click", function(){ if(!recoveryPending) showAuthMain(); loadSupabase(function(){ if(!sb) return; sb.auth.getSession().then(function(r){ if(r.data && r.data.session && r.data.session.user){ afterLogin(r.data.session.user); } }); }); }); });
   }
   bindAuth(); refreshAuthUI(); handleRecoveryLink(); loadSupabase(function(){}, true);
-  var _savedLocal=loadProgressLocal(); if(_savedLocal) applyProgress(_savedLocal);
+  var _savedLocal=loadProgressLocal(); if(_savedLocal) applyProgress(_savedLocal); window.__progressLoaded = true;
   state.player.skin = state.skin; state.player.gunSkin = state.gunSkin; applySkinToPlayer(state.player);
 applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fitCanvas(); resetPlayers(); setMode("solo"); updateHUD(); draw(); showMenu();
   /* Invite link: ?room=CODE opens the rooms screen with the code prefilled —
