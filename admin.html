@@ -36,6 +36,11 @@
  .card .val.small { font-size: 1.15rem; line-height: 1.35; }
  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 18px; box-shadow: var(--shadow); }
  section h2 { font-size: 1.1rem; margin: 0 0 10px; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 4px; }
+ .funnel-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-weight: 700; }
+ .funnel-row .fl { min-width: 190px; }
+ .funnel-bar { flex: 1; height: 18px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
+ .funnel-fill { height: 100%; background: linear-gradient(90deg, #e2481d, #ffd23e); border-radius: 999px; }
+ .funnel-row .fv { min-width: 110px; font-variant-numeric: tabular-nums; }
  .row-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
  .row-head h2 { margin: 0; }
  button { font-family: inherit; min-height: 2.5rem; cursor: pointer; border: 1px solid var(--line); background: #2a2e36; color: var(--ink); border-radius: 10px; padding: 6px 14px; font-weight: 700; }
@@ -108,6 +113,18 @@
   <div class="card"><div class="lbl">🕐 أكتر ساعة نشاط</div><div class="val small" id="stBusyHour">…</div></div>
  </div>
 
+ <section id="funnelSection">
+  <h2>🧭 قمع التحويل — من الزيارة للرجوع</h2>
+  <div id="funnelBody"><p class="empty">جاري التحميل…</p></div>
+  <p class="meta">الأرقام من آخر 3000 حدث محمّلين، وبتعدّ أجهزة/جلسات مميزة مش أحداث خام. «رجع تاني يوم» تقريبي: نفس معرّف الجهاز ظهر في يوم واليوم اللي بعده على طول — ممكن يقلّ لو اللاعب مسح بيانات المتصفح أو غيّر جهاز.</p>
+ </section>
+
+ <section id="suspiciousSection">
+  <h2>🚩 نتائج مشبوهة أو بمساعدة</h2>
+  <div id="suspiciousBody"><p class="empty">جاري التحميل…</p></div>
+  <p class="meta">تنبيه بس، مش حكم نهائي: النتائج المستحيلة بتتعلّم في اللعبة ومش بتتسجل في الدوري/المتصدرين، وجولات المساعدة بتظهر هنا للشفافية. التحقق الكامل محتاج تحقق من السيرفر (RPC) — لسه مش مفعّل.</p>
+ </section>
+
  <section id="playersSection">
   <div class="row-head">
    <h2>🏆 اللاعبون — دوس على أي لاعب لعرض كل بياناته</h2>
@@ -145,7 +162,7 @@
  var sb = null;
  try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); } catch (e) { sb = null; }
 
- var EV_AR = { visit: "دخول", signup: "تسجيل حساب", login: "دخول بحساب", level_complete: "إنهاء مستوى", game_over: "نهاية جولة", heartbeat: "بيلعب" };
+ var EV_AR = { visit: "دخول", signup: "تسجيل حساب", login: "دخول بحساب", level_complete: "إنهاء مستوى", game_over: "نهاية جولة", heartbeat: "بيلعب", play_click: "بدأ لعب", ftue_start: "بداية التعليم", ftue_complete: "خلّص التعليم", level_start: "بداية مستوى", level_fail: "وقع في مستوى", draft_pick: "اختار ترقية", share_click: "مشاركة", league_view: "شاف الدوري", clan_join: "انضم لعشيرة", skin_equip: "لبس سكن", session_end: "نهاية جلسة", score_flagged: "نتيجة متعلّمة", daily_seed: "تحدي يومي", clan_dmg: "ضرر عشيرة", clan_donate: "تبرع عشيرة", ref_complete: "دعوة اكتملت", chat_report: "بلاغ شات", world_boss: "زعيم عالمي" };
  var AUTH_AR = { guest: "ضيف", email: "إيميل", username: "يوزرنيم", google: "جوجل" };
  var DEV_AR = { mobile: "موبايل", tablet: "تابلت", computer: "كمبيوتر" };
  var DATA = { profiles: [], events: [], byUser: {}, guests: null, hasMeta: false };
@@ -268,6 +285,67 @@
     "<span><b>" + esc(nm) + "</b></span>" +
     (det.length ? "<span class=\"det\">" + det.join(" · ") + "</span>" : "") + "</li>";
   }).join("");
+ }
+
+ /* ---------- funnel + suspicious (Stage E) ---------- */
+ function eventKey(r) {
+  var m = r.meta || {};
+  return m.dev || m.session_id || r.user_id || (r.player_name ? "name:" + r.player_name : null);
+ }
+ function renderFunnel() {
+  var box = document.getElementById("funnelBody");
+  if (!box) return;
+  var visits = {}, plays = {}, level1 = {}, daysByKey = {};
+  (DATA.events || []).forEach(function (r) {
+   var key = eventKey(r);
+   if (!key) return;
+   var d = new Date(r.created_at);
+   var day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+   (daysByKey[key] || (daysByKey[key] = {}))[day] = true;
+   if (r.event === "visit") visits[key] = true;
+   if (r.event === "play_click") plays[key] = true;
+   if ((r.event === "level_complete" && r.level === 1) || r.event === "ftue_complete") level1[key] = true;
+  });
+  var returned = 0;
+  Object.keys(daysByKey).forEach(function (key) {
+   var days = Object.keys(daysByKey[key]).map(function (ds) { var p = ds.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); }).sort(function (a, b) { return a - b; });
+   for (var i = 1; i < days.length; i++) if (days[i] - days[i - 1] === 86400000) { returned++; break; }
+  });
+  var rows = [
+   ["👁️ زار اللعبة", Object.keys(visits).length],
+   ["▶️ دوس لعب", Object.keys(plays).length],
+   ["🏁 خلّص المستوى 1", Object.keys(level1).length],
+   ["🔁 رجع تاني يوم (تقريبي)", returned]
+  ];
+  var base = Math.max(1, rows[0][1]);
+  box.innerHTML = rows.map(function (r, i) {
+   var pct = Math.round(r[1] / base * 100);
+   var step = i === 0 ? "" : " · " + (rows[i - 1][1] ? Math.round(r[1] / rows[i - 1][1] * 100) : 0) + "% من اللي قبلها";
+   return '<div class="funnel-row"><span class="fl">' + r[0] + '</span><div class="funnel-bar"><div class="funnel-fill" style="width:' + Math.min(100, pct) + '%"></div></div><span class="fv">' + r[1] + " (" + pct + "%)" + step + "</span></div>";
+  }).join("");
+ }
+ function renderSuspicious() {
+  var box = document.getElementById("suspiciousBody");
+  if (!box) return;
+  var flagged = [];
+  (DATA.events || []).forEach(function (r) {
+   if (["game_over", "level_complete", "score_flagged"].indexOf(r.event) < 0) return;
+   var m = r.meta || {}, reasons = [];
+   if (r.event === "score_flagged" || m.suspicious) reasons.push("نتيجة غير منطقية (اتعلّمت في اللعبة)");
+   if (m.assist) reasons.push("جولة مساعدة — مش محسوبة في المنافسات");
+   var dur = Number(m.duration_sec) || 0;
+   if (r.score != null && dur > 0 && r.score / dur > 4000 && r.score > 20000) reasons.push("سكور/ثانية عالي (" + Math.round(r.score / dur) + ")");
+   if (r.score != null && r.wave && r.score / r.wave > 60000 && r.score > 50000) reasons.push("سكور/موجة عالي (" + Math.round(r.score / r.wave) + ")");
+   if (reasons.length) flagged.push({ r: r, reasons: reasons, dur: dur });
+  });
+  if (!flagged.length) { box.innerHTML = '<p class="empty">مفيش نتائج مشبوهة أو بمساعدة في آخر أحداث محمّلة. ✅</p>'; return; }
+  box.innerHTML = '<ul class="feed">' + flagged.slice(0, 30).map(function (f) {
+   var r = f.r;
+   return "<li><span class=\"t\">" + fmtTime(r.created_at) + "</span>" +
+    "<span class=\"ev\">" + esc(EV_AR[r.event] || r.event || "") + "</span>" +
+    "<span><b>" + esc(r.player_name || "ضيف") + "</b></span>" +
+    "<span class=\"det\">" + (r.score != null ? r.score + " نقطة" : "") + (r.level != null ? " · مستوى " + r.level : "") + (r.wave != null ? " · موجة " + r.wave : "") + (f.dur ? " · " + f.dur + " ثانية" : "") + " — " + esc(f.reasons.join("، ")) + "</span></li>";
+  }).join("") + "</ul>";
  }
 
  /* ---------- stats ---------- */
@@ -453,16 +531,16 @@
  /* ---------- loading ---------- */
  function fetchBulk(cb) {
   var sel = "user_id,player_name,event,level,wave,score,created_at,meta";
-  sb.from("game_events").select(sel).order("created_at", { ascending: false }).limit(1000).then(function (r) {
+  sb.from("game_events").select(sel).order("created_at", { ascending: false }).limit(3000).then(function (r) {
    if (r.error) {
-    sb.from("game_events").select("user_id,player_name,event,level,wave,score,created_at").order("created_at", { ascending: false }).limit(1000).then(function (r2) {
+    sb.from("game_events").select("user_id,player_name,event,level,wave,score,created_at").order("created_at", { ascending: false }).limit(3000).then(function (r2) {
      cb(r2.error ? [] : (r2.data || []), false, !!r2.error);
     }).catch(function () { cb([], false, true); });
     return;
    }
    cb(r.data || [], true, false);
   }).catch(function () {
-   sb.from("game_events").select("user_id,player_name,event,level,wave,score,created_at").order("created_at", { ascending: false }).limit(1000).then(function (r2) {
+   sb.from("game_events").select("user_id,player_name,event,level,wave,score,created_at").order("created_at", { ascending: false }).limit(3000).then(function (r2) {
     cb(r2.error ? [] : (r2.data || []), false, !!r2.error);
    }).catch(function () { cb([], false, true); });
   });
@@ -513,6 +591,8 @@
    renderPlayers();
    renderFeed(events.slice(0, 30));
    renderStats();
+   renderFunnel();
+   renderSuspicious();
    if (detailUid) renderDetail(detailUid);
   });
 
