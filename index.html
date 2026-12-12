@@ -1093,6 +1093,11 @@
   .pc-txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
   .pc-name{font-weight:900;font-size:clamp(.92rem,.88rem + .8vmin,1.08rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
   .pc-rank{font-weight:800;font-size:clamp(.72rem,.7rem + .5vmin,.84rem);color:#ffd23e}
+  .pc-sync{font-weight:800;font-size:clamp(.64rem,.62rem + .4vmin,.76rem);color:#9be7b0;white-space:nowrap}
+  .pc-sync.warn{color:#fbbf24}.pc-sync.syncing{color:#7dd3fc}
+  .sync-line{margin:10px 0 0;font-weight:800;line-height:1.7;color:#9be7b0}
+  .sync-line.warn{color:#fbbf24}.sync-line.syncing{color:#7dd3fc}
+  .sync-retry{margin-top:8px}
   .top-currencies{margin-inline-start:auto;display:flex;gap:8px;flex:none}
   .top-currencies .cur{background:rgba(0,0,0,.55);border:2px solid rgba(255,210,62,.5);color:#ffd23e;border-radius:999px;
    padding:5px clamp(12px,3vmin,18px);font-weight:900;font-size:clamp(.85rem,.82rem + .7vmin,1rem);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1784,7 +1789,7 @@
    <div class="topbar">
     <button type="button" class="profile-chip" data-menu="auth" aria-label="حسابك">
      <canvas id="topAvatar" width="96" height="96" aria-hidden="true"></canvas>
-     <span class="pc-txt"><span class="pc-name" id="topName">ضيف — سجّل دخولك</span><span class="pc-rank" id="topRank">رتبة: برونزي</span></span>
+     <span class="pc-txt"><span class="pc-name" id="topName">ضيف — سجّل دخولك</span><span class="pc-rank" id="topRank">رتبة: برونزي</span><span class="pc-sync warn" id="syncStatusTop">💾 حفظ على الجهاز</span></span>
     </button>
     <div class="top-currencies">
      <span class="cur" id="menuCoins" title="نقاط المكافآت">🪙 0</span>
@@ -1903,7 +1908,7 @@
    <div class="a11y-settings"></div>
    <button type="button" class="btn" id="pwaInstallBtn" hidden>ثبّت اللعبة على جهازك</button>
    <div class="recovery-reminder" id="recoveryReminder" hidden><h3>استرجاع كلمة السر</h3><p>حسابك باسم لاعب من غير إيميل مربوط — لو نسيت كلمة السر مش هنقدر نبعتهالك. اربط إيميل عشان تقدر تسترجع حسابك.</p><button type="button" class="btn" id="recoveryReminderBtn">اربط إيميل</button></div>
-   <div class="info-box"><h3>معلومات</h3><p id="settingsInfo">جاري التعرف على جهازك…</p><p class="privacy-link"><a href="about.html" target="_blank" rel="noopener">عن اللعبة</a> · <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p></div>
+   <div class="info-box"><h3>معلومات</h3><p class="sync-line warn" id="syncStatusSettings">💾 الحفظ على الجهاز ده بس — سجّل دخول عشان تقدّمك يتزامن بين اللاب والموبايل.</p><button type="button" class="btn sync-retry" id="syncRetrySettings" hidden>☁️ حاول المزامنة تاني</button><p id="settingsInfo">جاري التعرف على جهازك…</p><p class="privacy-link"><a href="about.html" target="_blank" rel="noopener">عن اللعبة</a> · <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></p></div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -2051,6 +2056,8 @@
      <button type="button" class="btn auth-ghost" id="authLogout" hidden>تسجيل الخروج</button>
      <p class="auth-msg" id="authMsg"></p>
      <p class="auth-user" id="authUser" hidden></p>
+     <p class="sync-line warn" id="syncStatusAuth">💾 الحفظ على الجهاز ده بس — سجّل دخول عشان تقدّمك يتزامن بين اللاب والموبايل.</p>
+     <button type="button" class="btn sync-retry" id="syncRetryAuth" hidden>☁️ حاول المزامنة تاني</button>
      <div id="linkEmailBox" hidden>
       <label class="auth-field"><span>اربط إيميل لاسترجاع حسابك</span><input id="linkEmail" type="email" placeholder="name@email.com" autocomplete="email" /></label>
       <p class="auth-hint">هنبعت رسالة تأكيد على الإيميل ده — دوس على الرابط فيها عشان الربط يتأكد، وبعدها تقدر تسترجع كلمة السر بالإيميل ده لو نسيتها.</p>
@@ -2428,7 +2435,7 @@
   function mapLoad() { try { var v = localStorage.getItem(MAP_STORE_KEY); if (v && MAPS[v]) mapCurrent = v; } catch (e) {} }
   function mapSave() { try { localStorage.setItem(MAP_STORE_KEY, mapCurrent); } catch (e) {} }
   function mapApply() { var m = MAPS[mapCurrent] || MAPS.classic; if (arena) { arena.style.setProperty("--arena-bg", m.bg); arena.style.setProperty("--arena-grid", m.grid); } }
-  function mapSelect(key) { if (!MAPS[key]) return; mapCurrent = key; mapSave(); mapApply(); ["mapList", "mapListMain"].forEach(function (lid) { var list = document.getElementById(lid); if (!list) return; var btns = list.querySelectorAll(".map-btn"); for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-map") === key); }); ["mapNote", "mapNoteMain"].forEach(function (nid) { var note = document.getElementById(nid); if (note) note.textContent = "الساحة الحالية: " + MAPS[key].name + " — " + MAPS[key].desc; }); }
+  function mapSelect(key) { if (!MAPS[key]) return; mapCurrent = key; mapSave(); mapApply(); if (typeof SYNC !== "undefined" && SYNC && !SYNC.applying && typeof markSyncField === "function") { markSyncField("settings"); saveProgressSoon(300); } ["mapList", "mapListMain"].forEach(function (lid) { var list = document.getElementById(lid); if (!list) return; var btns = list.querySelectorAll(".map-btn"); for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].getAttribute("data-map") === key); }); ["mapNote", "mapNoteMain"].forEach(function (nid) { var note = document.getElementById(nid); if (note) note.textContent = "الساحة الحالية: " + MAPS[key].name + " — " + MAPS[key].desc; }); }
   function mapBuildPickerInto(listId, noteId) { var list = document.getElementById(listId); if (!list) return; list.innerHTML = ""; Object.keys(MAPS).forEach(function (key) { var m = MAPS[key]; var b = document.createElement("button"); b.type = "button"; b.className = "map-btn" + (key === mapCurrent ? " on" : ""); b.setAttribute("data-map", key); b.innerHTML = '<span class="map-name">' + m.name + '</span><span class="map-desc">' + m.desc + '</span>'; b.addEventListener("click", function () { mapSelect(key); }); list.appendChild(b); }); var note = document.getElementById(noteId); if (note) note.textContent = "الساحة الحالية: " + MAPS[mapCurrent].name + " — " + MAPS[mapCurrent].desc; }
   function mapBuildPicker() { mapBuildPickerInto("mapList", "mapNote"); mapBuildPickerInto("mapListMain", "mapNoteMain"); }
   function mapDrawObstacles(size) {
@@ -2758,6 +2765,7 @@
   function seasonRewardForTier(t) { if (t % 10 === 0) return { type: "title", label: "لقب الموسم — المستوى " + t }; if (t % 5 === 0) return { type: "coins", label: "+400 نقطة", amount: 400 }; return { type: "coins", label: "+150 نقطة", amount: 150 }; }
   function addSeasonXP(amt) {
    if (!amt) return;
+   var _tierBefore = FXS.seasonTier || 0;
    var sid = seasonId();
    if (FXS.seasonId !== sid) { FXS.seasonId = sid; FXS.seasonXP = 0; FXS.seasonTier = 0; }
    FXS.seasonXP += Math.round(amt * eventMul("seasonMul") * (seasonWeek() >= 4 ? 1.5 : 1) * (1 + (FXS.prestige || 0) * 0.05) * (1 + (FXS.mvpBonus || 0))); /* event (weekend x2) + final-week catch-up x1.5 */
@@ -2769,7 +2777,7 @@
     showWaveBanner("🎫 الموسم: وصلت المستوى " + FXS.seasonTier + " — " + rw.label);
     sfxWin();
    }
-   FXS.mvpBonus = 0; saveProgress();
+   FXS.mvpBonus = 0; if ((FXS.seasonTier || 0) > _tierBefore) { markSyncField("season"); saveProgressNow(); } else saveProgressSoon(500);
   }
   function codexAdd(type, n) { if (!FXS.codex) FXS.codex = {}; FXS.codex[type] = (FXS.codex[type] || 0) + (n || 1); if (FXS.codex[type] === 10) { state.coins += 100; showWaveBanner("📖 الموسوعة: أكملت صفحة " + (ENEMY_NAMES[type] || type) + " — +100 نقطة!"); } }
   function weaponXPAdd(w, n) { if (!FXS.weaponXP) FXS.weaponXP = {}; FXS.weaponXP[w] = (FXS.weaponXP[w] || 0) + (n || 1); var lvl = Math.floor(FXS.weaponXP[w] / 50); if (lvl >= 10 && !(FXS.weaponMastery || {})[w + "_gold"]) { FXS.weaponMastery = FXS.weaponMastery || {}; FXS.weaponMastery[w + "_gold"] = true; showWaveBanner("🏅 إتقان " + (WEAPONS[w] ? WEAPONS[w].name : w) + ": المستوى 10 — السكن الذهبي اتفتح!"); } if (lvl >= 25 && !FXS.weaponMastery[w + "_master"]) { FXS.weaponMastery[w + "_master"] = true; showWaveBanner("👑 إتقان " + (WEAPONS[w] ? WEAPONS[w].name : w) + ": المستوى 25 — ميزة الماستر اتفتحت!"); } }
@@ -2825,9 +2833,9 @@
   function sfxBomb() { noiseBurst(0.35, 0.5, 500); tone(90, 0.35, "sawtooth", 0.18, 40); }
   ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { ac(); }, { once: true, passive: true }); });
   document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("button")) sfxClick(); });
-  document.getElementById("soundBtn").addEventListener("click", function () { soundOn = !soundOn; try { localStorage.setItem("firezone-sound-v1", soundOn ? "on" : "off"); } catch (e) {} this.textContent = soundOn ? " الصوت: شغال" : " الصوت: مقفول"; this.setAttribute("aria-pressed", soundOn ? "true" : "false"); if (soundOn) ac(); });
+  document.getElementById("soundBtn").addEventListener("click", function () { soundOn = !soundOn; try { localStorage.setItem("firezone-sound-v1", soundOn ? "on" : "off"); } catch (e) {} this.textContent = soundOn ? " الصوت: شغال" : " الصوت: مقفول"; this.setAttribute("aria-pressed", soundOn ? "true" : "false"); if (soundOn) ac(); markSyncField("settings"); saveProgressNow(); });
   (function () { var b = document.getElementById("soundBtn"); if (b) { b.textContent = soundOn ? " الصوت: شغال" : " الصوت: مقفول"; b.setAttribute("aria-pressed", soundOn ? "true" : "false"); } })();
-  document.getElementById("diffGroup").addEventListener("click", function (e) { var btn = e.target.closest("button[data-diff]"); if (!btn) return; var btns = this.querySelectorAll("button"); for (var i = 0; i < btns.length; i++) btns[i].classList.remove("on"); btn.classList.add("on"); diffName = btn.getAttribute("data-diff"); diff = DIFFS[diffName]; });
+  document.getElementById("diffGroup").addEventListener("click", function (e) { var btn = e.target.closest("button[data-diff]"); if (!btn) return; var btns = this.querySelectorAll("button"); for (var i = 0; i < btns.length; i++) btns[i].classList.remove("on"); btn.classList.add("on"); diffName = btn.getAttribute("data-diff"); diff = DIFFS[diffName]; markSyncField("settings"); saveProgressNow(); });
 
   /* Mode */
   function setMode(m) {
@@ -3058,7 +3066,7 @@
    var allDone = WEEKLY_QUESTS.every(function (q) { return FXS.weeklyClaimed[wk + "_" + q.id]; });
    if (allDone && !(FXS.weeklyChainDone || {})[wk]) { FXS.weeklyChainDone = FXS.weeklyChainDone || {}; FXS.weeklyChainDone[wk] = true; state.coins += 500; got += 500; }
    if (systemUnlocked("daily") && !dailyClaimedToday()) { dailyClaim(); }
-   if (got > 0) { saveProgress(); menuToast("🎁 استلمت الكل: +" + got + " نقطة"); sfxWin(); }
+   if (got > 0) { saveProgressNow(); menuToast("🎁 استلمت الكل: +" + got + " نقطة"); sfxWin(); }
    refreshMenuStats(); refreshRedDots();
    if (typeof renderMissions === "function") renderMissions();
   }
@@ -3096,7 +3104,7 @@
     if (!FXS.seenUnlocks) {
      FXS.seenUnlocks = {};
      for (var k2 in all) if (done >= all[k2].lvl) FXS.seenUnlocks[k2] = true;
-     saveProgress();
+     saveProgressSoon(500);
     } else {
      var changed = false;
      for (var k3 in all) {
@@ -3106,7 +3114,7 @@
        sfxWin(); buzzPat("medium");
       }
      }
-     if (changed) saveProgress();
+     if (changed) saveProgressSoon(500);
     }
    }
    refreshRedDots();
@@ -3231,14 +3239,14 @@
    document.querySelectorAll(".audio-slider").forEach(function (inp) {
     inp.addEventListener("input", function () {
      AUDIO_VOL[inp.getAttribute("data-bus")] = Math.max(0, Math.min(1, inp.value / 100));
-     saveAudioVol(); ac(); applyAudioVol(); syncAudioUI();
+     saveAudioVol(); ac(); applyAudioVol(); syncAudioUI(); markSyncField("settings"); saveProgressSoon(350);
     });
    });
    document.querySelectorAll(".vignette-toggle").forEach(function (b) {
     b.addEventListener("click", function () {
      LOWHP_VIGNETTE = !LOWHP_VIGNETTE;
      try { localStorage.setItem("firezone-lowhp-v1", LOWHP_VIGNETTE ? "on" : "off"); } catch (e) {}
-     syncAudioUI(); updateHUD();
+     syncAudioUI(); updateHUD(); markSyncField("settings"); saveProgressNow();
     });
    });
    var tt = document.getElementById("touchTurretBtn");
@@ -3308,6 +3316,8 @@
    if (typeof isNetGuest === "function" && isNetGuest()) { showWaveBanner("⏸ الإيقاف في الغرف عند المضيف بس"); return; }
    if(typeof resetTouchControls==="function"){ try{ resetTouchControls(); }catch(e){} }
    state.paused = (typeof force==="boolean")?force:!state.paused;
+   if (state.paused && typeof applyPendingSyncSettings === "function") applyPendingSyncSettings();
+   if (state.paused && typeof syncOnMenuReturn === "function") syncOnMenuReturn();
    syncPauseOverlay();
    requestWakeLock();
    if(!state.paused){ state.lastTs=performance.now(); }
@@ -4737,7 +4747,7 @@
     break;
    }
    var rewards = [50, 100, 150, 200, 250, 300, 500]; var rw = Math.round(rewards[Math.min(streak, 7) - 1] * eventMul("coinMul"));
-   FXS.loginCal[today] = true; state.coins += rw; saveProgress();
+   FXS.loginCal[today] = true; state.coins += rw; markSyncField("daily"); saveProgressNow();
    if (shieldNote) setTimeout(function () { menuToast(shieldNote); }, 600);
    return rw;
   }
@@ -4788,15 +4798,15 @@
   }
   function bindFxBody(body) {
    body.querySelectorAll(".fx-play").forEach(function (b) { b.addEventListener("click", function () { startMode(b.getAttribute("data-mode")); }); });
-   body.querySelectorAll(".fx-tree").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-node"); var cost = parseInt(b.getAttribute("data-cost"), 10); var lv = (FXS.skillTree[id] || 0); var node = SKILL_TREE.filter(function (x) { return x.id === id; })[0]; if (!node || lv >= node.max) return; if (state.coins < cost) { sfxError(); showWaveBanner("ناقصك نقاط — العب وكسب نقاط من المهام"); return; } state.coins -= cost; FXS.skillTree[id] = lv + 1; saveProgress(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
-   body.querySelectorAll(".fx-hero").forEach(function (b) { b.addEventListener("click", function () { FXS.hero = b.getAttribute("data-hero"); saveProgress(); renderFxSection(FX_SECTION); }); });
-   body.querySelectorAll(".fx-hero-buy").forEach(function (b) { b.addEventListener("click", function () { var hb = findHero(b.getAttribute("data-hero")); var cost = parseInt(b.getAttribute("data-cost"), 10) || 0; var stars = parseInt(b.getAttribute("data-stars"), 10) || 0; if (stars && totalStars() < stars) { sfxError(); return; } if (cost && state.coins < cost) { sfxError(); return; } state.coins -= cost; FXS.unlockedHeroes[hb.id] = true; FXS.hero = hb.id; saveProgress(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
-   body.querySelectorAll(".fx-title").forEach(function (b) { b.addEventListener("click", function () { FXS.title = b.getAttribute("data-title"); saveProgress(); renderFxSection(FX_SECTION); }); });
-   body.querySelectorAll(".fx-wq-claim").forEach(function (b) { b.addEventListener("click", function () { var qid = b.getAttribute("data-q"); var wk = weekNumber(); FXS.weeklyClaimed = FXS.weeklyClaimed || {}; if (FXS.weeklyClaimed[wk + "_" + qid]) return; FXS.weeklyClaimed[wk + "_" + qid] = true; state.coins += 200; var allDone = WEEKLY_QUESTS.every(function (q) { return FXS.weeklyClaimed[wk + "_" + q.id]; }); if (allDone && !(FXS.weeklyChainDone || {})[wk]) { FXS.weeklyChainDone = FXS.weeklyChainDone || {}; FXS.weeklyChainDone[wk] = true; state.coins += 500; showWaveBanner("🏆 سلسلة الأسبوع كاملة! +500 نقطة بونص"); } saveProgress(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
-   var rb3 = body.querySelector("#fxRespecBtn"); if (rb3) rb3.addEventListener("click", function () { var spent = SKILL_TREE.reduce(function (a, n) { var lv = (FXS.skillTree || {})[n.id] || 0, t = 0; for (var i = 0; i < lv; i++) t += n.cost * (i + 1); return a + t; }, 0); FXS.skillTree = {}; state.coins += spent; saveProgress(); showWaveBanner("↩️ اتعاد توزيع الشجرة — رجعلك " + spent + " نقطة"); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); refreshMenuStats(); });
-   var pb2 = body.querySelector("#fxPrestigeBtn"); if (pb2) pb2.addEventListener("click", function () { FXS.prestige = (FXS.prestige || 0) + 1; FXS.seasonXP = 0; FXS.seasonTier = 0; saveProgress(); showWaveBanner("🔄 برستيج " + FXS.prestige + "! +5% خبرة موسم دايماً"); renderFxSection(FX_SECTION); });
-   var cb = body.querySelector("#fxClanBtn"); if (cb) cb.addEventListener("click", function () { var inp = body.querySelector("#fxClanName"); var nm = inp ? inp.value.trim().slice(0, 20) : ""; if (nm.length < 3) { sfxError(); return; } FXS.clan = { name: nm, tag: nm.slice(0, 3).toUpperCase() }; FXS.clanGoal = 0; saveProgress(); renderFxSection(FX_SECTION); });
-   var gb = body.querySelector("#fxGhostBtn"); if (gb) gb.addEventListener("click", function () { FXS.ghostOn = !FXS.ghostOn; saveProgress(); renderFxSection(FX_SECTION); });
+   body.querySelectorAll(".fx-tree").forEach(function (b) { b.addEventListener("click", function () { var id = b.getAttribute("data-node"); var cost = parseInt(b.getAttribute("data-cost"), 10); var lv = (FXS.skillTree[id] || 0); var node = SKILL_TREE.filter(function (x) { return x.id === id; })[0]; if (!node || lv >= node.max) return; if (state.coins < cost) { sfxError(); showWaveBanner("ناقصك نقاط — العب وكسب نقاط من المهام"); return; } state.coins -= cost; FXS.skillTree[id] = lv + 1; markSyncField("skillTree"); saveProgressNow(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-hero").forEach(function (b) { b.addEventListener("click", function () { FXS.hero = b.getAttribute("data-hero"); markSyncField("hero"); saveProgressNow(); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-hero-buy").forEach(function (b) { b.addEventListener("click", function () { var hb = findHero(b.getAttribute("data-hero")); var cost = parseInt(b.getAttribute("data-cost"), 10) || 0; var stars = parseInt(b.getAttribute("data-stars"), 10) || 0; if (stars && totalStars() < stars) { sfxError(); return; } if (cost && state.coins < cost) { sfxError(); return; } state.coins -= cost; FXS.unlockedHeroes[hb.id] = true; FXS.hero = hb.id; markSyncField("hero"); saveProgressNow(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-title").forEach(function (b) { b.addEventListener("click", function () { FXS.title = b.getAttribute("data-title"); markSyncField("hero"); saveProgressNow(); renderFxSection(FX_SECTION); }); });
+   body.querySelectorAll(".fx-wq-claim").forEach(function (b) { b.addEventListener("click", function () { var qid = b.getAttribute("data-q"); var wk = weekNumber(); FXS.weeklyClaimed = FXS.weeklyClaimed || {}; if (FXS.weeklyClaimed[wk + "_" + qid]) return; FXS.weeklyClaimed[wk + "_" + qid] = true; state.coins += 200; var allDone = WEEKLY_QUESTS.every(function (q) { return FXS.weeklyClaimed[wk + "_" + q.id]; }); if (allDone && !(FXS.weeklyChainDone || {})[wk]) { FXS.weeklyChainDone = FXS.weeklyChainDone || {}; FXS.weeklyChainDone[wk] = true; state.coins += 500; showWaveBanner("🏆 سلسلة الأسبوع كاملة! +500 نقطة بونص"); } saveProgressNow(); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); }); });
+   var rb3 = body.querySelector("#fxRespecBtn"); if (rb3) rb3.addEventListener("click", function () { var spent = SKILL_TREE.reduce(function (a, n) { var lv = (FXS.skillTree || {})[n.id] || 0, t = 0; for (var i = 0; i < lv; i++) t += n.cost * (i + 1); return a + t; }, 0); FXS.skillTree = {}; state.coins += spent; markSyncField("skillTree"); saveProgressNow(); showWaveBanner("↩️ اتعاد توزيع الشجرة — رجعلك " + spent + " نقطة"); tone(880, 0.12, "sine", 0.12); renderFxSection(FX_SECTION); refreshMenuStats(); });
+   var pb2 = body.querySelector("#fxPrestigeBtn"); if (pb2) pb2.addEventListener("click", function () { FXS.prestige = (FXS.prestige || 0) + 1; FXS.seasonXP = 0; FXS.seasonTier = 0; markSyncField("season"); saveProgressNow(); showWaveBanner("🔄 برستيج " + FXS.prestige + "! +5% خبرة موسم دايماً"); renderFxSection(FX_SECTION); });
+   var cb = body.querySelector("#fxClanBtn"); if (cb) cb.addEventListener("click", function () { var inp = body.querySelector("#fxClanName"); var nm = inp ? inp.value.trim().slice(0, 20) : ""; if (nm.length < 3) { sfxError(); return; } FXS.clan = { name: nm, tag: nm.slice(0, 3).toUpperCase() }; FXS.clanGoal = 0; markSyncField("clan"); saveProgressNow(); renderFxSection(FX_SECTION); });
+   var gb = body.querySelector("#fxGhostBtn"); if (gb) gb.addEventListener("click", function () { FXS.ghostOn = !FXS.ghostOn; markSyncField("social"); saveProgressNow(); renderFxSection(FX_SECTION); });
   }
   function renderFxSection(screenId) {
    FX_SECTION = screenId;
@@ -4829,6 +4839,7 @@
   }
 
   function startRun(runType, levelNum) {
+   if (typeof syncOnMenuReturn === "function") syncOnMenuReturn();
    autoFsOnPlay();
    if (runType) state.runType = runType;
    fxResetRun();
@@ -4917,7 +4928,7 @@
    if (_val.ok && k > state.bestKills) state.bestKills = k;
    var bc = Math.max(p.bestCombo, isDuo() ? p2.bestCombo : 0);
    if (_val.ok && bc > state.bestComboAll) state.bestComboAll = bc;
-   saveProgress();
+   saveProgressSoon(500);
   }
   function spawnConfetti(id) {
    var box = document.getElementById(id); if (!box) return; box.innerHTML = "";
@@ -4937,7 +4948,7 @@
    var _cval = finalizeRunValidation(p.score);
    if (_cval.ok && p.score > (state.levelBest[state.level] || 0)) state.levelBest[state.level] = p.score;
    if (state.level < LEVELS.length) state.unlockedLevel = Math.max(state.unlockedLevel, state.level + 1);
-   ddaResetLevel(); recordRun(); state.coins += stars * 40 + (_ftueWin ? 100 : 0); addSeasonXP(50); saveProgress(); logEvent("level_complete", runEventMeta(p.score)); if (_ftueWin) logEvent("ftue_complete", runEventMeta(p.score)); socialOnRunEnd(p.score); socialOnLevelComplete(state.level); achCheck(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
+   ddaResetLevel(); recordRun(); state.coins += stars * 40 + (_ftueWin ? 100 : 0); addSeasonXP(50); saveProgressNow(); logEvent("level_complete", runEventMeta(p.score)); if (_ftueWin) logEvent("ftue_complete", runEventMeta(p.score)); socialOnRunEnd(p.score); socialOnLevelComplete(state.level); achCheck(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
    sfxWin();
    document.getElementById("resultTitle").textContent = state.level >= LEVELS.length ? "👑 بقيت إمبراطور الظلام!" : state.level === 10 ? " بقيت ملك الساحة!" : " خلّصت المستوى " + state.level + ": " + cfg.name;
    var st = ""; for (var i = 1; i <= 3; i++) st += i <= stars ? "★" : '<span class="off">★</span>';
@@ -5037,6 +5048,8 @@
   /* Menu navigation */
   var MENU_SCREENS = ["startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","endOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","authOverlay","lbOverlay","achOverlay","dailyOverlay","heroesOverlay","seasonOverlay","treeOverlay","progressOverlay","socialOverlay"];
   function showMenu(screenId) {
+   if (typeof applyPendingSyncSettings === "function") applyPendingSyncSettings();
+   if (typeof syncOnMenuReturn === "function") syncOnMenuReturn();
    if (typeof pwaMaybeShowInstall === "function") pwaMaybeShowInstall();
    if (typeof NET !== "undefined" && NET.active && screenId !== "roomsOverlay" && screenId !== "mvpOverlay") leaveRoom(true);
    state.playing = false; state.paused = false; releaseWakeLock();
@@ -5235,7 +5248,7 @@
    if (!silent) tone(880, 0.08, "square", 0.06);
    setTimeout(fitCanvas, 60);
   }
-  var cmSeg = document.getElementById("controlModeSeg"); if (cmSeg) cmSeg.addEventListener("click", function (e) { var b = e.target.closest("button[data-cmode]"); if (b) applyControlMode(b.getAttribute("data-cmode")); });
+  var cmSeg = document.getElementById("controlModeSeg"); if (cmSeg) cmSeg.addEventListener("click", function (e) { var b = e.target.closest("button[data-cmode]"); if (b) { applyControlMode(b.getAttribute("data-cmode")); markSyncField("settings"); saveProgressNow(); } });
   /* In-arena D-pad binding (buttons mode) */
   (function () {
    var pad = document.getElementById("dpadArena"); if (!pad) return;
@@ -5271,16 +5284,16 @@
     sliders are gone): these functions own the resizing directly. */
  function applyCtrlSize(v) { v = parseInt(v, 10) || 100; var pv = document.getElementById("pauseCtrlSizeVal"); if (pv) pv.textContent = v + "%"; document.documentElement.style.setProperty("--cs", v / 100); var pr2 = document.getElementById("pauseCtrlSize"); if (pr2 && pr2.value != v) pr2.value = v; }
  function applyCtrlOpacity(v) { v = parseInt(v, 10) || 100; var pv2 = document.getElementById("pauseCtrlOpVal"); if (pv2) pv2.textContent = v + "%"; var mc2 = document.getElementById("mobileControls"); if (mc2) mc2.style.opacity = v / 100; var pr3 = document.getElementById("pauseCtrlOpacity"); if (pr3 && pr3.value != v) pr3.value = v; }
- var pSizeEl = document.getElementById("pauseCtrlSize"); if (pSizeEl) pSizeEl.addEventListener("input", function () { applyCtrlSize(this.value); });
- var pOpEl = document.getElementById("pauseCtrlOpacity"); if (pOpEl) pOpEl.addEventListener("input", function () { applyCtrlOpacity(this.value); });
+ var pSizeEl = document.getElementById("pauseCtrlSize"); if (pSizeEl) pSizeEl.addEventListener("input", function () { applyCtrlSize(this.value); markSyncField("settings"); saveProgressSoon(350); });
+ var pOpEl = document.getElementById("pauseCtrlOpacity"); if (pOpEl) pOpEl.addEventListener("input", function () { applyCtrlOpacity(this.value); markSyncField("settings"); saveProgressSoon(350); });
    function applyHUD(){ document.body.classList.toggle("map-hidden", !state.hudMap); document.body.classList.toggle("hud-clean", !!state.hudClean); var mt=document.getElementById("mapToggleBtn"); if(mt) mt.textContent = state.hudMap ? " خريطة" : " خريطة: مخفية"; var ht=document.getElementById("hudToggleBtn"); if(ht) ht.textContent = state.hudClean ? " إظهار الواجهة" : " إخفاء الواجهة"; try{ localStorage.setItem("firezone-hud-v1", JSON.stringify({map:state.hudMap, feed:state.hudFeed, clean:!!state.hudClean})); }catch(e){} }
    function loadHUD(){ try{ var h=JSON.parse(localStorage.getItem("firezone-hud-v1")||"null"); if(h){ if(typeof h.map==="boolean") state.hudMap=h.map; if(typeof h.feed==="boolean") state.hudFeed=h.feed; if(typeof h.clean==="boolean") state.hudClean=h.clean; } else if (DEVICE.isMobile) { state.hudMap = false; } }catch(e){} applyHUD(); }
-   var mapBtn = document.getElementById("mapToggleBtn"); if (mapBtn) mapBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudMap = !state.hudMap; applyHUD(); });
-   var hudBtn = document.getElementById("hudToggleBtn"); if (hudBtn) hudBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudClean = !state.hudClean; applyHUD(); });
+   var mapBtn = document.getElementById("mapToggleBtn"); if (mapBtn) mapBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudMap = !state.hudMap; applyHUD(); markSyncField("settings"); saveProgressNow(); });
+   var hudBtn = document.getElementById("hudToggleBtn"); if (hudBtn) hudBtn.addEventListener("click", function (e) { e.stopPropagation(); state.hudClean = !state.hudClean; applyHUD(); markSyncField("settings"); saveProgressNow(); });
    loadHUD();
    var vibB = document.getElementById("pauseVibBtn");
    function syncVib() { if (vibB) { vibB.classList.toggle("on", state.vibrate); vibB.textContent = state.vibrate ? " الاهتزاز: شغال" : " الاهتزاز: مقفول"; } }
-   if (vibB) vibB.addEventListener("click", function () { state.vibrate = !state.vibrate; syncVib(); }); syncVib();
+   if (vibB) vibB.addEventListener("click", function () { state.vibrate = !state.vibrate; syncVib(); markSyncField("settings"); saveProgressNow(); }); syncVib();
    var sndB = document.getElementById("pauseSoundBtn");
    function syncSnd() { if (sndB) { sndB.classList.toggle("on", soundOn); sndB.textContent = soundOn ? " الصوت: شغال" : " الصوت: مقفول"; } }
    if (sndB) sndB.addEventListener("click", function () { var sb = document.getElementById("soundBtn"); if (sb) sb.click(); syncSnd(); }); syncSnd();
@@ -5288,8 +5301,8 @@
    function syncQ() { if (qB) { qB.classList.toggle("on", state.quality !== "low"); qB.textContent = state.quality === "low" ? " الرسوم: خفيفة (أسرع)" : " الرسوم: عالية"; } }
    var ob = document.getElementById("pauseOrientBtn");
    function syncOrient() { document.body.classList.toggle("orient-any", state.orientLock === "any"); if (ob) { ob.classList.toggle("on", state.orientLock !== "any"); ob.textContent = state.orientLock === "any" ? " اتجاه اللعب: أي اتجاه" : " اتجاه اللعب: بالعرض"; } }
-   if (ob) ob.addEventListener("click", function () { state.orientLock = state.orientLock === "any" ? "landscape" : "any"; syncOrient(); }); syncOrient();
-   if (qB) qB.addEventListener("click", function () { state.quality = state.quality === "low" ? "high" : "low"; perfResetTier(); fitCanvas(); syncQ(); saveProgress(); }); syncQ();
+   if (ob) ob.addEventListener("click", function () { state.orientLock = state.orientLock === "any" ? "landscape" : "any"; syncOrient(); markSyncField("settings"); saveProgressNow(); }); syncOrient();
+   if (qB) qB.addEventListener("click", function () { state.quality = state.quality === "low" ? "high" : "low"; perfResetTier(); fitCanvas(); syncQ(); markSyncField("settings"); saveProgressNow(); }); syncQ();
   })();
   /* True fullscreen like native games: auto-engage on Play (touch), manual
      toggles in top bar / pause / arena / rotate gate, session respect if the
@@ -5415,11 +5428,11 @@
    var md = document.getElementById("msDiff"); if (md) md.addEventListener("click", function () {
    diffName = order[(order.indexOf(diffName) + 1) % 3]; diff = DIFFS[diffName];
    document.querySelectorAll("#diffGroup button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-diff") === diffName); });
-   syncMenuSettings();
+   syncMenuSettings(); markSyncField("settings"); saveProgressNow();
    });
    var mc = document.getElementById("msControl"); if (mc) mc.addEventListener("click", function () {
    var modes = ["joystick", "buttons", "hybrid"];
-   applyControlMode(modes[(modes.indexOf(state.controlMode) + 1) % 3], true); syncMenuSettings();
+   applyControlMode(modes[(modes.indexOf(state.controlMode) + 1) % 3], true); syncMenuSettings(); markSyncField("settings"); saveProgressNow();
    });
    var mso = document.getElementById("msSound"); if (mso) mso.addEventListener("click", function () { document.getElementById("soundBtn").click(); syncMenuSettings(); });
    var mcu = document.getElementById("msCustomize"); if (mcu) mcu.addEventListener("click", function () {
@@ -5503,7 +5516,7 @@
    state.missionProgress[mk] = cur;
    if (cur >= m.target) {
     var rw = Math.round(m.reward * eventMul("coinMul"));
-    state.missionClaimed[mk] = true; state.coins += rw; saveProgress();
+    state.missionClaimed[mk] = true; state.coins += rw; saveProgressNow();
     pushFeedText(" مهمة " + m.title + " خلصت — +" + rw);
     tone(990, 0.14, "sine", 0.14); setTimeout(function () { tone(1320, 0.18, "sine", 0.13); }, 120);
     var mc = document.getElementById("menuCoins"); if (mc) mc.textContent = "🪙 " + state.coins;
@@ -5585,7 +5598,7 @@
    var fresh = [];
    SKINS.forEach(function (it) { if (!state.unlockedSkins[it.id] && it.cond.t !== "coins" && skinCondState(it).met) { state.unlockedSkins[it.id] = true; fresh.push(it.name); } });
    GUN_SKINS.forEach(function (it) { if (!state.unlockedGuns[it.id] && it.cond.t !== "coins" && skinCondState(it).met) { state.unlockedGuns[it.id] = true; fresh.push("سلاح " + it.name); } });
-   if (fresh.length) saveProgress();
+   if (fresh.length) saveProgressNow();
    return fresh;
   }
   /* ---- Distinctive skin rendering (used in-game, on cards, and on the preview stage) ---- */
@@ -5741,7 +5754,7 @@
    sfxWin(); buzz(40);
    logEvent("skin_equip", { skin: it.id, kind: skinTab });
    if (NET.active) sendProfile();
-   saveProgress(); draw(); renderSkins();
+   markSyncField("equipped"); saveProgressNow(); draw(); renderSkins();
   }
   function skinCelebBurst() { for (var i = 0; i < 70; i++) skinCeleb.push({ x: 0.5, y: 0.42, vx: rand(-0.45, 0.45), vy: rand(-0.75, -0.15), t: 0, life: rand(0.7, 1.3), color: ["#ffd23e", "#ff6b1a", "#fff", "#ff8a3d"][i % 4], r: rand(2, 4.5) }); }
   function startSkinStage() {
@@ -6831,9 +6844,142 @@
    inp.classList.toggle("err",!v.ok);
    return v.ok?null:v.err;
   }
-  function collectProgress(){ return {unlockedLevel:state.unlockedLevel, levelStars:state.levelStars, levelBest:state.levelBest, bestScore:state.bestScore, bestWave:state.bestWave, bestKills:state.bestKills, bestComboAll:state.bestComboAll, coins:state.coins, skin:state.skin, gunSkin:state.gunSkin, unlockedSkins:state.unlockedSkins, unlockedGuns:state.unlockedGuns, missionProgress:state.missionProgress, missionClaimed:state.missionClaimed, duoWins:state.duoWins, controlMode:state.controlMode, aimAssist:state.aimAssist, quality:state.quality, achievements:state.achievements, dailyLastClaim:state.dailyLastClaim, dailyStreak:state.dailyStreak, fx:FXS}; }
-  function applyProgress(pr){ if(!pr) return; if(pr.fx){ for(var fk in pr.fx){ if(pr.fx[fk]!==undefined && pr.fx[fk]!==null) FXS[fk]=pr.fx[fk]; } } ["unlockedLevel","levelStars","levelBest","bestScore","bestWave","bestKills","bestComboAll","coins","skin","gunSkin","unlockedSkins","unlockedGuns","missionProgress","missionClaimed","duoWins","controlMode","aimAssist","quality","achievements","dailyLastClaim","dailyStreak"].forEach(function(k){ if(pr[k]!==undefined && pr[k]!==null) state[k]=pr[k]; }); state.unlockedLevel=Math.max(1,Math.min(LEVELS.length,state.unlockedLevel||1)); try{ applyA11y(false); }catch(e){} }
-  function saveProgressLocal(){ try{ localStorage.setItem("firezone-save-v1", JSON.stringify({v:1, at:Date.now(), progress:collectProgress()})); }catch(e){} }
+  /* ===== Cloud sync v2: read-before-write + 3-way merge, so laptop/phone always agree =====
+     Root causes fixed here (owner case: skill-tree points spent on laptop never showed on phone):
+     1) an already-open phone never refetched cloud progress;
+     2) every save blind-upserted the WHOLE snapshot, so a stale device overwrote newer cloud state;
+     3) coins merged with Math.max, resurrecting spent points;
+     4) the pagehide keepalive save used the anon key instead of the user token, so RLS rejected it silently.
+     Model: baseProgress = last cloud snapshot this device incorporated (the common ancestor).
+     Coins merge by delta (cloud + (local - base)) so spend-on-A + earn-on-B both count, and a stale
+     device contributes a zero delta and can never resurrect spent points or erase skill nodes. */
+  var SYNC = { applying:false, ownerId:null, ownerKind:null, baseRev:0, baseUpdatedAt:"", baseProgress:null,
+   pendingProgress:null, pendingRev:0, pendingCloudRev:0, pendingCloudProgress:null, pendingBaseProgress:null,
+   fieldAt:{}, lastSyncAt:0, dirty:false, syncing:false, queued:false, timer:null, lastError:"", token:null,
+   serverOffset:0, lastFetchAt:0, pendingSettings:null, hydrated:false };
+  function syncNow(){ return Date.now() + (SYNC.serverOffset || 0); }
+  function syncClone(o){ if(o===undefined||o===null) return o; try{ return JSON.parse(JSON.stringify(o)); }catch(e){ return o; } }
+  function syncStable(o){ if(o===null||typeof o!=="object") return JSON.stringify(o); if(Array.isArray(o)) return "["+o.map(syncStable).join(",")+"]"; var ks=Object.keys(o).sort(), parts=[]; for(var i=0;i<ks.length;i++){ if(o[ks[i]]!==undefined) parts.push(JSON.stringify(ks[i])+":"+syncStable(o[ks[i]])); } return "{"+parts.join(",")+"}"; }
+  function syncContent(p){ if(!p||typeof p!=="object") return p; var c=syncClone(p); delete c.sync; return c; }
+  function syncSame(a,b){ return syncStable(syncContent(a))===syncStable(syncContent(b)); }
+  function syncDeviceId(){ try{ var d=localStorage.getItem("firezone-device-v1"); if(!d){ d="dev-"+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem("firezone-device-v1", d); } return d; }catch(e){ return "dev-unknown"; } }
+  function markSyncField(group){ if(!group) return; SYNC.fieldAt[group]=syncNow(); }
+  function collectSettings(){
+   var sizeEl=document.getElementById("pauseCtrlSize"), opEl=document.getElementById("pauseCtrlOpacity");
+   return { difficulty:diffName, soundOn:!!soundOn, audioVol:syncClone(AUDIO_VOL), lowHpVignette:!!LOWHP_VIGNETTE,
+    hudMap:!!state.hudMap, hudFeed:!!state.hudFeed, hudClean:!!state.hudClean, map:(typeof mapCurrent!=="undefined"?mapCurrent:"classic"),
+    vibrate:!!state.vibrate, orientLock:state.orientLock||"landscape",
+    ctrlSize:sizeEl?(parseInt(sizeEl.value,10)||100):100, ctrlOpacity:opEl?(parseInt(opEl.value,10)||100):100 };
+  }
+  function collectProgress(){
+   var p={unlockedLevel:state.unlockedLevel, levelStars:syncClone(state.levelStars), levelBest:syncClone(state.levelBest),
+    bestScore:state.bestScore, bestWave:state.bestWave, bestKills:state.bestKills, bestComboAll:state.bestComboAll,
+    coins:state.coins, skin:state.skin, gunSkin:state.gunSkin, unlockedSkins:syncClone(state.unlockedSkins),
+    unlockedGuns:syncClone(state.unlockedGuns), missionProgress:syncClone(state.missionProgress),
+    missionClaimed:syncClone(state.missionClaimed), duoWins:syncClone(state.duoWins), controlMode:state.controlMode,
+    aimAssist:state.aimAssist, quality:state.quality, achievements:syncClone(state.achievements),
+    dailyLastClaim:state.dailyLastClaim, dailyStreak:state.dailyStreak, settings:collectSettings(), fx:syncClone(FXS)};
+   p.sync={v:2, rev:SYNC.baseRev||0, deviceId:syncDeviceId(), updatedAt:syncNow(), fieldAt:syncClone(SYNC.fieldAt||{})};
+   return p;
+  }
+  var DEFAULT_PROGRESS = collectProgress();
+  function applySettingsToUI(pr){
+   var st=(pr&&pr.settings)||{};
+   SYNC.applying=true;
+   try{
+    if(st.difficulty && DIFFS[st.difficulty]){ diffName=st.difficulty; diff=DIFFS[diffName];
+     document.querySelectorAll("#diffGroup button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-diff")===diffName); }); }
+    if(typeof st.soundOn==="boolean"){ soundOn=st.soundOn; try{ localStorage.setItem("firezone-sound-v1", soundOn?"on":"off"); }catch(e){}
+     var sb2=document.getElementById("soundBtn"); if(sb2){ sb2.textContent=soundOn?" الصوت: شغال":" الصوت: مقفول"; sb2.setAttribute("aria-pressed", soundOn?"true":"false"); } }
+    if(st.audioVol){ for(var k in AUDIO_VOL) if(typeof st.audioVol[k]==="number") AUDIO_VOL[k]=Math.max(0,Math.min(1,st.audioVol[k])); saveAudioVol(); try{ applyAudioVol(); }catch(e){} }
+    if(typeof st.lowHpVignette==="boolean"){ LOWHP_VIGNETTE=st.lowHpVignette; try{ localStorage.setItem("firezone-lowhp-v1", LOWHP_VIGNETTE?"on":"off"); }catch(e){} }
+    if(typeof st.hudMap==="boolean") state.hudMap=st.hudMap;
+    if(typeof st.hudFeed==="boolean") state.hudFeed=st.hudFeed;
+    if(typeof st.hudClean==="boolean") state.hudClean=st.hudClean;
+    if(typeof st.vibrate==="boolean") state.vibrate=st.vibrate;
+    if(st.orientLock) state.orientLock=st.orientLock;
+    if(pr.controlMode) applyControlMode(pr.controlMode, true);
+    if(pr.quality && pr.quality!==state.quality){ state.quality=pr.quality; try{ perfResetTier(); fitCanvas(); }catch(e){} }
+    if(st.map && MAPS[st.map] && st.map!==mapCurrent) mapSelect(st.map);
+    if(typeof st.ctrlSize==="number") applyCtrlSize(st.ctrlSize);
+    if(typeof st.ctrlOpacity==="number") applyCtrlOpacity(st.ctrlOpacity);
+    try{ applyHUD(); }catch(e){}
+    try{ syncAudioUI(); }catch(e){}
+    try{ syncMenuSettings(); }catch(e){}
+    try{ syncA11yUI(); }catch(e){}
+    var vib=document.getElementById("vibrateBtn"); if(vib){ vib.textContent=state.vibrate?" الاهتزاز: شغال":" الاهتزاز: مقفول"; vib.setAttribute("aria-pressed", state.vibrate?"true":"false"); }
+    var ob=document.getElementById("orientBtn"); if(ob) ob.textContent=state.orientLock==="any"?" الاتجاه: أي وضع":" الاتجاه: عرضي";
+    var qb=document.getElementById("qualityBtn"); if(qb) qb.textContent=state.quality==="low"?" الجودة: خفيفة":" الجودة: عالية";
+   }catch(e){}
+   SYNC.applying=false;
+  }
+  function applyPendingSyncSettings(){ if(SYNC.pendingSettings){ var pr=SYNC.pendingSettings; SYNC.pendingSettings=null; applySettingsToUI(pr); } }
+  function applyProgress(pr){
+   if(!pr) return;
+   SYNC.applying=true;
+   try{
+    if(pr.fx){ for(var fk in pr.fx){ if(pr.fx[fk]!==undefined && pr.fx[fk]!==null) FXS[fk]=syncClone(pr.fx[fk]); } }
+    ["unlockedLevel","levelStars","levelBest","bestScore","bestWave","bestKills","bestComboAll","coins","skin","gunSkin","unlockedSkins","unlockedGuns","missionProgress","missionClaimed","duoWins","controlMode","aimAssist","quality","achievements","dailyLastClaim","dailyStreak"].forEach(function(k){ if(pr[k]!==undefined && pr[k]!==null) state[k]=syncClone(pr[k]); });
+    state.unlockedLevel=Math.max(1,Math.min(LEVELS.length,state.unlockedLevel||1));
+    state.coins=Math.max(0,Math.round(state.coins||0));
+    if(!state.unlockedSkins) state.unlockedSkins={default:true};
+    if(!state.unlockedGuns) state.unlockedGuns={default:true};
+    if(!state.unlockedSkins[state.skin]) state.skin="default";
+    if(!state.unlockedGuns[state.gunSkin]) state.gunSkin="default";
+    try{ applyA11y(false); }catch(e){}
+    if(state.playing && !state.paused && pr.settings) SYNC.pendingSettings=syncClone(pr);
+    else applySettingsToUI(pr);
+   }catch(e){}
+   SYNC.applying=false;
+  }
+  function syncVisible(id){ var el=document.getElementById(id); return !!(el && !el.hidden); }
+  function refreshSyncVisibleScreens(){
+   try{ refreshMenuStats(); }catch(e){}
+   try{ updateHUD(); }catch(e){}
+   try{ if(typeof renderTopBar==="function") renderTopBar(); }catch(e){}
+   try{ renderSyncStatus(); }catch(e){}
+   try{ if(syncVisible("skinsOverlay") && typeof renderSkins==="function") renderSkins(); }catch(e){}
+   try{ if((syncVisible("treeOverlay")||syncVisible("heroesOverlay")||syncVisible("seasonOverlay")||syncVisible("progressOverlay")) && typeof renderFxSection==="function") renderFxSection(FX_SECTION); }catch(e){}
+   try{ if(syncVisible("missionsOverlay") && typeof renderMissions==="function") renderMissions(); }catch(e){}
+   try{ if(syncVisible("levelsOverlay") && typeof renderLevels==="function") renderLevels(); }catch(e){}
+   try{ if(syncVisible("recordsOverlay") && typeof renderRecords==="function") renderRecords(); }catch(e){}
+   try{ if(syncVisible("achievementsOverlay") && typeof renderAchievements==="function") renderAchievements(); }catch(e){}
+   try{
+    var soc=document.getElementById("socialOverlay");
+    var typing=document.activeElement && document.activeElement.id==="clanChatInput";
+    if(soc && !soc.hidden && !typing && typeof socRender==="function") socRender();
+   }catch(e){}
+   try{ if(typeof renderPrerunStrip==="function") renderPrerunStrip(); }catch(e){}
+   try{ if(typeof renderChallengeBanner==="function") renderChallengeBanner(); }catch(e){}
+   try{ if(!state.playing && typeof draw==="function") draw(); }catch(e){}
+  }
+  function syncTimeText(ts){ if(!ts) return ""; try{ return new Date(ts).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"}); }catch(e){ var d=new Date(ts); return d.getHours()+":"+("0"+d.getMinutes()).slice(-2); } }
+  function renderSyncStatus(){
+   var top=document.getElementById("syncStatusTop"), full="", short="", cls="";
+   var online=(typeof navigator==="undefined" || navigator.onLine!==false);
+   if(!sbUser){ short="💾 حفظ على الجهاز"; full="💾 الحفظ على الجهاز ده بس — سجّل دخول عشان تقدّمك يتزامن بين اللاب والموبايل."; cls="warn"; }
+   else if(SYNC.syncing){ short="☁️ جاري المزامنة…"; full="☁️ جاري مزامنة تقدّمك مع حسابك…"; cls="syncing"; }
+   else if(!online || SYNC.lastError){ short="⚠️ المزامنة واقفة"; full="⚠️ المزامنة واقفة دلوقتي — تغييراتك محفوظة على الجهاز ده وهتتزامن أول ما النت يرجع."; cls="warn"; }
+   else if(SYNC.dirty){ short="☁️ تغييرات مستنية المزامنة"; full="☁️ عندك تغييرات محفوظة على الجهاز ومستنية تتزامن مع حسابك."; cls="warn"; }
+   else if(SYNC.lastSyncAt){ short="☁️ متزامن "+syncTimeText(SYNC.lastSyncAt); full="☁️ آخر مزامنة: "+syncTimeText(SYNC.lastSyncAt)+" — تقدّمك محفوظ على حسابك وبيظهر على أي جهاز تفتح منه."; cls=""; }
+   else { short="☁️ الحساب مربوط"; full="☁️ حسابك مربوط — أول مزامنة هتحصل دلوقتي."; cls="syncing"; }
+   if(top){ top.textContent=short; top.className="pc-sync"+(cls?" "+cls:""); }
+   ["syncStatusAuth","syncStatusSettings"].forEach(function(id){ var el=document.getElementById(id); if(el){ el.textContent=full; el.className="sync-line"+(cls?" "+cls:""); } });
+   var showRetry=!!sbUser && (!online || !!SYNC.lastError || SYNC.dirty);
+   ["syncRetryAuth","syncRetrySettings"].forEach(function(id){ var b=document.getElementById(id); if(b) b.hidden=!showRetry; });
+  }
+  function saveProgressLocal(){
+   try{
+    localStorage.setItem("firezone-save-v1", JSON.stringify({v:2, at:Date.now(),
+     ownerId:SYNC.ownerId||null, ownerKind:SYNC.ownerKind||null, progress:collectProgress(),
+     sync:{baseRev:SYNC.baseRev||0, baseUpdatedAt:SYNC.baseUpdatedAt||"", baseProgress:SYNC.baseProgress,
+      pendingProgress:SYNC.pendingProgress, pendingRev:SYNC.pendingRev||0,
+      pendingCloudRev:SYNC.pendingCloudRev||0, pendingCloudProgress:SYNC.pendingCloudProgress,
+      pendingBaseProgress:SYNC.pendingBaseProgress, fieldAt:SYNC.fieldAt||{},
+      lastSyncAt:SYNC.lastSyncAt||0, dirty:!!SYNC.dirty}}));
+   }catch(e){}
+   renderSyncStatus();
+  }
   function loadProgressLocal(){ try{ var raw=localStorage.getItem("firezone-save-v1"); if(!raw) return null; var d=JSON.parse(raw); return d.progress||null; }catch(e){ return null; } }
   function refreshMenuStats(){ if (typeof renderEventBanner === "function") renderEventBanner(); animateStat(document.getElementById("menuStars"),"★ ",totalStars(),"/"+maxStars()); animateStat(document.getElementById("menuBest"),"🏆 أفضل سكور: ",state.bestScore,""); applyUnlockGates(); animateStat(document.getElementById("menuCoins"),"🪙 ",state.coins,""); renderTopBar(); lbRefreshRank(); lbRefreshDailyBtn(); }
   /* ===== LB: leaderboard / achievements / ranks / daily reward ===== */
@@ -6893,7 +7039,7 @@
   function achUnlock(id){
    if(!state.achievements) state.achievements={};
    if(state.achievements[id]) return;
-   state.achievements[id]=true; saveProgress();
+   state.achievements[id]=true; saveProgressSoon(500);
    var a=null; achList.forEach(function(x){ if(x.id===id) a=x; });
    if(a){ showWaveBanner("إنجاز جديد: "+a.name); sfxWin(); }
    achRender();
@@ -6944,7 +7090,7 @@
    else if(state.dailyLastClaim===dailyTodayStr(d2) && (state.dailyStreak||0)>0 && shieldAvailable()){ consumeShield(); shielded=true; s=(state.dailyStreak||0)+1; }
    else s=1;
    var reward=Math.round(Math.min(100, 50+10*(s-1)) * eventMul("coinMul"));
-   state.dailyStreak=s; state.dailyLastClaim=dailyTodayStr(); state.coins+=reward; saveProgress();
+   state.dailyStreak=s; state.dailyLastClaim=dailyTodayStr(); state.coins+=reward; markSyncField("daily"); saveProgressNow();
    refreshMenuStats(); dailyRender();
    showWaveBanner("المكافأة اليومية: +"+reward+" نقطة — يوم "+s+" على التوالي"+(shielded?" · 🛡️ درع السلسلة حماك من يوم فاتك":"")); sfxWin();
   }
@@ -6964,15 +7110,201 @@
   }
   (function(){ var b=document.getElementById("dailyClaimBtn"); if(b) b.addEventListener("click", function(){ dailyClaim(); }); })();
 
+  /* --- Sync engine: fetch -> 3-way merge -> compare-and-swap write (never blind overwrite) --- */
   var saveCloudTimer=null;
-  function saveProgressCloud(){ if(!sb || !sbUser) return; clearTimeout(saveCloudTimer); saveCloudTimer=setTimeout(function(){ var prog=collectProgress(); sb.from("player_profiles").upsert({id:sbUser.id, username:(sbUser.user_metadata&&sbUser.user_metadata.username)||sbUser.email, display_name:(sbUser.user_metadata&&sbUser.user_metadata.display_name)||null, progress:prog, best_score:state.bestScore||0, best_wave:state.bestWave||0, updated_at:new Date().toISOString()}).then(function(r){ if(r.error) console.warn("cloud save failed", r.error.message); }); }, 800); }
-  function saveProgress(){ saveProgressLocal(); saveProgressCloud(); }
-  function saveProgressCloudNow(){ if(!sb || !sbUser) return; clearTimeout(saveCloudTimer); try{ var prog=collectProgress(); fetch(SUPABASE_URL+"/rest/v1/player_profiles?on_conflict=id", {method:"POST", headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON,"Authorization":"Bearer "+SUPABASE_ANON,"Prefer":"resolution=merge-duplicates"}, body:JSON.stringify({id:sbUser.id, username:(sbUser.user_metadata&&sbUser.user_metadata.username)||sbUser.email, display_name:(sbUser.user_metadata&&sbUser.user_metadata.display_name)||null, progress:prog, best_score:state.bestScore||0, best_wave:state.bestWave||0, updated_at:new Date().toISOString()}), keepalive:true}).catch(function(){}); }catch(e){} }
-  function saveProgressNow(){ saveProgressLocal(); saveProgressCloudNow(); }
-  window.addEventListener("pagehide", function(){ saveProgressNow(); });
-  document.addEventListener("visibilitychange", function(){ if(document.hidden) saveProgressNow(); });
-  setInterval(function(){ if(state.playing) saveProgress(); }, 30000);
-  function refreshAuthUI(){ var t=document.getElementById("authMenuTitle"), d=document.getElementById("authMenuDesc"), u=document.getElementById("authUser"), lo=document.getElementById("authLogout"); if(sbUser){ var nm=(sbUser.user_metadata&&sbUser.user_metadata.username)||(sbUser.email||"لاعب"); if(t) t.textContent="مسجّل: "+nm; if(d) d.textContent="تقدّمك بيتحفظ على حسابك — دوس للخروج أو تغيير الحساب"; if(u){ u.hidden=false; u.textContent="مسجّل دخول باسم: "+nm; } if(lo) lo.hidden=false; } else { if(t) t.textContent="تسجيل الدخول"; if(d) d.textContent="احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف"; if(u) u.hidden=true; if(lo) lo.hidden=true; } var lb=document.getElementById("linkEmailBox"), rr=document.getElementById("recoveryReminder"), needLink=needsRecoveryEmail(); if(lb) lb.hidden=!needLink; if(rr) rr.hidden=!needLink; lbRefreshRank(); if (typeof renderTopBar === "function") renderTopBar(); }
+  function syncUserKind(user){ return (user && user.is_anonymous) ? "guest" : "account"; }
+  function syncJwtExp(token){ try{ var part=String(token||"").split(".")[1]; if(!part) return 0; part=part.replace(/-/g,"+").replace(/_/g,"/"); while(part.length%4) part+="="; var payload=JSON.parse(atob(part)); return (payload.exp||0)*1000; }catch(e){ return 0; } }
+  function syncRememberToken(session){ if(session && session.access_token) SYNC.token=session.access_token; }
+  function syncAccessToken(){
+   if(SYNC.token && syncJwtExp(SYNC.token) > Date.now()+30000) return Promise.resolve(SYNC.token);
+   if(!sb || !sb.auth || !sb.auth.getSession) return Promise.resolve(SYNC.token||null);
+   return sb.auth.getSession().then(function(r){
+    var session=r && r.data && r.data.session;
+    if(session && session.access_token){ syncRememberToken(session); return SYNC.token; }
+    if(sb.auth.refreshSession) return sb.auth.refreshSession().then(function(r2){ var s2=r2 && r2.data && r2.data.session; if(s2 && s2.access_token){ syncRememberToken(s2); return SYNC.token; } return SYNC.token||null; }).catch(function(){ return SYNC.token||null; });
+    return SYNC.token||null;
+   }).catch(function(){ return SYNC.token||null; });
+  }
+  function syncNoteServerDate(resp){ try{ var d=resp && resp.headers && resp.headers.get && resp.headers.get("date"); if(d){ var t=Date.parse(d); if(t) SYNC.serverOffset=t-Date.now(); } }catch(e){} }
+  function syncRest(path, opts, token){
+   opts=opts||{}; opts.headers=Object.assign({"apikey":SUPABASE_ANON,"Authorization":"Bearer "+token}, opts.headers||{});
+   return fetch(SUPABASE_URL+"/rest/v1/"+path, opts).then(function(resp){
+    syncNoteServerDate(resp);
+    return resp.text().then(function(txt){
+     var data=null; try{ data=txt?JSON.parse(txt):null; }catch(e){}
+     return {ok:resp.ok, status:resp.status, data:data};
+    });
+   });
+  }
+  function syncFetchRow(userId, token){
+   return syncRest("player_profiles?select=progress,updated_at,best_score,best_wave&id=eq."+encodeURIComponent(userId), {method:"GET"}, token)
+    .then(function(r){
+     if(!r.ok) throw new Error("fetch "+r.status);
+     SYNC.lastFetchAt=Date.now();
+     return (r.data && r.data.length) ? r.data[0] : null;
+    });
+  }
+  function syncProfileBody(user, prog, updatedAt){
+   return {id:user.id, username:(user.user_metadata&&user.user_metadata.username)||user.email,
+    display_name:(user.user_metadata&&user.user_metadata.display_name)||null,
+    progress:prog, best_score:prog.bestScore||0, best_wave:prog.bestWave||0, updated_at:updatedAt};
+  }
+  function syncStampChangedGroups(local, base){
+   if(!local || !base) return;
+   function grp(name, a, b){ if(syncStable(a)!==syncStable(b)) markSyncField(name); }
+   var lf=local.fx||{}, bf=base.fx||{};
+   grp("equipped", [local.skin,local.gunSkin], [base.skin,base.gunSkin]);
+   grp("hero", [lf.hero,lf.title], [bf.hero,bf.title]);
+   grp("skillTree", lf.skillTree, bf.skillTree);
+   grp("settings", [local.settings,local.controlMode,local.quality,lf.a11y], [base.settings,base.controlMode,base.quality,bf.a11y]);
+   grp("clan", [lf.clan,lf.clanGoal], [bf.clan,bf.clanGoal]);
+   grp("season", [lf.season,lf.prestige], [bf.season,bf.prestige]);
+   grp("daily", [local.dailyLastClaim,lf.loginCal], [base.dailyLastClaim,bf.loginCal]);
+   grp("league", [lf.leagueWeek,lf.leagueTier], [bf.leagueWeek,bf.leagueTier]);
+   grp("social", [lf.ghostOn,lf.challengeTarget,lf.refBy,lf.muted], [bf.ghostOn,bf.challengeTarget,bf.refBy,bf.muted]);
+   grp("world", [lf.worldBossDmg], [bf.worldBossDmg]);
+  }
+  function syncAdoptBase(prog, rev, updatedAt){
+   SYNC.baseProgress=syncClone(prog); SYNC.baseRev=rev||0; SYNC.baseUpdatedAt=updatedAt||"";
+   SYNC.pendingProgress=null; SYNC.pendingRev=0; SYNC.pendingCloudRev=0;
+   SYNC.pendingCloudProgress=null; SYNC.pendingBaseProgress=null;
+   SYNC.lastSyncAt=Date.now(); SYNC.lastError="";
+   SYNC.dirty=!syncSame(collectProgress(), prog);
+  }
+  function syncOnce(user, attempt){
+   attempt=attempt||0;
+   return syncAccessToken().then(function(token){
+    if(!token) throw new Error("no-session");
+    return syncFetchRow(user.id, token).then(function(row){
+     if(!sbUser || sbUser.id!==user.id) return false;
+     var cloud=row?row.progress:null, cloudAt=row&&row.updated_at?Date.parse(row.updated_at):0;
+     var cloudRev=(cloud&&cloud.sync&&cloud.sync.rev)||0;
+     var local=collectProgress();
+     /* A previous write may have landed while its response was lost (or pagehide fired).
+        Recognize that echo instead of applying the same coin delta twice. */
+     if(cloud && SYNC.pendingProgress && cloudRev && cloudRev===SYNC.pendingRev &&
+        cloud.sync && cloud.sync.deviceId===syncDeviceId() && syncSame(cloud, SYNC.pendingProgress)){
+      var changedEcho=!syncSame(local, cloud);
+      applyProgress(cloud); syncAdoptBase(cloud, cloudRev, row.updated_at);
+      saveProgressLocal(); if(changedEcho) refreshSyncVisibleScreens();
+      return true;
+     }
+     var base=SYNC.baseProgress, effectiveCloud=cloud, effectiveCloudAt=cloudAt;
+     /* Old-code rollback: a stale build blind-overwrote the row and the revision went backwards.
+        Keep our incorporated base as the ancestor so nothing already synced is lost. */
+     if(base && SYNC.baseRev && cloud && cloudRev<SYNC.baseRev){ effectiveCloud=base; effectiveCloudAt=Date.parse(SYNC.baseUpdatedAt)||cloudAt; }
+     var mergeBase=base;
+     if(SYNC.pendingProgress && SYNC.pendingCloudProgress && cloud && cloudRev!==SYNC.pendingRev){
+      /* Our pending write never landed and cloud moved on: merge pending against what it was based on. */
+      local=SYNC.pendingProgress; mergeBase=SYNC.pendingCloudProgress;
+     }
+     syncStampChangedGroups(local, mergeBase||effectiveCloud);
+     local.sync={v:2, rev:SYNC.baseRev||0, deviceId:syncDeviceId(), updatedAt:syncNow(), fieldAt:syncClone(SYNC.fieldAt)};
+     var merged=mergeProgress(effectiveCloud, local, effectiveCloudAt, (local.sync&&local.sync.updatedAt)||Date.now(), mergeBase);
+     var changedLocal=!syncSame(local, merged);
+     applyProgress(merged);
+     var needWrite=!row || !cloud || !cloud.sync || SYNC.dirty || !syncSame(merged, cloud);
+     if(!needWrite){
+      syncAdoptBase(cloud, cloudRev, row.updated_at); saveProgressLocal();
+      if(changedLocal) refreshSyncVisibleScreens();
+      return true;
+     }
+     var newRev=Math.max(cloudRev, SYNC.baseRev||0)+1;
+     var updatedAt=new Date(syncNow()).toISOString();
+     merged.sync={v:2, rev:newRev, deviceId:syncDeviceId(), updatedAt:syncNow(), fieldAt:syncClone((merged.sync&&merged.sync.fieldAt)||SYNC.fieldAt)};
+     SYNC.fieldAt=syncClone(merged.sync.fieldAt);
+     /* Persist the pending write BEFORE sending, so a lost response/pagehide can be recognized. */
+     SYNC.pendingProgress=syncClone(merged); SYNC.pendingRev=newRev;
+     SYNC.pendingCloudRev=cloudRev; SYNC.pendingCloudProgress=syncClone(cloud);
+     SYNC.pendingBaseProgress=syncClone(mergeBase); SYNC.dirty=true;
+     saveProgressLocal();
+     var body=syncProfileBody(user, merged, updatedAt);
+     var req=row
+      ? syncRest("player_profiles?id=eq."+encodeURIComponent(user.id)+"&updated_at=eq."+encodeURIComponent(row.updated_at),
+         {method:"PATCH", headers:{"Content-Type":"application/json","Prefer":"return=representation"}, body:JSON.stringify(body)}, token)
+      : syncRest("player_profiles", {method:"POST", headers:{"Content-Type":"application/json","Prefer":"return=representation"}, body:JSON.stringify(body)}, token);
+     return req.then(function(r){
+      if(r.ok && r.data && r.data.length){
+       var savedRow=r.data[0];
+       syncAdoptBase(merged, newRev, savedRow.updated_at||updatedAt);
+       saveProgressLocal(); refreshSyncVisibleScreens();
+       return true;
+      }
+      if(attempt<3 && (r.status===409 || (r.ok && (!r.data || !r.data.length)))) return syncOnce(user, attempt+1);
+      throw new Error("write "+r.status);
+     });
+    });
+   });
+  }
+  function syncNowCloud(reason){
+   if(!sbUser){ renderSyncStatus(); return Promise.resolve(false); }
+   if(SYNC.syncing){ SYNC.queued=true; return Promise.resolve(false); }
+   if(typeof navigator!=="undefined" && navigator.onLine===false){ SYNC.lastError="offline"; renderSyncStatus(); return Promise.resolve(false); }
+   var user=sbUser;
+   SYNC.syncing=true; renderSyncStatus();
+   return syncOnce(user, 0).then(function(ok){
+    SYNC.syncing=false; SYNC.lastError=""; renderSyncStatus();
+    if(SYNC.queued || SYNC.dirty){ SYNC.queued=false; scheduleSync(250); }
+    return ok;
+   }).catch(function(err){
+    SYNC.syncing=false; SYNC.lastError=String((err&&err.message)||err||"sync");
+    if(typeof console!=="undefined" && console.warn) console.warn("cloud sync failed", SYNC.lastError);
+    saveProgressLocal(); renderSyncStatus();
+    return false;
+   });
+  }
+  function scheduleSync(delay){
+   if(!sbUser){ renderSyncStatus(); return; }
+   clearTimeout(saveCloudTimer);
+   saveCloudTimer=setTimeout(function(){ syncNowCloud("scheduled"); }, Math.max(0, delay||0));
+  }
+  function saveProgress(){ SYNC.dirty=true; saveProgressLocal(); scheduleSync(700); }
+  function saveProgressSoon(delay){ SYNC.dirty=true; saveProgressLocal(); scheduleSync(typeof delay==="number"?delay:350); }
+  function saveProgressNow(){ SYNC.dirty=true; saveProgressLocal(); clearTimeout(saveCloudTimer); syncNowCloud("immediate"); }
+  function syncOnMenuReturn(){
+   if(!sbUser) return;
+   if(SYNC.dirty || Date.now()-(SYNC.lastFetchAt||0)>15000) scheduleSync(150);
+  }
+  function syncKeepalive(){
+   saveProgressLocal();
+   if(!sbUser || !SYNC.dirty || !SYNC.token || syncJwtExp(SYNC.token)<=Date.now()+5000) return;
+   try{
+    var local=collectProgress();
+    syncStampChangedGroups(local, SYNC.baseProgress);
+    var newRev=Math.max(SYNC.baseRev||0, SYNC.pendingRev||0)+1;
+    local.sync={v:2, rev:newRev, deviceId:syncDeviceId(), updatedAt:syncNow(), fieldAt:syncClone(SYNC.fieldAt)};
+    SYNC.pendingProgress=syncClone(local); SYNC.pendingRev=newRev;
+    SYNC.pendingCloudRev=SYNC.baseRev||0; SYNC.pendingCloudProgress=syncClone(SYNC.baseProgress);
+    SYNC.pendingBaseProgress=syncClone(SYNC.baseProgress);
+    saveProgressLocal();
+    var body=syncProfileBody(sbUser, local, new Date(syncNow()).toISOString());
+    var path=SYNC.baseUpdatedAt
+     ? "player_profiles?id=eq."+encodeURIComponent(sbUser.id)+"&updated_at=eq."+encodeURIComponent(SYNC.baseUpdatedAt)
+     : "player_profiles";
+    fetch(SUPABASE_URL+"/rest/v1/"+path, {method:SYNC.baseUpdatedAt?"PATCH":"POST",
+     headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON,"Authorization":"Bearer "+SYNC.token,"Prefer":"return=minimal"},
+     body:JSON.stringify(body), keepalive:true}).catch(function(){});
+   }catch(e){}
+  }
+  window.addEventListener("pagehide", function(){ syncKeepalive(); });
+  document.addEventListener("visibilitychange", function(){
+   if(document.hidden) syncKeepalive();
+   else if(sbUser) scheduleSync(150);
+  });
+  window.addEventListener("focus", function(){ if(sbUser) scheduleSync(150); });
+  window.addEventListener("pageshow", function(){ if(sbUser) scheduleSync(150); });
+  window.addEventListener("online", function(){ SYNC.lastError=""; renderSyncStatus(); if(sbUser) scheduleSync(150); });
+  window.addEventListener("offline", function(){ SYNC.lastError="offline"; renderSyncStatus(); });
+  setInterval(function(){
+   if(!sbUser || document.hidden) return;
+   if(state.playing && !state.paused){ if(SYNC.dirty) syncNowCloud("autosave"); }
+   else syncOnMenuReturn();
+  }, 20000);
+  ["syncRetryAuth","syncRetrySettings"].forEach(function(id){
+   var b=document.getElementById(id);
+   if(b) b.addEventListener("click", function(){ SYNC.lastError=""; renderSyncStatus(); syncNowCloud("retry"); });
+  });
+  function refreshAuthUI(){ var t=document.getElementById("authMenuTitle"), d=document.getElementById("authMenuDesc"), u=document.getElementById("authUser"), lo=document.getElementById("authLogout"); if(sbUser){ var nm=(sbUser.user_metadata&&sbUser.user_metadata.username)||(sbUser.email||"لاعب"); if(t) t.textContent="مسجّل: "+nm; if(d) d.textContent="تقدّمك بيتحفظ على حسابك — دوس للخروج أو تغيير الحساب"; if(u){ u.hidden=false; u.textContent="مسجّل دخول باسم: "+nm; } if(lo) lo.hidden=false; } else { if(t) t.textContent="تسجيل الدخول"; if(d) d.textContent="احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف"; if(u) u.hidden=true; if(lo) lo.hidden=true; } var lb=document.getElementById("linkEmailBox"), rr=document.getElementById("recoveryReminder"), needLink=needsRecoveryEmail(); if(lb) lb.hidden=!needLink; if(rr) rr.hidden=!needLink; lbRefreshRank(); if (typeof renderTopBar === "function") renderTopBar(); if (typeof renderSyncStatus === "function") renderSyncStatus(); }
   /* ===== Password recovery + linked recovery email (world-games style) ===== */
   var recoveryPending=false, authListenerOn=false;
   function isInternalEmail(em){ return /@fire-zone\.player$/i.test(String(em||"")); }
@@ -6994,9 +7326,12 @@
   function initAuthListener(){
    if(!sb || authListenerOn || !sb.auth || !sb.auth.onAuthStateChange) return; authListenerOn=true;
    sb.auth.onAuthStateChange(function(event, session){
+     if(session) syncRememberToken(session);
      if(event==="PASSWORD_RECOVERY"){ if(session && session.user){ recoveryPending=true; sbUser=session.user; refreshAuthUI(); showResetView(); setMsg("resetMsg",""); } }
-     else if(event==="SIGNED_IN" || event==="USER_UPDATED" || event==="TOKEN_REFRESHED"){ if(session && session.user){ sbUser=session.user; refreshAuthUI(); } }
-     else if(event==="SIGNED_OUT"){ sbUser=null; refreshAuthUI(); }
+     else if(event==="SIGNED_IN"){ if(session && session.user && (!sbUser || sbUser.id!==session.user.id)) afterLogin(session.user); }
+     else if(event==="USER_UPDATED"){ if(session && session.user){ sbUser=session.user; refreshAuthUI(); syncNowCloud("user-updated"); } }
+     else if(event==="TOKEN_REFRESHED"){ if(session && session.user){ sbUser=session.user; refreshAuthUI(); } }
+     else if(event==="SIGNED_OUT"){ sbUser=null; SYNC.token=null; refreshAuthUI(); renderSyncStatus(); }
    });
   }
   function bindRecovery(){
@@ -7046,55 +7381,305 @@
    });
    var rb=document.getElementById("recoveryReminderBtn"); if(rb) rb.addEventListener("click", function(){ showAuthMain(); showMenu("authOverlay"); });
   }
-  /* ===== Cloud sync merge: per-field, never erases the other device's progress ===== */
+  /* ===== Cloud sync merge: 3-way against the last incorporated cloud snapshot (base) ===== */
   function loadLocalSave(){ try{ var raw=localStorage.getItem("firezone-save-v1"); if(!raw) return null; var d=JSON.parse(raw); if(!d||!d.progress) return null; return d; }catch(e){ return null; } }
-  function mergeMap(a,b){ var out={}, k; a=a||{}; b=b||{}; for(k in a) out[k]=a[k]; for(k in b){ var av=out[k], bv=b[k]; if(typeof av==="number"&&typeof bv==="number") out[k]=Math.max(av,bv); else if(bv===true||av===true) out[k]=true; else if(bv!==undefined&&bv!==null) out[k]=bv; } return out; }
-  function mergeFx(c,l,newerIsCloud){ var out={}, k, keys={}; c=c||{}; l=l||{}; for(k in c) keys[k]=1; for(k in l) keys[k]=1; for(k in keys){ var cv=c[k], lv=l[k]; if(cv===undefined||cv===null){ out[k]=lv; continue; } if(lv===undefined||lv===null){ out[k]=cv; continue; } if(typeof cv==="number"&&typeof lv==="number"){ out[k]=Math.max(cv,lv); continue; } if(k==="ghost"){ out[k]=(c.ghostScore||0)>=(l.ghostScore||0)?cv:lv; continue; } if(k==="a11y"||k==="antiCheat"){ out[k]=newerIsCloud?cv:lv; continue; } if(Array.isArray(cv)||Array.isArray(lv)){ out[k]=newerIsCloud?cv:lv; continue; } if(typeof cv==="object"&&typeof lv==="object"){ out[k]=mergeMap(cv,lv); continue; } out[k]=newerIsCloud?cv:lv; } return out; }
-  function mergeProgress(cloud, local, cloudAt, localAt){
+  function syncNum(v){ return (typeof v==="number" && isFinite(v)) ? v : 0; }
+  function mergeMapMax(a,b){ var out={}, k; a=a||{}; b=b||{}; for(k in a) out[k]=a[k]; for(k in b){ var av=out[k], bv=b[k]; if(typeof av==="number"&&typeof bv==="number") out[k]=Math.max(av,bv); else if(bv===true||av===true) out[k]=true; else if(bv!==undefined&&bv!==null&&av===undefined) out[k]=bv; } return out; }
+  function mergeMapDelta(cloud, local, base){
+   var out={}, keys={}, k; cloud=cloud||{}; local=local||{}; base=base||{};
+   for(k in cloud) keys[k]=1; for(k in local) keys[k]=1; for(k in base) keys[k]=1;
+   for(k in keys){
+    var cv=cloud[k], lv=local[k], bv=base[k];
+    if(typeof cv==="number"||typeof lv==="number"||typeof bv==="number"){
+     out[k]=Math.max(0, syncNum(cv)+(syncNum(lv)-syncNum(bv)));
+    } else if(cv===true||lv===true) out[k]=true;
+    else if(cv!==undefined&&cv!==null) out[k]=syncClone(cv);
+    else if(lv!==undefined&&lv!==null) out[k]=syncClone(lv);
+   }
+   return out;
+  }
+  function syncFieldAt(p, group){ return (p&&p.sync&&p.sync.fieldAt&&p.sync.fieldAt[group])||0; }
+  function syncPickGroup(cloudVal, localVal, baseVal, cloud, local, group){
+   var cChanged=syncStable(cloudVal)!==syncStable(baseVal);
+   var lChanged=syncStable(localVal)!==syncStable(baseVal);
+   if(cChanged && !lChanged) return syncClone(cloudVal);
+   if(lChanged && !cChanged) return syncClone(localVal);
+   if(!cChanged && !lChanged) return syncClone(cloudVal!==undefined?cloudVal:localVal);
+   /* Both changed: newest explicit change wins; cloud wins a near-tie to avoid flip-flopping. */
+   return syncClone(syncFieldAt(local,group) > syncFieldAt(cloud,group)+2000 ? localVal : cloudVal);
+  }
+  function skillSpent(tree){
+   var total=0; tree=tree||{};
+   SKILL_TREE.forEach(function(n){ var lv=Math.max(0,Math.min(n.max, syncNum(tree[n.id]))); for(var i=0;i<lv;i++) total+=n.cost*(i+1); });
+   return total;
+  }
+  function mergeSkillTree(cloudTree, localTree, baseTree, cloud, local){
+   cloudTree=cloudTree||{}; localTree=localTree||{}; baseTree=baseTree||{};
+   var cChanged=syncStable(cloudTree)!==syncStable(baseTree);
+   var lChanged=syncStable(localTree)!==syncStable(baseTree);
+   var chosen;
+   if(cChanged && !lChanged) chosen=syncClone(cloudTree);
+   else if(lChanged && !cChanged) chosen=syncClone(localTree);
+   else if(!cChanged && !lChanged) chosen=syncClone(cloudTree);
+   else {
+    var reduced=false, k;
+    for(k in baseTree){ if(syncNum(cloudTree[k])<syncNum(baseTree[k]) || syncNum(localTree[k])<syncNum(baseTree[k])) reduced=true; }
+    if(!reduced){
+     chosen={};
+     var keys={}; for(k in cloudTree) keys[k]=1; for(k in localTree) keys[k]=1;
+     for(k in keys) chosen[k]=Math.max(syncNum(cloudTree[k]), syncNum(localTree[k]));
+    } else {
+     /* Respec/reallocation on either side: the newest explicit tree action wins whole. */
+     chosen=syncClone(syncFieldAt(local,"skillTree") > syncFieldAt(cloud,"skillTree")+2000 ? localTree : cloudTree);
+    }
+   }
+   var adjustment=skillSpent(cloudTree)+skillSpent(localTree)-skillSpent(chosen)-skillSpent(baseTree);
+   return {tree:chosen, coinAdjustment:adjustment};
+  }
+  function syncNewKeys(cloudMap, localMap, baseMap){
+   var out=[], k; cloudMap=cloudMap||{}; localMap=localMap||{}; baseMap=baseMap||{};
+   for(k in localMap) if(localMap[k] && cloudMap[k] && !baseMap[k]) out.push(k);
+   return out;
+  }
+  function mergeProgress(cloud, local, cloudAt, localAt, base){
    cloud=cloud||{}; local=local||{};
-   var newerIsCloud=(cloudAt||0)>=(localAt||0);
+   var hasBase=!!base; base=base||{};
+   var cf=cloud.fx||{}, lf=local.fx||{}, bf=base.fx||{};
    var out={};
    out.unlockedLevel=Math.max(cloud.unlockedLevel||1, local.unlockedLevel||1);
-   out.levelStars=mergeMap(cloud.levelStars, local.levelStars);
-   out.levelBest=mergeMap(cloud.levelBest, local.levelBest);
+   out.levelStars=mergeMapMax(cloud.levelStars, local.levelStars);
+   out.levelBest=mergeMapMax(cloud.levelBest, local.levelBest);
    out.bestScore=Math.max(cloud.bestScore||0, local.bestScore||0);
    out.bestWave=Math.max(cloud.bestWave||0, local.bestWave||0);
    out.bestKills=Math.max(cloud.bestKills||0, local.bestKills||0);
    out.bestComboAll=Math.max(cloud.bestComboAll||0, local.bestComboAll||0);
-   out.coins=Math.max(cloud.coins||0, local.coins||0);
-   out.skin=newerIsCloud?(cloud.skin||local.skin):(local.skin||cloud.skin);
-   out.gunSkin=newerIsCloud?(cloud.gunSkin||local.gunSkin):(local.gunSkin||cloud.gunSkin);
-   out.unlockedSkins=mergeMap(cloud.unlockedSkins, local.unlockedSkins);
-   out.unlockedGuns=mergeMap(cloud.unlockedGuns, local.unlockedGuns);
-   out.missionProgress=mergeMap(cloud.missionProgress, local.missionProgress);
-   out.missionClaimed=mergeMap(cloud.missionClaimed, local.missionClaimed);
-   out.duoWins=mergeMap(cloud.duoWins, local.duoWins);
-   out.controlMode=newerIsCloud?(cloud.controlMode||local.controlMode):(local.controlMode||cloud.controlMode);
-   out.aimAssist=newerIsCloud?((cloud.aimAssist!==undefined)?cloud.aimAssist:local.aimAssist):((local.aimAssist!==undefined)?local.aimAssist:cloud.aimAssist);
-   out.quality=newerIsCloud?(cloud.quality||local.quality):(local.quality||cloud.quality);
-   out.achievements=mergeMap(cloud.achievements, local.achievements);
-   var cDate=cloud.dailyLastClaim||"", lDate=local.dailyLastClaim||"";
-   if(cDate>=lDate){ out.dailyLastClaim=cDate; out.dailyStreak=Math.max(cloud.dailyStreak||0, (cDate===lDate)?(local.dailyStreak||0):0); }
+   out.unlockedSkins=mergeMapMax(cloud.unlockedSkins, local.unlockedSkins);
+   out.unlockedGuns=mergeMapMax(cloud.unlockedGuns, local.unlockedGuns);
+   out.missionProgress=hasBase?mergeMapDelta(cloud.missionProgress, local.missionProgress, base.missionProgress)
+                              :mergeMapMax(cloud.missionProgress, local.missionProgress);
+   out.missionClaimed=mergeMapMax(cloud.missionClaimed, local.missionClaimed);
+   out.duoWins=hasBase?mergeMapDelta(cloud.duoWins, local.duoWins, base.duoWins)
+                      :mergeMapMax(cloud.duoWins, local.duoWins);
+   out.achievements=mergeMapMax(cloud.achievements, local.achievements);
+   /* Equipped + settings follow the newest explicit change, never a stale autosave. */
+   var equipped=syncPickGroup([cloud.skin,cloud.gunSkin],[local.skin,local.gunSkin],[base.skin,base.gunSkin],cloud,local,"equipped")||[];
+   out.skin=equipped[0]||local.skin||cloud.skin||"default";
+   out.gunSkin=equipped[1]||local.gunSkin||cloud.gunSkin||"default";
+   if(!out.unlockedSkins[out.skin]) out.skin="default";
+   if(!out.unlockedGuns[out.gunSkin]) out.gunSkin="default";
+   var settings=syncPickGroup(
+    {settings:cloud.settings||null,controlMode:cloud.controlMode,quality:cloud.quality,a11y:cf.a11y||null},
+    {settings:local.settings||null,controlMode:local.controlMode,quality:local.quality,a11y:lf.a11y||null},
+    {settings:base.settings||null,controlMode:base.controlMode,quality:base.quality,a11y:bf.a11y||null},
+    cloud,local,"settings")||{};
+   out.settings=settings.settings||local.settings||cloud.settings||null;
+   out.controlMode=settings.controlMode||local.controlMode||cloud.controlMode||"joystick";
+   out.quality=settings.quality||local.quality||cloud.quality||"high";
+   out.aimAssist=(local.aimAssist!==undefined)?local.aimAssist:cloud.aimAssist;
+   /* Daily: later claim date wins; same date keeps the longer streak. */
+   var cDate=cloud.dailyLastClaim||"", lDate=local.dailyLastClaim||"", bDate=base.dailyLastClaim||"";
+   var dailyCoinAdj=0;
+   if(cDate>=lDate){ out.dailyLastClaim=cDate; out.dailyStreak=Math.max(cloud.dailyStreak||0,(cDate===lDate)?(local.dailyStreak||0):0); }
    else { out.dailyLastClaim=lDate; out.dailyStreak=local.dailyStreak||0; }
-   out.fx=mergeFx(cloud.fx, local.fx, newerIsCloud);
+   if(hasBase && cDate && cDate===lDate && cDate!==bDate){
+    var streak=Math.max(cloud.dailyStreak||0, local.dailyStreak||0);
+    dailyCoinAdj-=Math.min(300, 50+((Math.max(1,streak)-1)%7)*25);
+   }
+   /* FX */
+   var fx={}, keys={}, k;
+   for(k in cf) keys[k]=1; for(k in lf) keys[k]=1; for(k in bf) keys[k]=1;
+   var deltaKeys={codex:1, weaponXP:1, heroMastery:1, weeklyProgress:1};
+   var unionKeys={unlockedHeroes:1, titlesWon:1, weeklyClaimed:1, weeklyChainDone:1, clanClaimed:1,
+    loginCal:1, dungeons:1, seenUnlocks:1, friends:1};
+   var heroGroup=syncPickGroup([cf.hero,cf.title],[lf.hero,lf.title],[bf.hero,bf.title],cloud,local,"hero")||[];
+   var clanGroup=syncPickGroup([cf.clan,cf.clanGoal],[lf.clan,lf.clanGoal],[bf.clan,bf.clanGoal],cloud,local,"clan")||[];
+   var socialGroup=syncPickGroup([cf.ghostOn,cf.challengeTarget,cf.refBy,cf.muted],
+                                 [lf.ghostOn,lf.challengeTarget,lf.refBy,lf.muted],
+                                 [bf.ghostOn,bf.challengeTarget,bf.refBy,bf.muted],cloud,local,"social")||[];
+   for(k in keys){
+    var cv=cf[k], lv=lf[k], bv=bf[k];
+    if(k==="skillTree"||k==="a11y"||k==="hero"||k==="title"||k==="clan"||k==="clanGoal"||
+       k==="ghostOn"||k==="challengeTarget"||k==="refBy"||k==="muted"||k==="season"||k==="seasonXP"||
+       k==="seasonTier"||k==="prestige"||k==="leagueWeek"||k==="leagueScore"||k==="leagueTier"||
+       k==="leagueLastRank"||k==="leagueLastWeek"||k==="clanDonated"||k==="clanMyDmg"||k==="clanMyDmgWk"||
+       k==="ghost"||k==="ghostScore"||k==="antiCheat"||k==="worldBossDmg") continue;
+    if(deltaKeys[k] && hasBase && (typeof cv==="object"||typeof lv==="object")){ fx[k]=mergeMapDelta(cv,lv,bv); continue; }
+    if(unionKeys[k] && (typeof cv==="object"||typeof lv==="object")){ fx[k]=mergeMapMax(cv,lv); continue; }
+    if(typeof cv==="number"&&typeof lv==="number"){ fx[k]=hasBase?Math.max(0,cv+(lv-syncNum(bv))):Math.max(cv,lv); continue; }
+    if(cv===undefined||cv===null){ fx[k]=syncClone(lv); continue; }
+    if(lv===undefined||lv===null){ fx[k]=syncClone(cv); continue; }
+    if(typeof cv==="object"&&typeof lv==="object"){ fx[k]=mergeMapMax(cv,lv); continue; }
+    fx[k]=syncClone(syncStable(cv)!==syncStable(bv)?cv:lv);
+   }
+   fx.hero=heroGroup[0]||lf.hero||cf.hero||"scout";
+   fx.title=(heroGroup[1]!==undefined)?heroGroup[1]:(lf.title||cf.title||"");
+   fx.clan=(clanGroup[0]!==undefined)?clanGroup[0]:(lf.clan||cf.clan||null);
+   fx.clanGoal=syncNum(clanGroup[1]);
+   fx.ghostOn=!!socialGroup[0];
+   fx.challengeTarget=(socialGroup[1]!==undefined)?socialGroup[1]:null;
+   fx.refBy=(socialGroup[2]!==undefined)?socialGroup[2]:null;
+   fx.muted=socialGroup[3]||{};
+   if(settings.a11y) fx.a11y=settings.a11y;
+   else if(lf.a11y||cf.a11y) fx.a11y=lf.a11y||cf.a11y;
+   /* Season: higher season wins; then prestige; then tier; then XP. */
+   var seasonCoinAdj=0;
+   function seasonOf(f){ return {season:syncNum(f.season), prestige:syncNum(f.prestige), tier:syncNum(f.seasonTier), xp:syncNum(f.seasonXP)}; }
+   var cs=seasonOf(cf), ls=seasonOf(lf), bs=seasonOf(bf), winSeason;
+   if(cs.season!==ls.season) winSeason=cs.season>ls.season?cs:ls;
+   else if(cs.prestige!==ls.prestige) winSeason=cs.prestige>ls.prestige?cs:ls;
+   else if(cs.tier!==ls.tier) winSeason=cs.tier>ls.tier?cs:ls;
+   else winSeason={season:cs.season, prestige:cs.prestige, tier:cs.tier, xp:Math.max(cs.xp,ls.xp)};
+   fx.season=winSeason.season; fx.prestige=winSeason.prestige; fx.seasonTier=winSeason.tier; fx.seasonXP=winSeason.xp;
+   if(hasBase && cs.season===ls.season && cs.prestige===ls.prestige){
+    var dupTier=Math.min(cs.tier,ls.tier);
+    if(dupTier>bs.tier){ for(var ti=bs.tier+1; ti<=dupTier; ti++) if(ti%5===0) seasonCoinAdj-=100; }
+   }
+   /* League: newer week wins; same week score delta-merges. */
+   if(syncNum(cf.leagueWeek)>syncNum(lf.leagueWeek)){
+    fx.leagueWeek=cf.leagueWeek; fx.leagueScore=cf.leagueScore||0; fx.leagueTier=cf.leagueTier||0;
+    fx.leagueLastRank=cf.leagueLastRank||0; fx.leagueLastWeek=cf.leagueLastWeek||0;
+   } else if(syncNum(lf.leagueWeek)>syncNum(cf.leagueWeek)){
+    fx.leagueWeek=lf.leagueWeek; fx.leagueScore=lf.leagueScore||0; fx.leagueTier=lf.leagueTier||0;
+    fx.leagueLastRank=lf.leagueLastRank||0; fx.leagueLastWeek=lf.leagueLastWeek||0;
+   } else {
+    fx.leagueWeek=cf.leagueWeek||lf.leagueWeek||0;
+    fx.leagueScore=hasBase?Math.max(0,syncNum(cf.leagueScore)+(syncNum(lf.leagueScore)-syncNum(bf.leagueScore)))
+                          :Math.max(syncNum(cf.leagueScore),syncNum(lf.leagueScore));
+    fx.leagueTier=Math.max(syncNum(cf.leagueTier),syncNum(lf.leagueTier));
+    if(syncNum(cf.leagueLastWeek)>=syncNum(lf.leagueLastWeek)){ fx.leagueLastRank=cf.leagueLastRank||0; fx.leagueLastWeek=cf.leagueLastWeek||0; }
+    else { fx.leagueLastRank=lf.leagueLastRank||0; fx.leagueLastWeek=lf.leagueLastWeek||0; }
+   }
+   fx.clanDonated=hasBase?Math.max(0,syncNum(cf.clanDonated)+(syncNum(lf.clanDonated)-syncNum(bf.clanDonated)))
+                         :Math.max(syncNum(cf.clanDonated),syncNum(lf.clanDonated));
+   if(syncNum(cf.clanMyDmgWk)>syncNum(lf.clanMyDmgWk)){ fx.clanMyDmgWk=cf.clanMyDmgWk; fx.clanMyDmg=cf.clanMyDmg||0; }
+   else if(syncNum(lf.clanMyDmgWk)>syncNum(cf.clanMyDmgWk)){ fx.clanMyDmgWk=lf.clanMyDmgWk; fx.clanMyDmg=lf.clanMyDmg||0; }
+   else { fx.clanMyDmgWk=cf.clanMyDmgWk||lf.clanMyDmgWk||0;
+    fx.clanMyDmg=hasBase?Math.max(0,syncNum(cf.clanMyDmg)+(syncNum(lf.clanMyDmg)-syncNum(bf.clanMyDmg)))
+                        :Math.max(syncNum(cf.clanMyDmg),syncNum(lf.clanMyDmg)); }
+   if(syncNum(cf.ghostScore)>=syncNum(lf.ghostScore)){ fx.ghostScore=cf.ghostScore||0; fx.ghost=syncClone(cf.ghost||[]); }
+   else { fx.ghostScore=lf.ghostScore||0; fx.ghost=syncClone(lf.ghost||[]); }
+   fx.worldBossDmg=hasBase?Math.max(0,syncNum(cf.worldBossDmg)+(syncNum(lf.worldBossDmg)-syncNum(bf.worldBossDmg)))
+                          :Math.max(syncNum(cf.worldBossDmg),syncNum(lf.worldBossDmg));
+   var cac=cf.antiCheat||{}, lac=lf.antiCheat||{};
+   fx.antiCheat={usedTokens:mergeMapMax(cac.usedTokens,lac.usedTokens),
+    submissions:mergeMapMax(cac.submissions,lac.submissions),
+    lastFlag:syncNum(cac.lastFlag)>=syncNum(lac.lastFlag)?(cac.lastFlag||0):(lac.lastFlag||0)};
+   /* Skill tree + coins: the owner's case. */
+   var treeMerge=mergeSkillTree(cf.skillTree, lf.skillTree, bf.skillTree, cloud, local);
+   fx.skillTree=treeMerge.tree;
+   out.fx=fx;
+   var coinAdj=treeMerge.coinAdjustment+dailyCoinAdj+seasonCoinAdj;
+   if(hasBase){
+    /* Same deterministic purchase/claim done on both devices must not charge/pay twice. */
+    syncNewKeys(cloud.unlockedSkins, local.unlockedSkins, base.unlockedSkins).forEach(function(id){
+     var it=SKINS.filter(function(x){ return x.id===id; })[0]; if(it) coinAdj+=it.cost||0; });
+    syncNewKeys(cloud.unlockedGuns, local.unlockedGuns, base.unlockedGuns).forEach(function(id){
+     var it=GUNS.filter(function(x){ return x.id===id; })[0]; if(it) coinAdj+=it.cost||0; });
+    syncNewKeys(cf.unlockedHeroes, lf.unlockedHeroes, bf.unlockedHeroes).forEach(function(id){
+     var h=findHero(id); if(h) coinAdj+=h.cost||0; });
+    syncNewKeys(cloud.missionClaimed, local.missionClaimed, base.missionClaimed).forEach(function(mk){
+     var parts=String(mk).split("_"), mid=parts[parts.length-1];
+     var m=MISSIONS.filter(function(x){ return x.id===mid; })[0]; if(m) coinAdj-=m.reward||0; });
+    syncNewKeys(cf.weeklyClaimed, lf.weeklyClaimed, bf.weeklyClaimed).forEach(function(){ coinAdj-=200; });
+    syncNewKeys(cf.weeklyChainDone, lf.weeklyChainDone, bf.weeklyChainDone).forEach(function(){ coinAdj-=500; });
+    syncNewKeys(cf.clanClaimed, lf.clanClaimed, bf.clanClaimed).forEach(function(ck){
+     var tier=parseInt(String(ck).split("_").pop(),10);
+     if(SOC_CLAN_TIERS[tier]) coinAdj-=SOC_CLAN_TIERS[tier].reward||0; });
+    syncNewKeys(cf.loginCal, lf.loginCal, bf.loginCal).forEach(function(day){
+     var d=new Date(day+"T00:00:00"); if(!isNaN(d)) coinAdj-=LOGIN_CAL[d.getDay()]||0; });
+    if(cf.refDone && lf.refDone && !bf.refDone) coinAdj-=300;
+    out.coins=Math.max(0, Math.round(syncNum(cloud.coins)+(syncNum(local.coins)-syncNum(base.coins))+coinAdj));
+   } else {
+    /* Legacy migration (no base yet): prefer the side that clearly spent on purchases/skill tree,
+       otherwise the newer balance. After the first v2 sync a base exists and delta logic takes over. */
+    function spentScore(p,f){
+     var n=skillSpent(f.skillTree);
+     Object.keys(p.unlockedSkins||{}).forEach(function(id){ var it=SKINS.filter(function(x){ return x.id===id; })[0]; if(it) n+=it.cost||0; });
+     Object.keys(p.unlockedGuns||{}).forEach(function(id){ var it=GUNS.filter(function(x){ return x.id===id; })[0]; if(it) n+=it.cost||0; });
+     return n;
+    }
+    var cSpent=spentScore(cloud,cf), lSpent=spentScore(local,lf);
+    if(cSpent!==lSpent) out.coins=(cSpent>lSpent)?syncNum(cloud.coins):syncNum(local.coins);
+    else out.coins=((cloudAt||0)>=(localAt||0))?syncNum(cloud.coins):syncNum(local.coins);
+    out.coins=Math.max(0,Math.round(out.coins));
+   }
+   var fieldAt={}, g;
+   var cfAt=(cloud.sync&&cloud.sync.fieldAt)||{}, lfAt=(local.sync&&local.sync.fieldAt)||{};
+   for(g in cfAt) fieldAt[g]=cfAt[g];
+   for(g in lfAt) fieldAt[g]=Math.max(fieldAt[g]||0, lfAt[g]||0);
+   out.sync={v:2, rev:Math.max((cloud.sync&&cloud.sync.rev)||0,(local.sync&&local.sync.rev)||0),
+    deviceId:syncDeviceId(), updatedAt:Math.max(cloudAt||0, localAt||0, syncNow()), fieldAt:fieldAt};
    return out;
   }
-  function afterLogin(user){ window.__progressLoaded = true; sbUser=user; if(_oauthReturn){ _oauthReturn=false; logEvent("login"); } refreshAuthUI(); var saved=loadLocalSave(); var local=saved?saved.progress:null; var localAt=saved?(saved.at||0):0; if(sb){ sb.from("player_profiles").select("progress,updated_at").eq("id", user.id).maybeSingle().then(function(r){ if(r.error){ if(local) applyProgress(local); refreshMenuStats(); updateHUD(); return; } var cloud=r.data&&r.data.progress; var cloudAt=(r.data&&r.data.updated_at)?Date.parse(r.data.updated_at):0; if(cloud){ var merged=mergeProgress(cloud, local, cloudAt, localAt); applyProgress(merged); saveProgress(); } else if(local){ applyProgress(local); saveProgress(); } refreshMenuStats(); updateHUD(); }); } else if(local){ applyProgress(local); refreshMenuStats(); } }
+  function syncHydrateLocal(user){
+   var saved=loadLocalSave();
+   var kind=syncUserKind(user);
+   if(!saved){ SYNC.ownerId=user.id; SYNC.ownerKind=kind; return; }
+   var sameOwner=saved.ownerId===user.id;
+   var guestCarry=!sameOwner && saved.ownerKind==="guest" && kind==="account";
+   var legacy=!saved.ownerId;
+   if(sameOwner || legacy){
+    SYNC.ownerId=user.id; SYNC.ownerKind=kind;
+    if(saved.progress) applyProgress(saved.progress);
+    var ss=saved.sync||{};
+    SYNC.baseRev=ss.baseRev||0; SYNC.baseUpdatedAt=ss.baseUpdatedAt||"";
+    SYNC.baseProgress=ss.baseProgress||null;
+    SYNC.pendingProgress=ss.pendingProgress||null; SYNC.pendingRev=ss.pendingRev||0;
+    SYNC.pendingCloudRev=ss.pendingCloudRev||0; SYNC.pendingCloudProgress=ss.pendingCloudProgress||null;
+    SYNC.pendingBaseProgress=ss.pendingBaseProgress||null;
+    SYNC.fieldAt=ss.fieldAt||{}; SYNC.lastSyncAt=ss.lastSyncAt||0; SYNC.dirty=!!ss.dirty;
+   } else if(guestCarry){
+    /* Guest progress carries into the new account, but the guest cloud row is a different row:
+       keep the progress, reset the cloud base so it merges as local progress. */
+    SYNC.ownerId=user.id; SYNC.ownerKind=kind;
+    if(saved.progress) applyProgress(saved.progress);
+    SYNC.baseRev=0; SYNC.baseUpdatedAt=""; SYNC.baseProgress=null;
+    SYNC.pendingProgress=null; SYNC.pendingRev=0; SYNC.pendingCloudProgress=null; SYNC.pendingBaseProgress=null;
+    SYNC.fieldAt=(saved.sync&&saved.sync.fieldAt)||{}; SYNC.dirty=true;
+   } else {
+    /* Different real account on this browser: never merge the previous account's progress in. */
+    SYNC.ownerId=user.id; SYNC.ownerKind=kind;
+    applyProgress(syncClone(DEFAULT_PROGRESS));
+    SYNC.baseRev=0; SYNC.baseUpdatedAt=""; SYNC.baseProgress=null;
+    SYNC.pendingProgress=null; SYNC.pendingRev=0; SYNC.pendingCloudProgress=null; SYNC.pendingBaseProgress=null;
+    SYNC.fieldAt={}; SYNC.lastSyncAt=0; SYNC.dirty=false;
+   }
+   SYNC.hydrated=true;
+  }
+  function afterLogin(user){
+   window.__progressLoaded=true;
+   var isNewUser=!sbUser || sbUser.id!==user.id;
+   sbUser=user;
+   if(_oauthReturn){ _oauthReturn=false; logEvent("login"); }
+   if(isNewUser || !SYNC.hydrated) syncHydrateLocal(user);
+   else { SYNC.ownerId=user.id; SYNC.ownerKind=syncUserKind(user); }
+   refreshAuthUI(); renderSyncStatus();
+   if(sb && sb.auth && sb.auth.getSession){
+    sb.auth.getSession().then(function(r){ if(r&&r.data&&r.data.session) syncRememberToken(r.data.session); syncNowCloud("login"); })
+     .catch(function(){ syncNowCloud("login"); });
+   } else syncNowCloud("login");
+   refreshMenuStats(); updateHUD();
+  }
   function bindAuth(){
    var si=document.getElementById("authSignIn"), su=document.getElementById("authSignUp"), gg=document.getElementById("authGoogle"), gu=document.getElementById("authGuest"), lo=document.getElementById("authLogout");
    if(si) si.addEventListener("click", function(){ var e=authEmailFor(false); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(e.error){ authMsg(e.error); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري الدخول…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } function trySignIn(email, isRetry){ sb.auth.signInWithPassword({email:email, password:pw}).then(function(r){ if(r.error){ if(!isRetry && r.error.message==="Invalid login credentials" && !e.isEmail && email!==legacyPlayerEmailFor(e.name)){ trySignIn(legacyPlayerEmailFor(e.name), true); return; } authMsg("الدخول فشل: " + (r.error.message==="Invalid login credentials" ? (e.isEmail?"الإيميل أو كلمة السر غلط.":"الاسم أو كلمة السر غلط.") : "جرّب تاني.")); return; } afterLogin(r.data.user); logEvent("login"); authMsg("أهلاً بيك تاني!"); showMenu(); }); } trySignIn(e.email, false); }); });
    if(su) su.addEventListener("click", function(){ var e=authEmailFor(true); var pw=(document.getElementById("authPass").value||""); if(!e){ authMsg("اكتب إيميلك أو اسم لاعب."); return; } if(e.error){ authMsg(e.error); return; } if(pw.length<6){ authMsg("كلمة السر لازم 6 حروف على الأقل."); return; } authMsg("جاري إنشاء الحساب…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signUp({email:e.email, password:pw, options:{data:{username:e.name, display_name:e.name}}}).then(function(r){ if(r.error){ var m=r.error.message||""; if(/already/i.test(m)) authMsg(e.isEmail?"الإيميل ده مسجّل — دوس دخول.":"الاسم ده متاخد، جرّب اسم تاني"); else authMsg("إنشاء الحساب فشل: جرّب إيميل تاني."); return; } if(r.data.user){ afterLogin(r.data.user); logEvent("signup"); authMsg("حسابك اتعمل!"); showMenu(); } else { authMsg("اتعمل الحساب — افتح إيميلك للتأكيد لو طلب منك."); } }); }); });
    if(gg) gg.addEventListener("click", function(){ authMsg("جاري فتح جوجل…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInWithOAuth({provider:"google", options:{redirectTo:window.location.origin + window.location.pathname}}).then(function(r){ if(r.error){ var m=(r.error.message||"")+" "+(r.error.status||""); if(/provider/i.test(m)||/not enabled/i.test(m)||/unsupported provider/i.test(m)||/\b(400|422)\b/.test(m)) authMsg("دخول جوجل مش مفعّل من إعدادات اللعبة — جرّب الإيميل أو اسم لاعب أو الضيف."); else authMsg("دخول جوجل فشل — جرّب تاني أو استخدم الإيميل أو الضيف."); } }); }); });
    if(gu) gu.addEventListener("click", function(){ authMsg("جاري الدخول كضيف…"); loadSupabase(function(){ if(!sb){ authMsg("خدمة الدخول مش متاحة دلوقتي."); return; } sb.auth.signInAnonymously().then(function(r){ if(r.error){ authMsg("الضيف مش شغال دلوقتي — جرّب الإيميل."); return; } afterLogin(r.data.user); logEvent("login"); authMsg(""); showMenu(); }); }); });
-   if(lo) lo.addEventListener("click", function(){ if(sb) sb.auth.signOut(); sbUser=null; refreshAuthUI(); authMsg("خرجت من حسابك — تقدّمك على الجهاز ده لسه محفوظ."); });
+   if(lo) lo.addEventListener("click", function(){
+    var done=false;
+    function finish(){ if(done) return; done=true; if(sb) sb.auth.signOut(); sbUser=null; SYNC.token=null; refreshAuthUI(); renderSyncStatus(); authMsg("خرجت من حسابك — تقدّمك على الجهاز ده لسه محفوظ."); }
+    if(sbUser && SYNC.dirty){ authMsg("جاري مزامنة آخر تغييرات قبل الخروج…"); syncNowCloud("logout").then(finish, finish); setTimeout(finish, 3500); }
+    else finish();
+   });
    var an=document.getElementById("authName"); if(an){ an.addEventListener("input", authNameFieldError); an.addEventListener("blur", authNameFieldError); }
    bindRecovery();
    document.querySelectorAll('[data-menu="auth"]').forEach(function(ab){ ab.addEventListener("click", function(){ if(!recoveryPending) showAuthMain(); loadSupabase(function(){ if(!sb) return; sb.auth.getSession().then(function(r){ if(r.data && r.data.session && r.data.session.user){ afterLogin(r.data.session.user); } }); }); }); });
   }
   bindAuth(); refreshAuthUI(); handleRecoveryLink(); loadSupabase(function(){}, true);
-  var _savedLocal=loadProgressLocal(); if(_savedLocal) applyProgress(_savedLocal); window.__progressLoaded = true;
+  var _savedLocal=loadProgressLocal(); if(_savedLocal) applyProgress(_savedLocal); window.__progressLoaded = true; renderSyncStatus();
   state.player.skin = state.skin; state.player.gunSkin = state.gunSkin; applySkinToPlayer(state.player);
-applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fitCanvas(); resetPlayers(); setMode("solo"); updateHUD(); draw(); showMenu();
+applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true); syncFsButtons(); fitCanvas(); resetPlayers(); setMode("solo"); updateHUD(); draw(); showMenu();
   /* Invite link: ?room=CODE opens the rooms screen with the code prefilled —
      the player still taps "دخول" (no auto-join without a name). */
   (function () { try { var m = new URLSearchParams(location.search).get("room"); if (m && /^[A-Z0-9]{5}$/i.test(m)) { var ci = document.getElementById("joinCodeInput"); if (ci) ci.value = m.toUpperCase(); showMenu("roomsOverlay"); } } catch (e) {} })();
@@ -7148,7 +7733,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
   function socWeekStart(wk) { return new Date(new Date(2026, 0, 5).getTime() + wk * 7 * 864e5); }
   function socDeviceId() { try { var d = localStorage.getItem("firezone-device-v1"); if (!d) { d = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("d-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); localStorage.setItem("firezone-device-v1", d); } return d; } catch (e) { return "d-unknown"; } }
   function socMyCode() {
-   if (!FXS.myCode) { var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", o = ""; for (var i = 0; i < 6; i++) o += chars[Math.floor(Math.random() * chars.length)]; FXS.myCode = o; saveProgress(); }
+   if (!FXS.myCode) { var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", o = ""; for (var i = 0; i < 6; i++) o += chars[Math.floor(Math.random() * chars.length)]; FXS.myCode = o; saveProgressNow(); }
    return FXS.myCode;
   }
   function socBaseUrl() { return (location.origin && location.origin !== "null") ? location.origin + location.pathname : "https://fire-zone-ar.vercel.app/"; }
@@ -7200,7 +7785,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
      setTimeout(function () { menuToast("🎁 مكافأة الدوري الأسبوعي: +100 نقطة (مركز " + FXS.leagueLastRank + ")"); sfxWin(); }, 900);
     }
    }
-   FXS.leagueWeek = wk; FXS.leagueScore = 0; saveProgress();
+   FXS.leagueWeek = wk; FXS.leagueScore = 0; markSyncField("league"); saveProgressNow();
   }
   function socLeagueBots(need, wk, tier) {
    var rand = socSeedRand(wk * 100003 + tier * 7919 + 17);
@@ -7265,7 +7850,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
    function paint(real, offline) {
     var rows = socLeagueCompose(real);
     var me = rows.filter(function (r) { return r.me; })[0];
-    if (me) { FXS.leagueLastRank = me.rank; FXS.leagueLastWeek = wk; }
+    if (me && (FXS.leagueLastRank !== me.rank || FXS.leagueLastWeek !== wk)) { FXS.leagueLastRank = me.rank; FXS.leagueLastWeek = wk; saveProgressSoon(700); }
     var html = '<div class="soc-head"><h3>' + SOC_TIER_ICON[tier] + ' دوري ' + SOC_TIERS[tier] + ' — الأسبوع ده</h3><span class="soc-note" style="margin:0">بيخلص كمان ' + daysLeft + ' يوم و' + hrsLeft + ' ساعة</span></div>';
     html += '<p class="soc-note">نقاطك الأسبوع ده: <b style="color:#ffd23e">' + (me ? me.score : 0) + '</b> · مركزك: <b style="color:#ffd23e">' + (me ? me.rank : "—") + ' من 30</b> — كل جولة بتلعبها بتزوّد نقاطك في الدوري.</p>';
     html += '<div class="league-legend"><span class="up">⬆ أول 5 بيصعدوا للدوري اللي فوق</span><span class="down">⬇ آخر 5 بينزلوا</span><span>اللي حواليك هم منافسينك الحقيقيين</span></div>';
@@ -7333,7 +7918,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
    if (nm.length < 3) { sfxError(); menuToast("اسم العشيرة لازم 3 حروف على الأقل"); return false; }
    FXS.clan = { name: nm, tag: nm.slice(0, 3).toUpperCase() };
    FXS.clanGoal = FXS.clanGoal || 0;
-   saveProgress();
+   markSyncField("clan"); saveProgressNow();
    logEvent("clan_join", { clan: socClanKey() });
    socJoinClanChat();
    return true;
@@ -7405,7 +7990,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
       FXS.clanClaimed[wk + "_" + ti] = true;
       state.coins += SOC_CLAN_TIERS[ti].reward;
       if (ti === SOC_CLAN_TIERS.length - 1) { FXS.titlesWon = FXS.titlesWon || {}; FXS.titlesWon.clanboss = true; }
-      saveProgress(); sfxWin(); menuToast("🎁 مكافأة زعيم العشيرة: +" + SOC_CLAN_TIERS[ti].reward + " نقطة");
+      saveProgressNow(); sfxWin(); menuToast("🎁 مكافأة زعيم العشيرة: +" + SOC_CLAN_TIERS[ti].reward + " نقطة");
       socRenderClan();
      });
     });
@@ -7414,7 +7999,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
       var amt = parseInt(b.getAttribute("data-amt"), 10);
       if (state.coins < amt) { sfxError(); menuToast("ناقصك نقاط — معاك " + state.coins + " بس"); return; }
       state.coins -= amt; FXS.clanDonated = (FXS.clanDonated || 0) + amt;
-      saveProgress();
+      saveProgressNow();
       logEvent("clan_donate", { clan: socClanKey(), amount: amt, week: wk });
       sfxWin(); menuToast("🪙 اتبرعت بـ" + amt + " نقطة لعشيرتك — عاش!");
       socRenderClan();
@@ -7426,7 +8011,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
     });
     var lv = document.getElementById("socClanLeave");
     if (lv) lv.addEventListener("click", function () {
-     FXS.clan = null; saveProgress(); socLeaveClanChat();
+     FXS.clan = null; markSyncField("clan"); saveProgressNow(); socLeaveClanChat();
      menuToast("خرجت من العشيرة");
      socRenderClan();
     });
@@ -7511,7 +8096,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
    log.querySelectorAll("[data-mute]").forEach(function (b) {
     b.addEventListener("click", function () {
      var m = SOC.chatMsgs[parseInt(b.getAttribute("data-mute"), 10)]; if (!m) return;
-     FXS.muted = FXS.muted || {}; FXS.muted[playerNameKey(m.name)] = true; saveProgress();
+     FXS.muted = FXS.muted || {}; FXS.muted[playerNameKey(m.name)] = true; markSyncField("social"); saveProgressNow();
      SOC.chatMsgs = SOC.chatMsgs.filter(function (x) { return playerNameKey(x.name) !== playerNameKey(m.name); });
      menuToast("🔇 كتمت " + m.name + " — مش هتشوف رسايله تاني");
      socPaintClanChat();
@@ -7521,7 +8106,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
     b.addEventListener("click", function () {
      var m = SOC.chatMsgs[parseInt(b.getAttribute("data-report"), 10)]; if (!m) return;
      logEvent("chat_report", { clan: socClanKey(), target: m.name, txt: m.txt.slice(0, 80) });
-     FXS.muted = FXS.muted || {}; FXS.muted[playerNameKey(m.name)] = true; saveProgress();
+     FXS.muted = FXS.muted || {}; FXS.muted[playerNameKey(m.name)] = true; markSyncField("social"); saveProgressNow();
      SOC.chatMsgs = SOC.chatMsgs.filter(function (x) { return playerNameKey(x.name) !== playerNameKey(m.name); });
      menuToast("🚩 اتبعت البلاغ واتكتم " + m.name);
      socPaintClanChat();
@@ -7564,7 +8149,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
     if (FXS.friends[k]) { if (done) done(false, p.username + " صاحبك أصلاً."); return; }
     FXS.friends[k] = { name: p.username, addedAt: Date.now() };
     SOC.friendsCache[k] = p;
-    saveProgress();
+    markSyncField("social"); saveProgressNow();
     if (done) done(true, "👥 اتضاف " + p.username + " لصحابك!");
    });
   }
@@ -7623,7 +8208,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
     list.querySelectorAll("[data-unfriend]").forEach(function (b) {
      b.addEventListener("click", function () {
       var k = b.getAttribute("data-unfriend");
-      if (FXS.friends && FXS.friends[k]) { delete FXS.friends[k]; saveProgress(); socRenderFriends(); }
+      if (FXS.friends && FXS.friends[k]) { delete FXS.friends[k]; markSyncField("social"); saveProgressNow(); socRenderFriends(); }
      });
     });
    });
@@ -7636,7 +8221,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
      var seen = {};
      rows.forEach(function (r) { var id = (r.meta && r.meta.dev) || r.user_id; if (id) seen[id] = 1; });
      var n = Object.keys(seen).length;
-     if (n > (FXS.refCount || 0)) { FXS.refCount = n; saveProgress(); }
+     if (n > (FXS.refCount || 0)) { FXS.refCount = n; saveProgressNow(); }
      if ((FXS.refCount || 0) >= 1) { FXS.titlesWon = FXS.titlesWon || {}; FXS.titlesWon.ref1 = true; }
      checkSkinUnlocks();
     }
@@ -7682,7 +8267,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
     FXS.refClaimed = FXS.refCount;
     state.coins += pend * 300;
     if ((FXS.refCount || 0) >= 1) { FXS.titlesWon = FXS.titlesWon || {}; FXS.titlesWon.ref1 = true; }
-    saveProgress(); checkSkinUnlocks(); sfxWin();
+    saveProgressNow(); checkSkinUnlocks(); sfxWin();
     menuToast("🎁 استلمت مكافآت الدعوات: +" + (pend * 300) + " نقطة");
     socRenderInvite();
    });
@@ -7737,7 +8322,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
      var me = rows.filter(function (r) { return r.me; })[0];
      if (me) { FXS.leagueLastRank = me.rank; FXS.leagueLastWeek = weekNumber(); }
     }
-    saveProgress(); renderChallengeBanner();
+    markSyncField("social"); saveProgressNow(); renderChallengeBanner();
    } catch (e) {}
   }
   function socialOnBossKill(e) { try { if (!FXR.assistUsed && FXS.clan && e) socClanDmgLog(Math.max(1, Math.round(e.maxHp || 0))); } catch (err) {} }
@@ -7748,7 +8333,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
      state.coins += 300;
      logEvent("ref_complete", { ref: FXS.refBy.code });
      setTimeout(function () { showWaveBanner("🎁 مكافأة الدعوة: +300 نقطة — أهلاً بيك في فاير زون!"); sfxWin(); }, 1000);
-     saveProgress();
+     saveProgressNow();
     }
    } catch (e) {}
   }
@@ -7759,7 +8344,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
     var ref = (q.get("ref") || "").toUpperCase(), fr = (q.get("friend") || "").toUpperCase();
     var ch = parseInt(q.get("challenge") || "", 10), from = String(q.get("from") || "").slice(0, 20);
     if (/^[A-Z0-9]{6}$/.test(ref) && ref !== socMyCode() && !(FXS.refBy && FXS.refBy.code) && completedMaxLevel() === 0) {
-     FXS.refBy = { code: ref, at: Date.now() }; saveProgress();
+     FXS.refBy = { code: ref, at: Date.now() }; markSyncField("social"); saveProgressNow();
      setTimeout(function () { menuToast("🎁 صاحبك دعاك لفاير زون — خلّص المستوى الأول وخد +300 نقطة!"); }, 900);
     }
     if (/^[A-Z0-9]{6}$/.test(fr) && fr !== socMyCode()) {
@@ -7767,12 +8352,12 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
       if (p && p.username) {
        FXS.friends = FXS.friends || {};
        var k = playerNameKey(p.username);
-       if (!FXS.friends[k]) { FXS.friends[k] = { name: p.username, addedAt: Date.now() }; saveProgress(); menuToast("👥 اتضاف " + p.username + " لصحابك!"); }
+       if (!FXS.friends[k]) { FXS.friends[k] = { name: p.username, addedAt: Date.now() }; markSyncField("social"); saveProgressNow(); menuToast("👥 اتضاف " + p.username + " لصحابك!"); }
       }
      });
     }
     if (ch > 0) {
-     FXS.challengeTarget = { score: ch, from: from, at: Date.now() }; saveProgress();
+     FXS.challengeTarget = { score: ch, from: from, at: Date.now() }; markSyncField("social"); saveProgressNow();
      setTimeout(function () { menuToast("⚔️ تحدي من " + (from || "صاحبك") + ": اكسر " + ch + " نقطة وخد +150!"); }, 900);
     }
     renderChallengeBanner();
@@ -7784,7 +8369,7 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
    });
    ["ghostRaceBtn", "ghostRaceBtn2"].forEach(function (id) {
     var b = document.getElementById(id);
-    if (b) b.addEventListener("click", function () { FXS.ghostOn = true; saveProgress(); startRun("endless"); });
+    if (b) b.addEventListener("click", function () { FXS.ghostOn = true; markSyncField("social"); saveProgressNow(); startRun("endless"); });
    });
    socBootParams();
    if (FXS.clan) socJoinClanChat();
@@ -7904,7 +8489,8 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
   function a11ySave() {
    FXS.a11y = a11y();
    try { localStorage.setItem("firezone-a11y-v1", JSON.stringify(FXS.a11y)); } catch (e) {}
-   saveProgress();
+   if (typeof markSyncField === "function") markSyncField("settings");
+   if (typeof saveProgressSoon === "function") saveProgressSoon(350);
   }
   function assistSettings() {
    var a = a11y();
