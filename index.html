@@ -1656,6 +1656,55 @@
    .kill-feed{top:calc(196px + env(safe-area-inset-top))}
    .streak-tag{top:calc(216px + env(safe-area-inset-top))}
   }
+  /* --- duo touch layout (same device, landscape): mirrored halves inside the arena.
+     P1 left: move stick/D-pad + ability cluster (fire = movement direction, manual).
+     P2 right: D-pad at the corner + fire/weapon/bolt column inside it.
+     JS moves #moveBar2 into the arena and adds body.duo-touch only while duo is
+     in-game on a touch device in landscape; solo/online/desktop/portrait unchanged. --- */
+  body.duo-touch #joyAim{display:none!important}
+  body.duo-touch .float-zone{display:none!important}
+  body.duo-touch .move-bar.p1bar{display:none!important}
+  body.duo-touch .side-cap{display:none}
+  body.duo-touch .kill-feed{display:none!important}
+  body.spectating #moveBar2{display:none!important}
+  body.duo-touch #clusterMain{left:calc(var(--joy) + clamp(18px,5vmin,30px) + env(safe-area-inset-left));right:auto;
+   bottom:calc(clamp(12px,3vmin,24px) + env(safe-area-inset-bottom));
+   grid-template-columns:repeat(3,auto);justify-content:start;align-items:end}
+  body.duo-touch.control-buttons #clusterMain{left:calc(clamp(126px,36vmin,150px) * var(--cs,1) + clamp(18px,5vmin,30px) + env(safe-area-inset-left))}
+  body.duo-touch #clusterMain::before{content:"اللاعب 1";position:absolute;top:-25px;right:0;pointer-events:none;
+   background:rgba(16,17,20,.85);color:#ffb27a;font-weight:900;font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,138,92,.55);white-space:nowrap}
+  body.duo-touch #touchBombBtn{order:1} body.duo-touch #touchDashBtn{order:2}
+  body.duo-touch #touchBoltBtn{order:3} body.duo-touch #touchTeamBtn{order:4}
+  body.duo-touch #touchTurretBtn{order:5} body.duo-touch #touchSlowmoBtn{order:6}
+  body.duo-touch #touchWeapBtn{order:7} body.duo-touch #touchFireBtn{order:8}
+  body.duo-touch #moveBar2{position:absolute;z-index:6;margin:0;padding:0;background:transparent;border:0;box-shadow:none;
+   right:calc(clamp(10px,2.6vmin,20px) + env(safe-area-inset-right));
+   bottom:calc(clamp(12px,3vmin,24px) + env(safe-area-inset-bottom));
+   display:grid;grid-template-columns:auto auto;grid-template-areas:"pad bolt" "pad weap" "pad fire";
+   column-gap:8px;row-gap:8px;align-items:end}
+  body.duo-touch #moveBar2::before{content:"اللاعب 2";position:absolute;top:-25px;left:0;pointer-events:none;
+   background:rgba(16,17,20,.85);color:#93c5fd;font-weight:900;font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid rgba(140,180,255,.55);white-space:nowrap}
+  body.duo-touch #moveBar2 .move-hints{display:none}
+  body.duo-touch #dpad2{grid-area:pad;align-self:end;
+   grid-template-columns:repeat(3,calc(var(--act) * .98));grid-template-rows:repeat(3,calc(var(--act) * .98))}
+  body.duo-touch #dpad2 button{background:rgba(20,22,26,.72);border:2px solid rgba(140,180,255,.55);color:#fff;border-radius:14px;font-size:1.05rem}
+  body.duo-touch #dpad2 button.active,body.duo-touch #dpad2 button:active{background:#2563eb;border-color:#bfdbfe;color:#fff}
+  body.duo-touch #dpad2 .mid{background:transparent;border-style:dashed}
+  body.duo-touch #shootBtn2{grid-area:fire}
+  body.duo-touch #weaponBtn2{grid-area:weap}
+  body.duo-touch #boltBtn2{grid-area:bolt}
+  body.duo-touch #shootBtn2,body.duo-touch #weaponBtn2,body.duo-touch #boltBtn2{
+   width:calc(var(--act) * 2.7);min-height:var(--act);padding:6px 8px;border-radius:14px;
+   font-size:var(--fs-sm);line-height:1.25;touch-action:none;user-select:none;-webkit-user-select:none}
+  body.duo-touch #shootBtn2{min-height:var(--act-fire);border:2px solid rgba(191,219,254,.85);font-size:var(--fs-md)}
+  body.duo-touch #weaponBtn2,body.duo-touch #boltBtn2{background:rgba(20,22,26,.78);color:#fff;border:2px solid rgba(140,180,255,.55)}
+  body.duo-touch #weaponBtn2:active,body.duo-touch #boltBtn2:active{background:#2563eb}
+  /* HUD center stack stays clear of both players' thumbs */
+  body.duo-touch .objective-pill{top:calc(112px + env(safe-area-inset-top));bottom:auto;left:50%;transform:translateX(-50%);max-width:60vw}
+  body.duo-touch .streak-tag{top:auto;bottom:calc(124px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+  body.duo-touch .hint-pill{bottom:calc(160px + env(safe-area-inset-bottom))}
+  body.duo-touch .wave-banner{max-width:44vw}
+  @media (orientation:portrait){ body.duo-touch #moveBar2{display:none} }
 </style>
  <link rel="manifest" href="manifest.webmanifest" />
  <link rel="apple-touch-icon" href="icon-192.png" />
@@ -2787,8 +2836,50 @@
    var mb2 = document.getElementById("moveBar2"); if (mb2) mb2.hidden = !isDuo();
    if (playersHud) playersHud.hidden = !isDuo();
    updateHUD();
+   syncDuoTouch();
   }
   document.getElementById("modeGroup").addEventListener("click", function (e) { var b = e.target.closest("button[data-mode]"); if (b) setMode(b.getAttribute("data-mode")); });
+
+  /* ===== Duo touch layout: mirrored halves inside the arena =====
+     Same-device duo on a touch device in landscape: P1 on the left (move
+     stick/D-pad + ability cluster, fire in movement direction — manual aim),
+     P2 on the right (D-pad + fire/weapon/bolt). #moveBar2 is relocated into
+     the arena while active (its button bindings move with it); solo, online
+     rooms, desktop duo and portrait keep the original below-arena bar.
+     Custom solo control positions (drag/presets/left-handed) are saved and
+     restored around duo so the mirrored layout always starts clean. */
+  var duoTouchOn = false, duoSavedStyles = null;
+  function duoTouchWanted() {
+   return isDuo() && document.body.classList.contains("in-game") &&
+    document.body.classList.contains("has-joystick") &&
+    !!(window.matchMedia && window.matchMedia("(orientation: landscape)").matches);
+  }
+  function syncDuoTouch() {
+   var want = duoTouchWanted();
+   if (want === duoTouchOn) return;
+   duoTouchOn = want;
+   var mb2 = document.getElementById("moveBar2");
+   var dragIds = ["joyMove", "joyAim", "clusterMain", "dpadArena"];
+   if (want) {
+    duoSavedStyles = {};
+    dragIds.forEach(function (id) { var el = document.getElementById(id); if (el) { duoSavedStyles[id] = el.style.cssText; el.style.cssText = ""; } });
+    if (mb2 && arena && mb2.parentNode !== arena) arena.appendChild(mb2);
+    document.body.classList.add("duo-touch");
+   } else {
+    document.body.classList.remove("duo-touch");
+    var wrap = document.getElementById("splitWrap");
+    if (mb2 && wrap && mb2.parentNode !== wrap) wrap.appendChild(mb2);
+    if (duoSavedStyles) {
+     dragIds.forEach(function (id) { var el = document.getElementById(id); if (el && !el.style.cssText && duoSavedStyles[id]) el.style.cssText = duoSavedStyles[id]; });
+     duoSavedStyles = null;
+    }
+   }
+   resetTouchControls();
+   fitCanvas();
+  }
+  if (window.MutationObserver) new MutationObserver(function () { syncDuoTouch(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("resize", syncDuoTouch);
+  window.addEventListener("orientationchange", function () { setTimeout(syncDuoTouch, 60); });
 
   /* ===== Device detection + adaptive settings (no external servers) ===== */
   var DEVICE = (function(){
