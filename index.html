@@ -728,6 +728,32 @@
   .chat-log{display:grid;gap:4px;margin-top:10px;max-height:132px;overflow:auto}
   .chat-log div{background:rgba(255,255,255,.07);border-radius:10px;padding:5px 11px;font-weight:800;font-size:.88rem;line-height:1.6}
   .chat-log b{color:#ffd23e}
+  /* ===== SOCIAL (Stage D): leagues / clan / friends / referral / share ===== */
+  .theme-social{--m-accent:#2dd4bf;--m-glow:rgba(45,212,191,.34);--m-motif:radial-gradient(rgba(45,212,191,.14) 2px,transparent 2.5px),radial-gradient(rgba(255,210,62,.10) 2px,transparent 2.5px);--m-motif-size:36px 36px,52px 52px}
+  .soc-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 14px}
+  .soc-tab{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;font-weight:900;padding:9px 16px;cursor:pointer;font-size:.95rem;min-height:44px;font-family:inherit}
+  .soc-tab.on{background:var(--accent);border-color:var(--accent);box-shadow:0 6px 16px rgba(226,72,29,.45)}
+  .soc-note{color:#b9b1a2;font-weight:700;font-size:.86rem;line-height:1.85;margin:8px 0}
+  .soc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:0 0 10px}
+  .soc-head h3{margin:0;font-size:1.15rem;font-weight:900}
+  .league-row.zone-up{border-inline-start:5px solid #4ade80}
+  .league-row.zone-down{border-inline-start:5px solid #f87171}
+  .league-row.rival{background:linear-gradient(180deg,#23262e,rgba(45,212,191,.13));border-color:rgba(45,212,191,.55)}
+  .league-row .bot-tag{font-size:.72rem;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px;color:#cfc8ba}
+  .league-legend{display:flex;gap:14px;flex-wrap:wrap;font-weight:800;font-size:.82rem;color:#cfc8ba;margin:8px 0}
+  .league-legend .up{color:#4ade80}.league-legend .down{color:#f87171}
+  .share-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .share-row a,.share-row button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}
+  .soc-code-big{font-size:1.9rem;font-weight:900;letter-spacing:.35em;text-align:center;background:#101216;border:1px dashed rgba(255,210,62,.6);border-radius:14px;padding:10px;margin:8px 0;color:#ffd23e;direction:ltr}
+  .clan-chat-input{flex:1 1 160px;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#101216;color:#fff;font-family:inherit;font-weight:800;font-size:1rem}
+  .chat-msg-actions{display:inline-flex;gap:4px;margin-inline-start:8px;vertical-align:middle}
+  .chat-msg-actions button{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#cfc8ba;border-radius:8px;font-size:.7rem;font-weight:800;padding:2px 7px;cursor:pointer;font-family:inherit}
+  .friend-actions{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .friend-actions button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;font-weight:900;padding:7px 13px;cursor:pointer;font-size:.85rem;min-height:38px;font-family:inherit}
+  .spectate-banner{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:9;background:rgba(14,116,144,.92);color:#fff;font-weight:900;border-radius:999px;padding:8px 18px;display:none;pointer-events:none}
+  body.spectating.in-game .spectate-banner{display:block}
+  body.spectating .action-cluster,body.spectating .joystick,body.spectating .dpad,body.spectating .dpad-arena{display:none!important}
+  .challenge-banner{margin:10px auto 0;max-width:560px;background:linear-gradient(180deg,rgba(255,210,62,.16),rgba(226,72,29,.14));border:1px solid rgba(255,210,62,.55);border-radius:14px;padding:9px 14px;font-weight:900;color:#ffd23e;text-align:center}
   .quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .quick-row button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;font-weight:900;padding:7px 13px;cursor:pointer;font-size:.88rem;min-height:38px}
   .board-table{width:100%;border-collapse:collapse;font-weight:800;font-size:.92rem}
@@ -1330,7 +1356,7 @@
    <button class="act-btn turretb" id="touchTurretBtn" type="button" style="display:none;background:rgba(14,116,144,.92)"><span class="ic">🔧</span>برج<span class="cd-badge"></span></button><button class="act-btn slowmob" id="touchSlowmoBtn" type="button" style="display:none;background:rgba(109,40,217,.92)"><span class="ic">⏱️</span>بطيء<span class="cd-badge"></span></button><button class="act-btn weapb" id="touchWeapBtn" type="button"><span class="ic">↻</span>سلاح</button>
    </div>
   </div>
-  <canvas class="minimap" id="minimap" width="264" height="168" aria-hidden="true"></canvas><div class="kill-feed" id="killFeed" aria-live="polite"></div><button type="button" class="chat-btn" id="chatBtn">💬 رسالة سريعة</button><div class="chat-panel" id="chatPanel" role="group" aria-label="رسائل سريعة وإيموجي"></div><div class="rotate-hint show-portrait" id="rotateHint"><span> العرضي أفضل</span><button type="button" id="rotateGoBtn">بالعرض ⛶</button><button type="button" id="rotateDismiss" aria-label="إخفاء التلميح">✕</button></div>
+  <canvas class="minimap" id="minimap" width="264" height="168" aria-hidden="true"></canvas><div class="kill-feed" id="killFeed" aria-live="polite"></div><button type="button" class="chat-btn" id="chatBtn">💬 رسالة سريعة</button><div class="chat-panel" id="chatPanel" role="group" aria-label="رسائل سريعة وإيموجي"></div><div class="spectate-banner" id="spectateBanner">👁️ انت بتتفرج على الماتش — شجّعهم من الرسائل السريعة 💬</div><div class="rotate-hint show-portrait" id="rotateHint"><span> العرضي أفضل</span><button type="button" id="rotateGoBtn">بالعرض ⛶</button><button type="button" id="rotateDismiss" aria-label="إخفاء التلميح">✕</button></div>
   <div class="power-tag" id="powerTag">⚡ نار سريعة</div>
 
   <div class="overlay menu-overlay theme-home" id="startOverlay">
@@ -1350,6 +1376,7 @@
    <h2 class="menu-title">فاير <span>زون</span></h2>
    <p class="menu-sub">اختار هتلعب إزاي النهاردة — لوحدك، في المستويات، أو مع صحابك على نفس الجهاز أو في غرفة أونلاين.</p>
    <div class="event-banner" id="eventBanner" hidden></div>
+   <div class="challenge-banner" id="challengeBanner" hidden></div>
    <div class="menu-stats"><span id="menuBest">🏆 أفضل سكور: 0</span><span class="next-goal" id="nextGoalMenu">🎯 الهدف الجاي: المستوى 1</span></div>
    <div class="play-hero">
     <button type="button" class="menu-btn primary" id="startBtn"><span class="mi">🎯</span><span><span class="mt">العب منفرد</span><br /><span class="md">موجات لا نهائية — اصمد واجمع أعلى سكور</span></span></button>
@@ -1385,6 +1412,7 @@
    </div>
    <h3 class="group-title">👥 اجتماعي والمزيد</h3>
    <div class="sys-grid">
+    <button type="button" class="menu-btn sys-btn social-btn" data-menu="social"><span class="mi">👥</span><span class="mt">الاجتماعي</span><span class="md">دوري أسبوعي وعشيرة وصحاب ودعوات</span></button>
     <button type="button" class="menu-btn sys-btn lb-btn" data-menu="leaderboard"><span class="mi">📊</span><span class="mt">المتصدرين</span><span class="md">أحسن 10 لاعبين في العالم</span></button>
     <button type="button" class="menu-btn sys-btn auth-btn" data-menu="auth"><span class="mi">👤</span><span class="mt" id="authMenuTitle">تسجيل الدخول</span><span class="md" id="authMenuDesc">احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف</span><span class="lb-rank" id="lbRankTag"></span></button>
     <button type="button" class="menu-btn sys-btn how-btn" data-menu="how"><span class="mi">❓</span><span class="mt">كيف تلعب</span><span class="md">شرح سريع في 6 خطوات</span></button>
@@ -1463,6 +1491,7 @@
    <h2>🏆 الأرقام القياسية</h2>
    <p class="sub-desc">أفضل ما عملته في الجلسة دي — اكسر أرقامك بنفسك.</p>
    <div class="record-grid" id="recordGrid"></div>
+   <div class="result-actions" style="margin-top:12px"><button type="button" class="btn" id="ghostRaceBtn2" hidden>👻 سباق الشبح — العب ضد أحسن جولة ليك</button></div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -1472,6 +1501,22 @@
    <h2>📊 المتصدرين العالميين</h2>
    <p class="sub-desc">أحسن 10 لاعبين حسب أفضل سكور — سجّل دخولك عشان اسمك يظهر هنا.</p>
    <div class="lb-list" id="lbList"><p class="lb-empty">جاري تحميل المتصدرين…</p></div>
+   <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
+   </div>
+  </div>
+
+
+  <div class="overlay menu-overlay theme-social" id="socialOverlay" hidden>
+   <div class="sub-panel">
+   <h2>👥 الاجتماعي</h2>
+   <p class="sub-desc">دوري أسبوعي على قدّك، عشيرة بزعيم مشترك، صحاب تتحداهم، ودعوات بمكافآت ليك وللي تدعوه.</p>
+   <div class="soc-tabs" role="tablist" aria-label="أقسام الاجتماعي">
+    <button type="button" class="soc-tab on" data-soc-tab="league">🏆 الدوري الأسبوعي</button>
+    <button type="button" class="soc-tab" data-soc-tab="clan">🏰 العشيرة</button>
+    <button type="button" class="soc-tab" data-soc-tab="friends">👥 الأصدقاء</button>
+    <button type="button" class="soc-tab" data-soc-tab="invite">🎁 الدعوات</button>
+   </div>
+   <div id="socBody"><p class="lb-empty">جاري التحميل…</p></div>
    <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
    </div>
   </div>
@@ -1638,6 +1683,7 @@
     <p>ابعت الكود ده لصحابك — يدخلوا من «غرف الأونلاين» بنفس اللينك:</p>
     <div class="room-code-big" id="roomCodeBig">-----</div>
     <div class="room-row"><button type="button" class="btn" id="copyInviteBtn" style="flex:1">📋 انسخ رابط الدعوة</button></div>
+    <div class="share-row"><a class="btn-ghost-dark" id="lobbyShareWa" href="https://wa.me/" target="_blank" rel="noopener">📣 ادعو على واتساب</a><a class="btn-ghost-dark" id="lobbyShareTg" href="https://t.me/share/url" target="_blank" rel="noopener">تيليجرام</a></div>
     <ul class="lobby-list" id="lobbyList"></ul>
     <div class="room-status" id="lobbyStatus"></div>
     <div class="room-row">
@@ -1691,7 +1737,7 @@
     <button type="button" class="btn-ghost-dark" id="resultMenuBtn"> القائمة</button>
     <button type="button" class="btn-ghost-dark" id="shareResultBtn">شارك نتيجتك</button>
    </div>
-   <a class="btn-ghost-dark share-wa" id="shareResultWa" href="https://wa.me/" target="_blank" rel="noopener" hidden>شارك على واتساب</a>
+   <div class="share-row"><a class="btn-ghost-dark share-wa" id="shareResultWa" href="https://wa.me/" target="_blank" rel="noopener" hidden>واتساب</a><a class="btn-ghost-dark share-wa" id="shareResultTg" href="https://t.me/share/url" target="_blank" rel="noopener" hidden>تيليجرام</a><a class="btn-ghost-dark share-wa" id="shareResultX" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" hidden>X</a></div>
    <p class="share-note" id="shareResultNote" hidden></p>
    </div>
   </div>
@@ -1709,7 +1755,8 @@
    <p id="finalMsg"></p>
    <p id="winnerMsg" style="color:#ffd23e;font-weight:900"></p><p id="endNextGoal" style="color:#7be3a8;font-weight:900"></p>
    <div class="result-actions"><button class="btn" id="againBtn">العب تاني</button><button type="button" class="btn-ghost-dark" id="endMenuBtn"> القائمة الرئيسية</button><button type="button" class="btn-ghost-dark" id="shareEndBtn">شارك نتيجتك</button></div>
-   <a class="btn-ghost-dark share-wa" id="shareEndWa" href="https://wa.me/" target="_blank" rel="noopener" hidden>شارك على واتساب</a>
+   <div class="share-row"><a class="btn-ghost-dark share-wa" id="shareEndWa" href="https://wa.me/" target="_blank" rel="noopener" hidden>واتساب</a><a class="btn-ghost-dark share-wa" id="shareEndTg" href="https://t.me/share/url" target="_blank" rel="noopener" hidden>تيليجرام</a><a class="btn-ghost-dark share-wa" id="shareEndX" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" hidden>X</a></div>
+   <div class="result-actions" style="margin-top:10px"><button type="button" class="btn-ghost-dark" id="ghostRaceBtn" hidden>👻 العب ضد شبح أحسن جولة</button></div>
    <p class="share-note" id="shareEndNote" hidden></p>
   </div>
 
@@ -2154,7 +2201,9 @@
    { id: "extractor", name: "سارق الغنايم", cost: 0, stars: 0, need: "loot" },
    { id: "season1", name: "بطل الموسم", cost: 0, stars: 0, need: "season30" },
    { id: "prestige1", name: "البرستيج الأول", cost: 0, stars: 0, need: "prestige" },
-   { id: "heromaster", name: "سيد الأبطال", cost: 0, stars: 0, need: "heroMastery" }
+   { id: "heromaster", name: "سيد الأبطال", cost: 0, stars: 0, need: "heroMastery" },
+   { id: "ambassador", name: "سفير فاير زون", cost: 0, stars: 0, need: "ref1" },
+   { id: "clanboss", name: "قاهر زعيم العشيرة", cost: 0, stars: 0, need: "clanboss" }
   ];
   var DRAFT_TAGS = {
    fire: { name: "نار", icon: "🔥", color: "#ff8a3d", set2: "ضرر +10%", set4: "طلقاتك بتحرق الأعداء" },
@@ -2274,7 +2323,7 @@
   function weatherToday() { var kinds = ["clear", "rain", "sand", "snow", "neon"]; var seed = 0; var k = daySeedStr(); for (var i = 0; i < k.length; i++) seed = (seed * 31 + k.charCodeAt(i)) >>> 0; return kinds[seed % kinds.length]; }
   function rankLeague(score) { if (score >= 50000) return "ماستر"; if (score >= 30000) return "ماسي"; if (score >= 15000) return "ذهبي"; if (score >= 7000) return "فضي"; return "برونزي"; }
   /* Persistent feature data (saved with progress) */
-  var FXS = { seasonXP: 0, seasonTier: 0, seasonId: seasonId(), prestige: 0, hero: "scout", unlockedHeroes: { scout: true }, skillTree: {}, title: "none", weaponXP: {}, weaponMastery: {}, codex: {}, clan: null, clanXP: 0, clanGoal: 0, weeklyProgress: {}, weeklyClaimed: {}, dungeons: {}, dailySeedBest: 0, dailySeedDate: "", seasonScore: 0, rankedSeason: "", ghost: null, ghostScore: 0, mvpBonus: 0, loginCal: {}, forgiveUsed: "", heroMastery: {}, loginShieldUsed: "", dungeonBest: {}, titlesWon: {}, ghostOn: false, ftueDone: false, seenUnlocks: null };
+  var FXS = { seasonXP: 0, seasonTier: 0, seasonId: seasonId(), prestige: 0, hero: "scout", unlockedHeroes: { scout: true }, skillTree: {}, title: "none", weaponXP: {}, weaponMastery: {}, codex: {}, clan: null, clanXP: 0, clanGoal: 0, weeklyProgress: {}, weeklyClaimed: {}, dungeons: {}, dailySeedBest: 0, dailySeedDate: "", seasonScore: 0, rankedSeason: "", ghost: null, ghostScore: 0, mvpBonus: 0, loginCal: {}, forgiveUsed: "", heroMastery: {}, loginShieldUsed: "", dungeonBest: {}, titlesWon: {}, ghostOn: false, ftueDone: false, seenUnlocks: null, myCode: "", friends: {}, muted: {}, leagueTier: 0, leagueWeek: -1, leagueScore: 0, leagueLastRank: 0, leagueLastWeek: -1, refBy: {}, refDone: {}, refCount: 0, refClaimed: 0, clanClaimed: {}, clanDonated: 0, clanMyDmg: 0, clanMyDmgWk: -1, challengeTarget: null };
   /* Per-run feature data (reset every run) */
   var FXR = {};
   function fxResetRun() {
@@ -2483,7 +2532,8 @@
    season: { lvl: 5, name: "الموسم" },
    skins: { lvl: 8, name: "السكنات" },
    tree: { lvl: 8, name: "شجرة المهارات" },
-   missions: { lvl: 10, name: "مهام اليوم" }
+   missions: { lvl: 10, name: "مهام اليوم" },
+   social: { lvl: 5, name: "الاجتماعي والدوري" }
   };
   function systemUnlocked(key) { var u = UNLOCKS[key]; return !u || completedMaxLevel() >= u.lvl; }
   function roomsUnlocked() { return completedMaxLevel() >= 5; }
@@ -3257,7 +3307,7 @@
    if (e.elite) { state.pickups.push({ x: e.x - 16, y: e.y, kind: "dmg", r: 13, t: 0 }); state.pickups.push({ x: e.x, y: e.y - 10, kind: "shield", r: 13, t: 0 }); state.pickups.push({ x: e.x + 16, y: e.y, kind: "rapid", r: 13, t: 0 }); floater(e.x, e.y - e.r - 26, "👑 النخبة وقع — صندوق مضمون!", "#c084fc"); if (e.eliteMod === "explosive") { burst(e.x, e.y, "#ff6b1a", 22, 240); for (var _ei = state.enemies.length - 1; _ei >= 0; _ei--) { var _ee = state.enemies[_ei]; if (Math.hypot(_ee.x - e.x, _ee.y - e.y) <= 120 + _ee.r) { _ee.hp -= 4; _ee.flash = 0.09; if (_ee.hp <= 0) killEnemy(_ee, _ei, p); } } } }
    codexAdd(e.type, 1); weaponXPAdd(p.weapon, 1); weeklyProgress("kills", 1); if (e.golden) weeklyProgress("golden", 1); if (e.type === "boss") { weeklyProgress("boss", 1); if (FXR.noDamageWave) weeklyProgress("bossClean", 1); }
    if (FXR.draftOn && Math.random() < 0.35) state.pickups.push({ x: e.x, y: e.y, kind: "xp", r: 11, t: 0 });
-   if (e.type === "boss") { flashStart("255,210,62"); burst(e.x, e.y, "#ffd23e", 46, 320); showWaveBanner("👹 الزعيم وقع! +" + pts); buzzPat("large"); addTrauma(0.65); announceStinger(true); FXR.bossSlowmo = 0.5; FXS.worldBossDmg = (FXS.worldBossDmg || 0) + (e.maxHp || 0); if (FXS.worldBossDmg >= 100000) { FXS.worldBossDmg = 0; state.coins += 500; showWaveBanner("🌍 الزعيم العالمي وقع! +500 نقطة لكل المشاركين"); logEvent("world_boss", { dmg: 100000 }); } saveProgress(); for (var _ci = 0; _ci < 8; _ci++) state.pickups.push({ x: e.x + rand(-60, 60), y: e.y + rand(-60, 60), kind: "coin", r: 11, t: 0 }); if (FXR.bloodMoon) { for (var _bm = 0; _bm < 5; _bm++) state.pickups.push({ x: e.x + rand(-70, 70), y: e.y + rand(-70, 70), kind: "coin", r: 11, t: 0 }); floater(e.x, e.y - 40, "🌑 صندوق ذهبي من القمر الدموي!", "#f87171"); } if (e.secret) { state.coins += 500; achUnlock("secretboss"); showWaveBanner("🌟 الزعيم السري وقع! +500 نقطة مكافآت"); } if (e.linked) { for (var _li = 0; _li < state.enemies.length; _li++) { var _lb = state.enemies[_li]; if (_lb.type === "boss" && _lb.linked && _lb !== e) { _lb.speed *= 1.5; _lb.dmg *= 1.3; _lb.color = "#dc2626"; showWaveBanner("😡 التوأم التاني غضب! أسرع وأقوى"); } } } }
+   if (e.type === "boss") { flashStart("255,210,62"); burst(e.x, e.y, "#ffd23e", 46, 320); showWaveBanner("👹 الزعيم وقع! +" + pts); buzzPat("large"); addTrauma(0.65); announceStinger(true); FXR.bossSlowmo = 0.5; FXS.worldBossDmg = (FXS.worldBossDmg || 0) + (e.maxHp || 0); socialOnBossKill(e); if (FXS.worldBossDmg >= 100000) { FXS.worldBossDmg = 0; state.coins += 500; showWaveBanner("🌍 الزعيم العالمي وقع! +500 نقطة لكل المشاركين"); logEvent("world_boss", { dmg: 100000 }); } saveProgress(); for (var _ci = 0; _ci < 8; _ci++) state.pickups.push({ x: e.x + rand(-60, 60), y: e.y + rand(-60, 60), kind: "coin", r: 11, t: 0 }); if (FXR.bloodMoon) { for (var _bm = 0; _bm < 5; _bm++) state.pickups.push({ x: e.x + rand(-70, 70), y: e.y + rand(-70, 70), kind: "coin", r: 11, t: 0 }); floater(e.x, e.y - 40, "🌑 صندوق ذهبي من القمر الدموي!", "#f87171"); } if (e.secret) { state.coins += 500; achUnlock("secretboss"); showWaveBanner("🌟 الزعيم السري وقع! +500 نقطة مكافآت"); } if (e.linked) { for (var _li = 0; _li < state.enemies.length; _li++) { var _lb = state.enemies[_li]; if (_lb.type === "boss" && _lb.linked && _lb !== e) { _lb.speed *= 1.5; _lb.dmg *= 1.3; _lb.color = "#dc2626"; showWaveBanner("😡 التوأم التاني غضب! أسرع وأقوى"); } } } }
    if (e.type === "bomber") { var R = 120; burst(e.x, e.y, "#ff6b1a", 26, 260); burst(e.x, e.y, "#ffd23e", 16, 200); floater(e.x, e.y - e.r - 26, "💥 انفجر المتفجر!", "#ff6b1a"); sfxBomb(); allPlayers().forEach(function (pl) { if (pl.alive && Math.hypot(pl.x - e.x, pl.y - e.y) <= R + pl.r) hurtPlayer(pl, Math.round(22 * diff.dmgMul), e); }); var victims = []; for (var bi = 0; bi < state.enemies.length; bi++) { var be = state.enemies[bi]; if (Math.hypot(be.x - e.x, be.y - e.y) <= R + be.r) victims.push(be); } for (var vi = victims.length - 1; vi >= 0; vi--) { var vb = victims[vi]; var vIdx = state.enemies.indexOf(vb); if (vIdx < 0) continue; vb.hp -= 4; vb.flash = 0.09; if (vb.hp <= 0) killEnemy(vb, vIdx, p); } }
    ftueOnKill(e); checkChallenge(); addKillFeed(p, e, pts); if (p === state.player) { missionProgress("kills", 1); if (e.golden) missionProgress("golden", 1); if (e.type === "boss") missionProgress("boss", 1); missionProgress("scoreRun", p.score, true); } floater(e.x, e.y - e.r - 4, "+" + pts, p.num === 2 ? "#93c5fd" : "#ffd23e"); burst(e.x, e.y, e.color, e.type === "tank" ? 22 : 12, 170); sfxDie();
    var roll = Math.random(); if (roll < 0.14 && state.runType !== "blitz") state.pickups.push({ x: e.x, y: e.y, kind: "hp", r: 13, t: 0 }); else if (roll < 0.22) state.pickups.push({ x: e.x, y: e.y, kind: "rapid", r: 13, t: 0 }); else if (roll < 0.28) state.pickups.push({ x: e.x, y: e.y, kind: "shield", r: 13, t: 0 }); else if (roll < 0.34) state.pickups.push({ x: e.x, y: e.y, kind: "bomb", r: 13, t: 0 }); else if (roll < 0.40) state.pickups.push({ x: e.x, y: e.y, kind: "dmg", r: 13, t: 0 }); else if (roll < 0.45) state.pickups.push({ x: e.x, y: e.y, kind: "pierce", r: 13, t: 0 }); updateHUD();
@@ -4126,7 +4176,7 @@
    if (stars > (state.levelStars[state.level] || 0)) state.levelStars[state.level] = stars;
    if (p.score > (state.levelBest[state.level] || 0)) state.levelBest[state.level] = p.score;
    if (state.level < LEVELS.length) state.unlockedLevel = Math.max(state.unlockedLevel, state.level + 1);
-   ddaResetLevel(); recordRun(); state.coins += stars * 40 + (_ftueWin ? 100 : 0); addSeasonXP(50); saveProgress(); logEvent("level_complete", { level: state.level, score: p.score }); achCheck(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
+   ddaResetLevel(); recordRun(); state.coins += stars * 40 + (_ftueWin ? 100 : 0); addSeasonXP(50); saveProgress(); logEvent("level_complete", { level: state.level, score: p.score }); socialOnRunEnd(p.score); socialOnLevelComplete(state.level); achCheck(); if (!state.diedThisRun) missionProgress("levelClean", 1); missionProgress("level", 1);
    sfxWin();
    document.getElementById("resultTitle").textContent = state.level >= LEVELS.length ? "👑 بقيت إمبراطور الظلام!" : state.level === 10 ? " بقيت ملك الساحة!" : " خلّصت المستوى " + state.level + ": " + cfg.name;
    var st = ""; for (var i = 1; i <= 3; i++) st += i <= stars ? "★" : '<span class="off">★</span>';
@@ -4221,7 +4271,7 @@
    }
   }
   /* Menu navigation */
-  var MENU_SCREENS = ["startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","endOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","authOverlay","lbOverlay","achOverlay","dailyOverlay","heroesOverlay","seasonOverlay","treeOverlay","progressOverlay"];
+  var MENU_SCREENS = ["startOverlay","levelsOverlay","duoOverlay","howOverlay","menuSettingsOverlay","recordsOverlay","resultOverlay","endOverlay","missionsOverlay","skinsOverlay","roomsOverlay","mvpOverlay","authOverlay","lbOverlay","achOverlay","dailyOverlay","heroesOverlay","seasonOverlay","treeOverlay","progressOverlay","socialOverlay"];
   function showMenu(screenId) {
    if (typeof NET !== "undefined" && NET.active && screenId !== "roomsOverlay" && screenId !== "mvpOverlay") leaveRoom(true);
    state.playing = false; state.paused = false; releaseWakeLock();
@@ -4245,11 +4295,12 @@
    animateStat(document.getElementById("menuCoins"), "🪙 ", state.coins, "");
    renderTopBar();
    if (screenId === "levelsOverlay") renderLevels();
-   if (screenId === "recordsOverlay") renderRecords();
+   if (screenId === "recordsOverlay") { renderRecords(); socRefreshGhostBtn(); }
+   if (screenId === "socialOverlay") renderSocial();
    if (screenId === "menuSettingsOverlay") syncMenuSettings();
    if (screenId === "missionsOverlay") renderMissions();
    if (screenId === "skinsOverlay") renderSkins();
-   if (targetId === "startOverlay") { claimLoginDay(); renderPrerun(); renderModesGrid(); renderEventBanner(); }
+   if (targetId === "startOverlay") { claimLoginDay(); renderPrerun(); renderModesGrid(); renderEventBanner(); renderChallengeBanner(); }
    if (screenId === "heroesOverlay" || screenId === "seasonOverlay" || screenId === "treeOverlay" || screenId === "progressOverlay") renderFxSection(screenId);
    if (screenId === "lbOverlay") lbLoad();
    if (screenId === "achOverlay") achRender();
@@ -4333,7 +4384,7 @@
    FXS.seasonScore = Math.max(FXS.seasonScore || 0, p.score || 0);
    if (state.runType === "daily" && (p.score || 0) > (FXS.dailySeedBest || 0)) { FXS.dailySeedBest = p.score; FXS.dailySeedDate = daySeedStr(); logEvent("daily_seed", { score: p.score }); }
    if (state.playing === false && FXR.ghostRec && FXR.ghostRec.length > 10 && (p.score || 0) > (FXS.ghostScore || 0)) { FXS.ghostScore = p.score; FXS.ghost = FXR.ghostRec.slice(); saveProgress(); }
-   ddaRecordDeath(); recordRun(); logEvent("game_over", { level: (state.runType === "level" ? state.level : null), wave: state.wave, score: p.score }); achCheck(); state.recordedEnd = true; document.getElementById("finalMsg").textContent = msg + " · أفضل نتيجة في الجلسة دي: " + state.bestScore + " نقطة" + (state.bestWave ? " (موجة " + state.bestWave + ")" : ""); updateObjective(); var pb3 = document.getElementById("pauseBtn"); if (pb3) pb3.hidden = true; var bpEnd = document.getElementById("bombPill"); if (bpEnd) bpEnd.hidden = true; var pov2 = document.getElementById("pauseOverlay"); if (pov2) pov2.hidden = true; state.paused = false; state.floaters = []; var _kf2 = document.getElementById("killFeed"); if (_kf2) _kf2.innerHTML = ""; hideGhosts(); stopAmbience(); var _eng = document.getElementById("endNextGoal"); if (_eng) _eng.textContent = nextGoalText(); setTimeout(function(){ endOverlay.hidden = false; }, 450);
+   ddaRecordDeath(); recordRun(); socialOnRunEnd(p.score); socRefreshGhostBtn(); logEvent("game_over", { level: (state.runType === "level" ? state.level : null), wave: state.wave, score: p.score }); achCheck(); state.recordedEnd = true; document.getElementById("finalMsg").textContent = msg + " · أفضل نتيجة في الجلسة دي: " + state.bestScore + " نقطة" + (state.bestWave ? " (موجة " + state.bestWave + ")" : ""); updateObjective(); var pb3 = document.getElementById("pauseBtn"); if (pb3) pb3.hidden = true; var bpEnd = document.getElementById("bombPill"); if (bpEnd) bpEnd.hidden = true; var pov2 = document.getElementById("pauseOverlay"); if (pov2) pov2.hidden = true; state.paused = false; state.floaters = []; var _kf2 = document.getElementById("killFeed"); if (_kf2) _kf2.innerHTML = ""; hideGhosts(); stopAmbience(); var _eng = document.getElementById("endNextGoal"); if (_eng) _eng.textContent = nextGoalText(); setTimeout(function(){ endOverlay.hidden = false; }, 450);
   }
   window.addEventListener("keydown", function (e) {
    var gameKey = ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"].indexOf(e.code) >= 0; if (gameKey && state.playing) e.preventDefault();
@@ -4532,7 +4583,7 @@
   document.getElementById("duoStartBtn").addEventListener("click", function () { startRun("versus"); });
   document.querySelectorAll("[data-menu]").forEach(function (b) {
    b.addEventListener("click", function () {
-   var map = { levels: "levelsOverlay", duo: "duoOverlay", how: "howOverlay", settings: "menuSettingsOverlay", records: "recordsOverlay", missions: "missionsOverlay", skins: "skinsOverlay", auth: "authOverlay", leaderboard: "lbOverlay", achievements: "achOverlay", daily: "dailyOverlay", heroes: "heroesOverlay", season: "seasonOverlay", tree: "treeOverlay", progress: "progressOverlay" };
+   var map = { levels: "levelsOverlay", duo: "duoOverlay", how: "howOverlay", settings: "menuSettingsOverlay", records: "recordsOverlay", missions: "missionsOverlay", skins: "skinsOverlay", auth: "authOverlay", leaderboard: "lbOverlay", achievements: "achOverlay", daily: "dailyOverlay", heroes: "heroesOverlay", season: "seasonOverlay", tree: "treeOverlay", progress: "progressOverlay", social: "socialOverlay" };
    tone(660, 0.05, "square", 0.04);
    showMenu(map[b.getAttribute("data-menu")]);
    });
@@ -4683,7 +4734,8 @@
    { id: "legend", name: "الأسطورة", hat: "🌟", color: "#f97316", color2: "#fff7ed", rarity: "legend", pattern: "star", fx: "#ffd23e", cond: { t: "score", n: 50000 }, desc: "الاسم اللي الساحة كلها بتهمس بيه." },
    { id: "emperor", name: "إمبراطور الظلام", hat: "🌑", color: "#111827", color2: "#7c3aed", rarity: "legend", pattern: "shadow", fx: "#a855f7", cond: { t: "stars", n: 150 }, desc: "خلّصت اللعبة كلها؟ الظلام نفسه بقى تابعك." },
    { id: "inferno", name: "قلب الجحيم", hat: "🌋", color: "#450a0a", color2: "#ff6b1a", rarity: "nari", pattern: "cracks", fx: "#ff6b1a", cond: { t: "season", n: 20 }, desc: "سكن ناري حصري لفاير زون — قلب بركان ماشي." },
-   { id: "phoenix", name: "العنقاء", hat: "🦅", color: "#b45309", color2: "#fde68a", rarity: "nari", pattern: "feather", fx: "#ffb020", cond: { t: "prestige", n: 1 }, desc: "اتولد من رماده ورجع أقوى. ناري بجد." }
+   { id: "phoenix", name: "العنقاء", hat: "🦅", color: "#b45309", color2: "#fde68a", rarity: "nari", pattern: "feather", fx: "#ffb020", cond: { t: "prestige", n: 1 }, desc: "اتولد من رماده ورجع أقوى. ناري بجد." },
+   { id: "ambassador", name: "السفير", hat: "📣", color: "#0f766e", color2: "#ffd23e", rarity: "epic", pattern: "star", fx: "#2dd4bf", cond: { t: "ref", n: 3 }, desc: "سكن الدعوات — جبته بإنك جبت صحابك للساحة." }
   ];
   var GUN_SKINS = [
    { id: "default", name: "الأصلي", icon: "🔫", color: "#23262e", color2: "#4b5563", rarity: "common", cond: { t: "free" }, desc: "السلاح الأصلي، موثوق في كل معركة." },
@@ -4710,6 +4762,7 @@
    if (c.t === "score") return { met: state.bestScore >= c.n, cur: state.bestScore, need: c.n, label: "أفضل سكور " + c.n };
    if (c.t === "season") { var t = FXS.seasonTier || 0; return { met: t >= c.n, cur: t, need: c.n, label: "مستوى الموسم " + c.n }; }
    if (c.t === "prestige") { var pr = FXS.prestige || 0; return { met: pr >= c.n, cur: pr, need: c.n, label: "برستيج " + c.n }; }
+   if (c.t === "ref") { var rc = FXS.refCount || 0; return { met: rc >= c.n, cur: rc, need: c.n, label: c.n + " دعوات ناجحة (من الاجتماعي ← الدعوات)" }; }
    return { met: true, cur: 1, need: 1, label: "متاح للكل" };
   }
   /* Auto-unlock condition skins the moment the condition is met. Returns newly unlocked. */
@@ -4973,7 +5026,7 @@
   function isNetHost() { return NET.active && NET.role === "host"; }
   function isNetGuest() { return NET.active && NET.role === "guest"; }
   function netEvent(ev) { if (isNetHost() && NET.matchPlaying) NET.eventQueue.push(ev); }
-  var QUICK_MSGS = ["أحسنتم!", "ساعدوني!", "يلا بينا!", "قنبلة جاية!", "العدو الذهبي!", "GG"];
+  var QUICK_MSGS = ["أحسنتم!", "ساعدوني!", "يلا بينا!", "قنبلة جاية!", "العدو الذهبي!", "GG", "برافو! 👏", "عاش! 💪", "استنى! ✋", "🔥", "😂", "😱", "🎯"];
   function myName() {
    var inp = document.getElementById("playerNameInput");
    var n = inp ? inp.value.trim().slice(0, 14) : "";
@@ -5059,6 +5112,11 @@
    var setup = document.getElementById("roomSetup"), lobby = document.getElementById("roomLobby");
    if (setup) setup.hidden = true; if (lobby) lobby.hidden = false;
    var big = document.getElementById("roomCodeBig"); if (big) big.textContent = NET.code || "-----";
+   var _base = (location.origin && location.origin !== "null") ? location.origin + location.pathname : location.href.split("?")[0];
+   var _link = _base + "?room=" + NET.code;
+   var _txt = "ادخل غرفتي في فاير زون ونلعب مع بعض! كود الغرفة: " + NET.code;
+   var _wa = document.getElementById("lobbyShareWa"); if (_wa) _wa.href = "https://wa.me/?text=" + encodeURIComponent(_txt + " " + _link);
+   var _tg = document.getElementById("lobbyShareTg"); if (_tg) _tg.href = "https://t.me/share/url?url=" + encodeURIComponent(_link) + "&text=" + encodeURIComponent(_txt);
    renderLobby();
   }
   function showRoomSetupUI() {
@@ -5356,7 +5414,7 @@
    if (msg.t === "hello") {
     var cid = msg.from;
     if (!cid || cid === NET.clientId || !NET.hostConfirmed) return;
-    if (msg.watch) { sendRoomMsg({ t: "welcome", to: cid, slot: 0, code: NET.code, roster: NET.roster, session: NET.session }); return; }
+    if (msg.watch) { NET.spectators = NET.spectators || {}; NET.spectators[cid] = String(msg.name || "متفرج").slice(0, 14); sendRoomMsg({ t: "welcome", to: cid, slot: 0, code: NET.code, roster: NET.roster, session: NET.session }); lobbyChatLog("", "👁️ " + NET.spectators[cid] + " بيتفرج على الغرفة"); return; }
     if (NET.clients[cid]) {
      var ex = NET.clients[cid];
      var _rr = NET.roster.filter(function (x) { return x.slot === ex.slot; })[0]; if (_rr && msg.role) _rr.role = msg.role;
@@ -5366,7 +5424,11 @@
     addGuest(cid, msg.name, msg.skin, msg.gunSkin, msg.role);
     return;
    }
-   var entry = NET.clients[msg.from]; if (!entry) return;
+   var entry = NET.clients[msg.from];
+   if (!entry) {
+    if (msg.t === "chat" && NET.spectators && NET.spectators[msg.from]) relayChat(0, msg.txt, "👁️ " + NET.spectators[msg.from]);
+    return;
+   }
    var slot2 = entry.slot;
    if (msg.t === "in") applyRemoteInput(slot2, msg);
    else if (msg.t === "chat") relayChat(slot2, msg.txt);
@@ -5404,6 +5466,7 @@
    NET.roster = []; NET.session = {}; NET.matchPlaying = false; NET.eventQueue = []; NET.code = "";
    state.netPlayers = null;
    document.body.classList.remove("online");
+   document.body.classList.remove("spectating"); NET.spectators = {};
    if (state.runType === "online") state.runType = "endless";
    hideArenaOverlays();
    showRoomSetupUI();
@@ -5435,11 +5498,11 @@
    }
    if (state.playing) pushFeedText(" " + name + ": " + txt);
   }
-  function relayChat(slot, txt) {
+  function relayChat(slot, txt, nameOverride) {
    txt = String(txt || "").slice(0, 40);
    if (QUICK_MSGS.indexOf(txt) < 0) return;
    var r = NET.roster.filter(function (x) { return x.slot === slot; })[0];
-   var name = r ? r.name : ("لاعب " + slot);
+   var name = nameOverride || (r ? r.name : ("لاعب " + slot));
    applyChat(slot, name, txt);
    broadcast({ t: "chat", slot: slot, name: name, txt: txt });
   }
@@ -5539,7 +5602,7 @@
    if (NET.joinTimer) { clearTimeout(NET.joinTimer); NET.joinTimer = null; }
    if (NET.welcomeTimer) { clearTimeout(NET.welcomeTimer); NET.welcomeTimer = null; }
    NET.mySlot = msg.slot; NET.code = msg.code; NET.roster = msg.roster; NET.session = msg.session || {};
-   if (msg.slot === 0) { NET.spectating = true; NET.watchMode = false; }
+   if (msg.slot === 0) { NET.spectating = true; NET.watchMode = false; document.body.classList.add("spectating"); }
    var _me = (msg.roster || []).filter(function (r) { return r.slot === msg.slot; })[0];
    if (_me && _me.name) { NET.myName = _me.name; var _ni = document.getElementById("playerNameInput"); if (_ni) _ni.value = _me.name; }
    showLobbyUI();
@@ -5732,14 +5795,14 @@
    if (mvp) ensureSessionEntry(mvp.slot, mvp.name).wins += 1;
    if (mvp && mvp.slot === NET.mySlot) missionProgress("roomWin", 1);
    if (mvp && mvp.slot === NET.mySlot) state.coins += 100;
-   recordRun();
+   recordRun(); if (!NET.spectating) socialOnRunEnd(state.player.score);
    broadcast({ t: "end", results: results, mvpSlot: mvp ? mvp.slot : 0, session: NET.session });
    showMvp(results, mvp ? mvp.slot : 0);
    if (isNetHost() && NET.isPublic) trackLobbyRoom();
   }
   function finishOnlineMatchGuest(msg) {
    if (msg.mvpSlot === NET.mySlot) state.coins += 100;
-   recordRun();
+   recordRun(); if (!NET.spectating) socialOnRunEnd(state.player.score);
    showMvp(msg.results || [], msg.mvpSlot);
   }
   /* Rooms UI wiring */
@@ -5865,11 +5928,14 @@
    try {
     extra = extra || {};
     var nm = null; try { nm = lbMyName() || null; } catch (e) {}
+    var meta = eventMeta();
+    for (var _ek in extra) { if (_ek !== "level" && _ek !== "wave" && _ek !== "score") meta[_ek] = extra[_ek]; }
+    try { meta.dev = socDeviceId(); } catch (e2) {}
     var row = { player_name: nm, user_id: (sbUser ? sbUser.id : null), event: ev,
      level: (extra.level != null ? extra.level : null),
      wave: (extra.wave != null ? extra.wave : null),
      score: (extra.score != null ? extra.score : null),
-     meta: eventMeta() };
+     meta: meta };
     if (sb) { sb.from("game_events").insert(row).then(function () {}, function () {}); }
     else if (window.fetch) { fetch(SUPABASE_URL + "/rest/v1/game_events", { method: "POST", headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, "Prefer": "return=minimal" }, body: JSON.stringify(row) }).catch(function () {}); }
    } catch (e) {}
@@ -6215,9 +6281,663 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
     pwaInstallBtn.hidden = true;
    });
   });
-  function shareScoreText(score, whereLabel) {
-   return "جبت " + score + " نقطة ووصلت " + whereLabel + " في فاير زون — تقدر تعمل أحسن؟ https://fire-zone-ar.netlify.app";
+  /* ===== SOCIAL (Stage D): weekly leagues, clan boss/donations/chat, friends,
+     referral, share everywhere. Built only on player_profiles + game_events +
+     Realtime broadcast/presence + local/FXS state (no new tables).
+     Honesty rule: filler league players are always labeled 🤖 bots in the UI. ===== */
+  var SOC = { tab: "league", leagueCache: null, clanCache: null, clanChannel: null, clanChanKey: null, chatMsgs: [], lastChatSend: 0, friendsCache: {} };
+  var SOC_TIERS = ["برونزي", "فضي", "ذهبي", "ماسي", "ماستر"];
+  var SOC_TIER_ICON = ["🥉", "🥈", "🥇", "💎", "👑"];
+  var SOC_BOT_NAMES = ["أبو فهد", "سارة", "كريم", "نور", "يوسف", "مريم", "عمر", "ليلى", "حسن", "فاطمة", "طارق", "هبة", "زياد", "رنا", "سامي", "دينا", "بلال", "آية", "مازن", "سلمى", "رامي", "نادية", "وليد", "ريم", "شريف", "منى", "عادل", "هالة", "فارس", "جنى"];
+  var SOC_CLAN_TIERS = [{ hp: 25000, reward: 200 }, { hp: 60000, reward: 400 }, { hp: 120000, reward: 800 }, { hp: 250000, reward: 1500 }];
+  var SOC_CLAN_QUICK = ["أحسنتم! 👏", "يلا بينا! 🔥", "محتاج مساعدة! 🆘", "الزعيم قرب يقع! 👹", "اتبرعوا للعشيرة! 🪙", "GG 🎮"];
+  function socWeekStart(wk) { return new Date(new Date(2026, 0, 5).getTime() + wk * 7 * 864e5); }
+  function socDeviceId() { try { var d = localStorage.getItem("firezone-device-v1"); if (!d) { d = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("d-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); localStorage.setItem("firezone-device-v1", d); } return d; } catch (e) { return "d-unknown"; } }
+  function socMyCode() {
+   if (!FXS.myCode) { var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", o = ""; for (var i = 0; i < 6; i++) o += chars[Math.floor(Math.random() * chars.length)]; FXS.myCode = o; saveProgress(); }
+   return FXS.myCode;
   }
+  function socBaseUrl() { return (location.origin && location.origin !== "null") ? location.origin + location.pathname : "https://fire-zone-ar.vercel.app/"; }
+  function socInviteLink() { return socBaseUrl() + "?ref=" + socMyCode() + "&friend=" + socMyCode(); }
+  function socMyName() { return lbMyName() || NET.myName || "لاعب فاير زون"; }
+  function socRankForStars(s) { if (s >= 140) return "أسطوري"; if (s >= 110) return "بلاتيني"; if (s >= 70) return "ذهبي"; if (s >= 30) return "فضي"; return "برونزي"; }
+  function socStarsOf(progress) { var t = 0; try { var ls = (progress && progress.levelStars) || {}; for (var k in ls) t += ls[k] || 0; } catch (e) {} return t; }
+  function socSeedRand(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function socQuery(build, cb) {
+   var done = false;
+   function once(v) { if (!done) { done = true; cb(v); } }
+   setTimeout(function () { once(null); }, 7000);
+   loadSupabase(function () {
+    if (!sb) { once(null); return; }
+    try { build(sb).then(function (r) { once(r && !r.error ? r.data : null); }, function () { once(null); }); }
+    catch (e) { once(null); }
+   });
+  }
+  function socShareLinks(text, url) {
+   return {
+    wa: "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
+    tg: "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text),
+    x: "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text + " " + url)
+   };
+  }
+  function socCopyText(text, okMsg) {
+   function fallback() { shareCopyLegacy(text, function (ok) { menuToast(ok ? okMsg : "معرفناش ننسخ — انسخها يدوي: " + text); }); }
+   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { menuToast(okMsg); }, fallback);
+   else fallback();
+  }
+  function socShare(text, url) {
+   if (navigator.share) { navigator.share({ title: "فاير زون | Fire Zone", text: text, url: url }).catch(function () {}); }
+   else socCopyText(text + " " + url, "✓ اتنسخ رابط المشاركة — الصقه في أي مكان");
+  }
+  /* ---------- Weekly league ---------- */
+  function socLeagueEnsureWeek() {
+   var wk = weekNumber();
+   if (FXS.leagueWeek === wk) return;
+   if (FXS.leagueLastWeek === wk - 1 && FXS.leagueLastRank > 0) {
+    var tier = FXS.leagueTier || 0;
+    if (FXS.leagueLastRank <= 5 && tier < 4) {
+     FXS.leagueTier = tier + 1; state.coins += 300;
+     setTimeout(function () { menuToast("🏆 صعدت لدوري " + SOC_TIERS[FXS.leagueTier] + "! مكافأة الصعود +300 نقطة"); sfxWin(); }, 900);
+    } else if (FXS.leagueLastRank >= 26 && tier > 0) {
+     FXS.leagueTier = tier - 1;
+     setTimeout(function () { menuToast("⬇️ نزلت لدوري " + SOC_TIERS[FXS.leagueTier] + " — الأسبوع ده فرصتك ترجع"); }, 900);
+    } else if (FXS.leagueLastRank <= 10) {
+     state.coins += 100;
+     setTimeout(function () { menuToast("🎁 مكافأة الدوري الأسبوعي: +100 نقطة (مركز " + FXS.leagueLastRank + ")"); sfxWin(); }, 900);
+    }
+   }
+   FXS.leagueWeek = wk; FXS.leagueScore = 0; saveProgress();
+  }
+  function socLeagueBots(need, wk, tier) {
+   var rand = socSeedRand(wk * 100003 + tier * 7919 + 17);
+   var names = SOC_BOT_NAMES.slice();
+   for (var i = names.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)); var tmp = names[i]; names[i] = names[j]; names[j] = tmp; }
+   var base = [3500, 8000, 15000, 26000, 42000][tier] || 3500;
+   var frac = Math.max(0, Math.min(1, (Date.now() - socWeekStart(wk).getTime()) / (7 * 864e5)));
+   var growth = 0.35 + 0.65 * frac;
+   var out = [];
+   for (var b = 0; b < need; b++) {
+    out.push({ name: names[b % names.length], score: Math.round(base * (0.25 + rand() * 1.9) * growth), bot: true });
+   }
+   return out;
+  }
+  function socLeagueCompose(real) {
+   socLeagueEnsureWeek();
+   var wk = weekNumber(), tier = FXS.leagueTier || 0;
+   var meKey = sbUser ? ("u:" + sbUser.id) : ("n:" + playerNameKey(socMyName()));
+   var myEventScore = 0, rows = [], seen = {};
+   (real || []).forEach(function (r) {
+    if (r.key === meKey) { myEventScore = Math.max(myEventScore, r.score); return; }
+    if (seen[r.key]) return; seen[r.key] = 1;
+    rows.push({ name: r.name, score: r.score, bot: false });
+   });
+   var myScore = Math.max(FXS.leagueScore || 0, myEventScore);
+   if (rows.length > 29) {
+    rows.sort(function (a, b) { return Math.abs(a.score - myScore) - Math.abs(b.score - myScore); });
+    rows = rows.slice(0, 29);
+   }
+   var realCount = rows.length;
+   if (rows.length < 29) rows = rows.concat(socLeagueBots(29 - rows.length, wk, tier));
+   rows.push({ name: socMyName(), score: myScore, bot: false, me: true });
+   rows.sort(function (a, b) { return (b.score - a.score) || ((b.me ? 1 : 0) - (a.me ? 1 : 0)); });
+   rows.forEach(function (r, i) { r.rank = i + 1; });
+   rows.realCount = realCount;
+   return rows;
+  }
+  function socFetchLeague(cb) {
+   var wk = weekNumber(), from = socWeekStart(wk).toISOString();
+   socQuery(function (db) {
+    return db.from("game_events").select("player_name,user_id,score,event").in("event", ["game_over", "level_complete"]).gte("created_at", from).order("created_at", { ascending: false }).limit(3000);
+   }, function (data) {
+    if (!data) { cb(null); return; }
+    var map = {};
+    data.forEach(function (r) {
+     if (!r.score) return;
+     var key = r.user_id ? ("u:" + r.user_id) : (r.player_name ? ("n:" + playerNameKey(r.player_name)) : null);
+     if (!key) return;
+     if (!map[key]) map[key] = { key: key, name: r.player_name || "لاعب", score: 0 };
+     map[key].score += r.score;
+     if (r.player_name) map[key].name = r.player_name;
+    });
+    cb(Object.keys(map).map(function (k) { return map[k]; }));
+   });
+  }
+  function socRenderLeague() {
+   var body = document.getElementById("socBody"); if (!body) return;
+   socLeagueEnsureWeek();
+   var wk = weekNumber(), tier = FXS.leagueTier || 0;
+   var msLeft = socWeekStart(wk + 1).getTime() - Date.now();
+   var daysLeft = Math.floor(msLeft / 864e5), hrsLeft = Math.floor((msLeft % 864e5) / 36e5);
+   function paint(real, offline) {
+    var rows = socLeagueCompose(real);
+    var me = rows.filter(function (r) { return r.me; })[0];
+    if (me) { FXS.leagueLastRank = me.rank; FXS.leagueLastWeek = wk; }
+    var html = '<div class="soc-head"><h3>' + SOC_TIER_ICON[tier] + ' دوري ' + SOC_TIERS[tier] + ' — الأسبوع ده</h3><span class="soc-note" style="margin:0">بيخلص كمان ' + daysLeft + ' يوم و' + hrsLeft + ' ساعة</span></div>';
+    html += '<p class="soc-note">نقاطك الأسبوع ده: <b style="color:#ffd23e">' + (me ? me.score : 0) + '</b> · مركزك: <b style="color:#ffd23e">' + (me ? me.rank : "—") + ' من 30</b> — كل جولة بتلعبها بتزوّد نقاطك في الدوري.</p>';
+    html += '<div class="league-legend"><span class="up">⬆ أول 5 بيصعدوا للدوري اللي فوق</span><span class="down">⬇ آخر 5 بينزلوا</span><span>اللي حواليك هم منافسينك الحقيقيين</span></div>';
+    if (offline) html += '<p class="soc-note">⚠️ معرفناش نجيب نتائج اللاعبين الحقيقيين دلوقتي (نت أو خدمة) — اللي شايفه نقاطك المحلية وبوتات مكملة الدوري.</p>';
+    else if (rows.realCount < 29) html += '<p class="soc-note">🤖 اللي عليهم علامة بوت دول بوتات مكملة الدوري لـ30 لاعب — لاعبين حقيقيين الأسبوع ده: ' + rows.realCount + ' غيرك. كل ما لاعبين أكتر يدخلوا، البوتات هتقل.</p>';
+    html += '<div class="lb-list">' + rows.map(function (r) {
+     var zone = r.rank <= 5 ? " zone-up" : (r.rank >= 26 ? " zone-down" : "");
+     var rival = me && !r.me && Math.abs(r.rank - me.rank) <= 3 ? " rival" : "";
+     return '<div class="lb-row league-row' + zone + rival + (r.me ? " me" : "") + '"><span class="lb-pos">' + r.rank + '</span><span class="lb-name">' + escapeHtml(r.name) + (r.me ? " · انت" : "") + (r.bot ? ' <span class="bot-tag">🤖 بوت</span>' : "") + '</span><span class="lb-score">' + r.score + '</span></div>';
+    }).join("") + '</div>';
+    html += '<div class="room-row" style="margin-top:12px"><button type="button" class="btn" id="socLeagueRefresh" style="flex:1">🔄 حدّث الدوري</button></div>';
+    body.innerHTML = html;
+    var rb = document.getElementById("socLeagueRefresh");
+    if (rb) rb.addEventListener("click", function () { socRenderLeague(); });
+    saveProgress();
+   }
+   body.innerHTML = '<p class="lb-empty">جاري تحميل الدوري…</p>';
+   socFetchLeague(function (real) {
+    if (SOC.tab !== "league") return;
+    SOC.leagueCache = real;
+    paint(real, !real);
+   });
+  }
+  /* ---------- Clan ---------- */
+  function socClanKey() { return FXS.clan ? playerNameKey(FXS.clan.name) : null; }
+  function socClanDmgLog(dmg) {
+   if (!FXS.clan || !(dmg > 0)) return;
+   var wk = weekNumber();
+   if (FXS.clanMyDmgWk !== wk) { FXS.clanMyDmgWk = wk; FXS.clanMyDmg = 0; }
+   FXS.clanMyDmg = (FXS.clanMyDmg || 0) + Math.round(dmg);
+   logEvent("clan_dmg", { clan: socClanKey(), dmg: Math.round(dmg), week: wk });
+  }
+  function socClanAggregate(rows, wk) {
+   var from = socWeekStart(wk).getTime();
+   var dmg = 0, donatedTotal = 0, members = {};
+   rows.forEach(function (r) {
+    var name = r.player_name || "لاعب";
+    var key = r.user_id ? ("u:" + r.user_id) : ("n:" + playerNameKey(name));
+    if (!members[key]) members[key] = { name: name, dmg: 0, donated: 0 };
+    if (r.player_name) members[key].name = r.player_name;
+    var t = Date.parse(r.created_at) || 0, meta = r.meta || {};
+    if (r.event === "clan_dmg" && t >= from) { var d = +meta.dmg || 0; dmg += d; members[key].dmg += d; }
+    else if (r.event === "clan_donate") { var a = +meta.amount || 0; donatedTotal += a; if (t >= from) members[key].donated += a; }
+   });
+   return { dmg: dmg, donatedTotal: donatedTotal, members: Object.keys(members).map(function (k) { return members[k]; }).sort(function (a, b) { return b.dmg - a.dmg; }) };
+  }
+  function socFetchClan(cb) {
+   var key = socClanKey(); if (!key) { cb(null); return; }
+   var wk = weekNumber();
+   socQuery(function (db) {
+    return db.from("game_events").select("player_name,user_id,event,meta,created_at").in("event", ["clan_dmg", "clan_donate", "clan_join"]).filter("meta->>clan", "eq", key).order("created_at", { ascending: false }).limit(2000);
+   }, function (data) {
+    if (data) { cb(socClanAggregate(data, wk)); return; }
+    socQuery(function (db) {
+     return db.from("game_events").select("player_name,user_id,event,meta,created_at").in("event", ["clan_dmg", "clan_donate", "clan_join"]).order("created_at", { ascending: false }).limit(2000);
+    }, function (d2) {
+     if (!d2) { cb(null); return; }
+     cb(socClanAggregate(d2.filter(function (r) { return r.meta && r.meta.clan === key; }), wk));
+    });
+   });
+  }
+  function socClanLevel(donatedTotal) { return Math.min(10, 1 + Math.floor(Math.sqrt(Math.max(0, donatedTotal) / 400))); }
+  function socClanSet(name) {
+   var nm = String(name || "").trim().slice(0, 20);
+   if (nm.length < 3) { sfxError(); menuToast("اسم العشيرة لازم 3 حروف على الأقل"); return false; }
+   FXS.clan = { name: nm, tag: nm.slice(0, 3).toUpperCase() };
+   FXS.clanGoal = FXS.clanGoal || 0;
+   saveProgress();
+   logEvent("clan_join", { clan: socClanKey() });
+   socJoinClanChat();
+   return true;
+  }
+  function socRenderClan() {
+   var body = document.getElementById("socBody"); if (!body) return;
+   if (!FXS.clan && !clanUnlocked()) {
+    body.innerHTML = '<div class="fx-panel"><h3>🏰 العشيرة</h3><p>🔒 العشيرة بتتفتح بعد ما تخلص المستوى 15 — باقي ' + Math.max(0, 15 - completedMaxLevel()) + ' مستوى. ساعتها هتقدر تعمل عشيرة أو تنضم لواحدة وتواجهوا زعيم العشيرة كل أسبوع مع بعض.</p></div>';
+    return;
+   }
+   if (!FXS.clan) {
+    body.innerHTML = '<div class="fx-panel"><h3>🏰 العشيرة</h3>' +
+     '<p class="soc-note">لسه معندكش عشيرة. اعمل واحدة وادعو صحابك باسمها، أو انضم لعشيرة صاحبك بكتابة اسمها بالظبط. كل أسبوع فيه <b>زعيم عشيرة</b> بتواجهوه مع بعض: ضرركم بيتجمع على شريط صحة واحد ومكافآت على مراحل.</p>' +
+     '<div class="room-row"><input id="socClanName" class="clan-chat-input" maxlength="20" placeholder="اسم العشيرة" /><button type="button" class="btn" id="socClanCreate">🏰 اعمل عشيرة</button><button type="button" class="btn" id="socClanJoin" style="background:var(--accent)">انضم</button></div></div>';
+    var doSet = function () { var inp = document.getElementById("socClanName"); if (socClanSet(inp ? inp.value : "")) { menuToast("🏰 أهلاً بيك في عشيرة " + FXS.clan.name + "!"); sfxWin(); socRenderClan(); } };
+    document.getElementById("socClanCreate").addEventListener("click", doSet);
+    document.getElementById("socClanJoin").addEventListener("click", doSet);
+    return;
+   }
+   var wk = weekNumber();
+   body.innerHTML = '<p class="lb-empty">جاري تحميل العشيرة…</p>';
+   socJoinClanChat();
+   socFetchClan(function (agg) {
+    if (SOC.tab !== "clan") return;
+    SOC.clanCache = agg;
+    var myDmg = (FXS.clanMyDmgWk === wk) ? (FXS.clanMyDmg || 0) : 0;
+    var totalDmg = agg ? Math.max(agg.dmg, myDmg) : myDmg;
+    var donatedTotal = Math.max(agg ? agg.donatedTotal : 0, FXS.clanDonated || 0);
+    var lvl = socClanLevel(donatedTotal);
+    var lvlIcon = lvl >= 8 ? "🌋" : lvl >= 5 ? "👑" : lvl >= 3 ? "🏰" : lvl >= 2 ? "🏠" : "🏕️";
+    var nextTier = null, prevHp = 0;
+    for (var i = 0; i < SOC_CLAN_TIERS.length; i++) { if (totalDmg < SOC_CLAN_TIERS[i].hp) { nextTier = i; break; } prevHp = SOC_CLAN_TIERS[i].hp; }
+    var barPct = nextTier === null ? 100 : Math.min(100, Math.round((totalDmg - prevHp) / (SOC_CLAN_TIERS[nextTier].hp - prevHp) * 100));
+    var html = '<div class="soc-head"><h3>' + lvlIcon + ' عشيرة ' + escapeHtml(FXS.clan.name) + ' [' + escapeHtml(FXS.clan.tag || "") + ']</h3><span class="soc-note" style="margin:0">مستوى العشيرة ' + lvl + ' · <span id="clanOnline">🟢 …</span></span></div>';
+    html += '<div class="fx-panel"><h3>👹 زعيم العشيرة — الأسبوع ده</h3>' +
+     '<p class="soc-note">ضرر العشيرة المجمع: <b style="color:#ffd23e">' + totalDmg.toLocaleString("en-US") + '</b>' + (nextTier !== null ? ' / ' + SOC_CLAN_TIERS[nextTier].hp.toLocaleString("en-US") + ' للمرحلة الجاية (مكافأة ' + SOC_CLAN_TIERS[nextTier].reward + ' نقطة لكل عضو)' : ' — وقّعتوا الزعيم بكل مراحله الأسبوع ده! 🏆') + '<br>ضررك انت الأسبوع ده: <b>' + myDmg.toLocaleString("en-US") + '</b> — بيزيد من قتل الزعماء ومن كل جولة بتلعبها.</p>' +
+     '<div class="fx-bar"><div class="fx-bar-fill" style="width:' + barPct + '%"></div></div>';
+    SOC_CLAN_TIERS.forEach(function (t, ti) {
+     var reached = totalDmg >= t.hp;
+     var claimed = !!((FXS.clanClaimed || {})[wk + "_" + ti]);
+     html += '<div class="room-row" style="align-items:center;margin-top:6px"><span style="flex:1;font-weight:900">' + (reached ? "✅" : "⬜") + ' مرحلة ' + (ti + 1) + ': ' + t.hp.toLocaleString("en-US") + ' ضرر — مكافأة ' + t.reward + ' نقطة</span>' +
+      (reached && !claimed ? '<button type="button" class="btn soc-clan-claim" data-tier="' + ti + '">استلم +' + t.reward + '</button>' : (claimed ? '<span class="soc-note" style="margin:0">اتاخدت ✓</span>' : "")) + '</div>';
+    });
+    if (!agg) html += '<p class="soc-note">⚠️ معرفناش نجيب ضرر باقي الأعضاء دلوقتي — اللي شايفه ضررك المحلي بس.</p>';
+    html += '</div>';
+    html += '<div class="fx-panel"><h3>🪙 تبرعات العشيرة</h3><p class="soc-note">اتبرع بنقاط مكافآت عشان ترفع مستوى العشيرة (شكل ومكانة بس — مفيش قوة إضافية). إجمالي تبرعات العشيرة: <b>' + donatedTotal.toLocaleString("en-US") + '</b> · نقاطك: <b>' + state.coins + '</b></p>' +
+     '<div class="room-row"><button type="button" class="btn soc-donate" data-amt="50">اتبرع 50</button><button type="button" class="btn soc-donate" data-amt="100">اتبرع 100</button><button type="button" class="btn soc-donate" data-amt="500">اتبرع 500</button></div></div>';
+    var members = agg ? agg.members : [];
+    html += '<div class="fx-panel"><h3>👥 أعضاء العشيرة ومساهمتهم الأسبوع ده</h3>';
+    if (members.length) {
+     html += '<div class="lb-list">' + members.map(function (m, i) {
+      var isMe = playerNameKey(m.name) === playerNameKey(socMyName());
+      return '<div class="lb-row' + (isMe ? " me" : "") + '"><span class="lb-pos">' + (i + 1) + '</span><span class="lb-name">' + escapeHtml(m.name) + (isMe ? " · انت" : "") + '</span><span class="lb-wave">ضرر ' + m.dmg.toLocaleString("en-US") + '</span><span class="lb-score">🪙 ' + m.donated + '</span></div>';
+     }).join("") + '</div>';
+    } else {
+     html += '<p class="soc-note">لسه مفيش مساهمات مسجلة الأسبوع ده — العب جولة وابدأ الضرر، وادعو صحابك ينضموا باسم العشيرة: <b>' + escapeHtml(FXS.clan.name) + '</b></p>';
+    }
+    html += '<div class="share-row"><button type="button" class="btn" id="socClanInviteShare">📣 ادعو صحابك للعشيرة</button><button type="button" class="btn-ghost-dark" id="socClanLeave">اخرج من العشيرة</button></div></div>';
+    html += '<div class="fx-panel"><h3>💬 دردشة العشيرة</h3><div class="quick-row" id="clanQuick"></div>' +
+     '<div class="chat-log" id="clanChatLog" style="max-height:220px"></div>' +
+     '<div class="room-row" style="margin-top:10px"><input id="clanChatInput" class="clan-chat-input" maxlength="120" placeholder="اكتب رسالة لعشيرتك…" autocomplete="off" /><button type="button" class="btn" id="clanChatSend">ابعت</button></div>' +
+     '<p class="soc-note">خليك محترم — الشتايم بتتفلتر، وتقدر تكتم أو تبلّغ عن أي حد من زرار جنب رسالته.</p></div>';
+    body.innerHTML = html;
+    body.querySelectorAll(".soc-clan-claim").forEach(function (b) {
+     b.addEventListener("click", function () {
+      var ti = parseInt(b.getAttribute("data-tier"), 10);
+      FXS.clanClaimed = FXS.clanClaimed || {};
+      if (FXS.clanClaimed[wk + "_" + ti]) return;
+      FXS.clanClaimed[wk + "_" + ti] = true;
+      state.coins += SOC_CLAN_TIERS[ti].reward;
+      if (ti === SOC_CLAN_TIERS.length - 1) { FXS.titlesWon = FXS.titlesWon || {}; FXS.titlesWon.clanboss = true; }
+      saveProgress(); sfxWin(); menuToast("🎁 مكافأة زعيم العشيرة: +" + SOC_CLAN_TIERS[ti].reward + " نقطة");
+      socRenderClan();
+     });
+    });
+    body.querySelectorAll(".soc-donate").forEach(function (b) {
+     b.addEventListener("click", function () {
+      var amt = parseInt(b.getAttribute("data-amt"), 10);
+      if (state.coins < amt) { sfxError(); menuToast("ناقصك نقاط — معاك " + state.coins + " بس"); return; }
+      state.coins -= amt; FXS.clanDonated = (FXS.clanDonated || 0) + amt;
+      saveProgress();
+      logEvent("clan_donate", { clan: socClanKey(), amount: amt, week: wk });
+      sfxWin(); menuToast("🪙 اتبرعت بـ" + amt + " نقطة لعشيرتك — عاش!");
+      socRenderClan();
+     });
+    });
+    var inv = document.getElementById("socClanInviteShare");
+    if (inv) inv.addEventListener("click", function () {
+     socShare("انضم لعشيرتي «" + FXS.clan.name + "» في فاير زون وواجه معانا زعيم العشيرة كل أسبوع! ادخل من الاجتماعي ← العشيرة واكتب اسم العشيرة.", socInviteLink());
+    });
+    var lv = document.getElementById("socClanLeave");
+    if (lv) lv.addEventListener("click", function () {
+     FXS.clan = null; saveProgress(); socLeaveClanChat();
+     menuToast("خرجت من العشيرة");
+     socRenderClan();
+    });
+    var quick = document.getElementById("clanQuick");
+    if (quick) SOC_CLAN_QUICK.forEach(function (txt) {
+     var b = document.createElement("button"); b.type = "button"; b.textContent = txt;
+     b.addEventListener("click", function () { socSendClanChat(txt); });
+     quick.appendChild(b);
+    });
+    socPaintClanChat();
+    var sendBtn = document.getElementById("clanChatSend"), inp = document.getElementById("clanChatInput");
+    if (sendBtn && inp) {
+     sendBtn.addEventListener("click", function () { socSendClanChat(inp.value); inp.value = ""; });
+     inp.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") { socSendClanChat(inp.value); inp.value = ""; } });
+    }
+    socUpdateClanOnline();
+   });
+  }
+  /* Clan chat: Realtime broadcast on a per-clan channel, preset + filtered free text */
+  var SOC_BAD_WORDS = ["كسم", "شرموط", "عرص", "منيك", "متناك", "قحبه", "طيز", "زبي", "خول", "ابن الكلب", "ابن الوسخه", "نيك", "وسخ", "كلب", "fuck", "shit", "bitch", "asshole", "dick", "pussy", "whore", "bastard"];
+  function socNormalizeTxt(s) {
+   return String(s || "").toLowerCase().replace(/[ً-ٰٟ]/g, "").replace(/ـ/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/(.)\1{2,}/g, "$1$1");
+  }
+  function socFilterTxt(txt) {
+   var words = String(txt || "").split(/\s+/);
+   var norms = words.map(function (w) { return socNormalizeTxt(w); });
+   var bads = SOC_BAD_WORDS.map(function (w) { return socNormalizeTxt(w); });
+   for (var i = 0; i < words.length; i++) {
+    if (i + 1 < words.length && bads.indexOf(norms[i] + " " + norms[i + 1]) >= 0) { words[i] = "***"; words[i + 1] = "***"; i++; continue; }
+    for (var j = 0; j < bads.length; j++) {
+     var bad = bads[j];
+     if (bad.indexOf(" ") >= 0) continue;
+     if (bad.length <= 3 ? (norms[i] === bad || norms[i].indexOf(bad) === 0) : norms[i].indexOf(bad) >= 0) { words[i] = "***"; break; }
+    }
+   }
+   return words.join(" ");
+  }
+  function socClanChannelName(key) { var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0; return "clan-" + h.toString(36); }
+  function socJoinClanChat() {
+   var key = socClanKey(); if (!key) return;
+   if (SOC.clanChannel && SOC.clanChanKey === key) { socUpdateClanOnline(); return; }
+   socLeaveClanChat();
+   loadSupabase(function () {
+    if (!sb || socClanKey() !== key) return;
+    var ch = sb.channel(socClanChannelName(key), { config: { broadcast: { self: false }, presence: { key: NET.clientId } } });
+    SOC.clanChannel = ch; SOC.clanChanKey = key;
+    ch.on("broadcast", { event: "clanChat" }, function (payload) {
+     var m = payload && payload.payload ? payload.payload : payload;
+     if (!m || !m.txt) return;
+     var name = String(m.name || "لاعب").slice(0, 20);
+     if ((FXS.muted || {})[playerNameKey(name)]) return;
+     SOC.chatMsgs.push({ name: name, txt: socFilterTxt(String(m.txt).slice(0, 120)) });
+     if (SOC.chatMsgs.length > 50) SOC.chatMsgs.shift();
+     socPaintClanChat();
+     if (!state.playing && SOC.tab !== "clan") menuToast("💬 " + name + " في دردشة العشيرة: " + String(m.txt).slice(0, 40));
+    });
+    ch.on("presence", { event: "sync" }, function () { socUpdateClanOnline(); });
+    ch.subscribe(function (status) {
+     if (SOC.clanChannel !== ch) return;
+     if (status === "SUBSCRIBED") { try { var r = ch.track({ name: socMyName() }); if (r && r.then) r.then(null, function () {}); } catch (e) {} socUpdateClanOnline(); }
+    });
+   });
+  }
+  function socLeaveClanChat() {
+   var ch = SOC.clanChannel; SOC.clanChannel = null; SOC.clanChanKey = null;
+   if (ch && typeof sb !== "undefined" && sb) { try { sb.removeChannel(ch); } catch (e) {} }
+  }
+  function socUpdateClanOnline() {
+   var el = document.getElementById("clanOnline"); if (!el) return;
+   var n = 0;
+   try { var st = SOC.clanChannel ? SOC.clanChannel.presenceState() : null; if (st) Object.keys(st).forEach(function (k) { n += (st[k] || []).length; }); } catch (e) {}
+   el.textContent = n > 0 ? ("🟢 " + n + " أونلاين دلوقتي") : "⚪ محدش أونلاين دلوقتي";
+  }
+  function socPaintClanChat() {
+   var log = document.getElementById("clanChatLog"); if (!log) return;
+   if (!SOC.chatMsgs.length) { log.innerHTML = '<div>لسه مفيش رسايل — ابدأ انت الكلام 👋</div>'; return; }
+   log.innerHTML = SOC.chatMsgs.map(function (m, i) {
+    var mine = playerNameKey(m.name) === playerNameKey(socMyName());
+    return '<div><b>' + escapeHtml(m.name) + ':</b> ' + escapeHtml(m.txt) +
+     (mine ? "" : '<span class="chat-msg-actions"><button type="button" data-mute="' + i + '">كتم</button><button type="button" data-report="' + i + '">بلاغ</button></span>') + '</div>';
+   }).join("");
+   log.querySelectorAll("[data-mute]").forEach(function (b) {
+    b.addEventListener("click", function () {
+     var m = SOC.chatMsgs[parseInt(b.getAttribute("data-mute"), 10)]; if (!m) return;
+     FXS.muted = FXS.muted || {}; FXS.muted[playerNameKey(m.name)] = true; saveProgress();
+     SOC.chatMsgs = SOC.chatMsgs.filter(function (x) { return playerNameKey(x.name) !== playerNameKey(m.name); });
+     menuToast("🔇 كتمت " + m.name + " — مش هتشوف رسايله تاني");
+     socPaintClanChat();
+    });
+   });
+   log.querySelectorAll("[data-report]").forEach(function (b) {
+    b.addEventListener("click", function () {
+     var m = SOC.chatMsgs[parseInt(b.getAttribute("data-report"), 10)]; if (!m) return;
+     logEvent("chat_report", { clan: socClanKey(), target: m.name, txt: m.txt.slice(0, 80) });
+     FXS.muted = FXS.muted || {}; FXS.muted[playerNameKey(m.name)] = true; saveProgress();
+     SOC.chatMsgs = SOC.chatMsgs.filter(function (x) { return playerNameKey(x.name) !== playerNameKey(m.name); });
+     menuToast("🚩 اتبعت البلاغ واتكتم " + m.name);
+     socPaintClanChat();
+    });
+   });
+   log.scrollTop = log.scrollHeight;
+  }
+  function socSendClanChat(txt) {
+   txt = socFilterTxt(String(txt || "").trim().slice(0, 120));
+   if (!txt || !FXS.clan) return;
+   var now = Date.now();
+   if (now - SOC.lastChatSend < 1200) { menuToast("استنى ثانية بين كل رسالة والتانية"); return; }
+   SOC.lastChatSend = now;
+   SOC.chatMsgs.push({ name: socMyName(), txt: txt });
+   if (SOC.chatMsgs.length > 50) SOC.chatMsgs.shift();
+   socPaintClanChat();
+   socJoinClanChat();
+   if (SOC.clanChannel) {
+    try { var r = SOC.clanChannel.send({ type: "broadcast", event: "clanChat", payload: { name: socMyName(), txt: txt, at: now } }); if (r && r.then) r.then(null, function () {}); } catch (e) {}
+   }
+  }
+  /* ---------- Friends ---------- */
+  function socLookupPlayer(query, cb) {
+   var q = String(query || "").trim(); if (!q) { cb(null); return; }
+   socQuery(function (db) {
+    return db.from("player_profiles").select("username,best_score,best_wave,progress").ilike("username", q).limit(1);
+   }, function (data) {
+    if (data && data.length) { cb(data[0]); return; }
+    socQuery(function (db) {
+     return db.from("player_profiles").select("username,best_score,best_wave,progress").filter("progress->fx->>myCode", "eq", q.toUpperCase()).limit(1);
+    }, function (d2) { cb(d2 && d2.length ? d2[0] : null); });
+   });
+  }
+  function socAddFriendByQuery(query, done) {
+   socLookupPlayer(query, function (p) {
+    if (!p || !p.username) { if (done) done(false, "مش لاقيين لاعب بالاسم أو الكود ده — اتأكد إنه مسجّل دخوله في اللعبة وكاتب الاسم صح."); return; }
+    if (playerNameKey(p.username) === playerNameKey(socMyName())) { if (done) done(false, "ده انت يا بطل 😄"); return; }
+    FXS.friends = FXS.friends || {};
+    var k = playerNameKey(p.username);
+    if (FXS.friends[k]) { if (done) done(false, p.username + " صاحبك أصلاً."); return; }
+    FXS.friends[k] = { name: p.username, addedAt: Date.now() };
+    SOC.friendsCache[k] = p;
+    saveProgress();
+    if (done) done(true, "👥 اتضاف " + p.username + " لصحابك!");
+   });
+  }
+  function socRenderFriends() {
+   var body = document.getElementById("socBody"); if (!body) return;
+   var friends = FXS.friends || {};
+   var keys = Object.keys(friends);
+   var html = '<div class="fx-panel"><h3>👥 صحابك</h3>' +
+    '<p class="soc-note">كودك: <b style="color:#ffd23e">' + socMyCode() + '</b> — ابعته لصحابك يضيفوك بيه، أو ابعت رابط الدعوة وهنضيفكم لبعض تلقائياً.</p>' +
+    '<div class="room-row"><input id="socFriendInput" class="clan-chat-input" maxlength="24" placeholder="اسم صاحبك أو كوده" autocomplete="off" /><button type="button" class="btn" id="socFriendAdd">ضيف صاحب</button></div>' +
+    '<p class="soc-note" id="socFriendMsg"></p>' +
+    '<div class="share-row"><button type="button" class="btn" id="socFriendInvite">📣 ابعت رابط الدعوة</button><button type="button" class="btn-ghost-dark" id="socFriendCopy">📋 انسخ الرابط</button></div></div>';
+   html += '<div id="socFriendsList"><p class="lb-empty">' + (keys.length ? "جاري تحميل صحابك…" : "لسه معندكش صحاب هنا — ضيف أول صاحب بالاسم أو الكود.") + '</p></div>';
+   body.innerHTML = html;
+   var addBtn = document.getElementById("socFriendAdd"), inp = document.getElementById("socFriendInput"), msg = document.getElementById("socFriendMsg");
+   function doAdd() {
+    if (msg) msg.textContent = "بندور…";
+    socAddFriendByQuery(inp ? inp.value : "", function (ok, text) {
+     if (msg) msg.textContent = text;
+     if (ok) { sfxWin(); socRenderFriends(); } else sfxError();
+    });
+   }
+   if (addBtn) addBtn.addEventListener("click", doAdd);
+   if (inp) inp.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") doAdd(); });
+   var inv = document.getElementById("socFriendInvite");
+   if (inv) inv.addEventListener("click", function () { socShare("العب معايا فاير زون! ادخل من الرابط ده وهنبقى صحاب في اللعبة، ولو خلّصت أول مستوى هتاخد +300 نقطة هدية.", socInviteLink()); });
+   var cp = document.getElementById("socFriendCopy");
+   if (cp) cp.addEventListener("click", function () { socCopyText(socInviteLink(), "✓ اتنسخ رابط الدعوة"); });
+   if (!keys.length) return;
+   var names = keys.map(function (k) { return friends[k].name; });
+   socQuery(function (db) {
+    return db.from("player_profiles").select("username,best_score,best_wave,progress").in("username", names).limit(100);
+   }, function (data) {
+    if (SOC.tab !== "friends") return;
+    (data || []).forEach(function (p) { if (p.username) SOC.friendsCache[playerNameKey(p.username)] = p; });
+    var list = document.getElementById("socFriendsList"); if (!list) return;
+    var rows = keys.map(function (k) {
+     var f = friends[k], p = SOC.friendsCache[k];
+     var stars = p ? socStarsOf(p.progress) : null;
+     return { key: k, name: f.name, best: p ? (p.best_score || 0) : null, wave: p ? (p.best_wave || 0) : null, stars: stars };
+    }).sort(function (a, b) { return (b.best || 0) - (a.best || 0); });
+    list.innerHTML = '<div class="lb-list">' + rows.map(function (r) {
+     return '<div class="lb-row"><span class="lb-name">' + escapeHtml(r.name) + '</span>' +
+      '<span class="lb-wave">' + (r.stars === null ? "بياناته مش ظاهرة دلوقتي" : "★ " + r.stars + " · رتبة " + socRankForStars(r.stars) + " · موجة " + r.wave) + '</span>' +
+      '<span class="lb-score">' + (r.best === null ? "—" : r.best) + '</span>' +
+      '<span class="friend-actions"><button type="button" data-challenge="' + escapeHtml(r.name) + '">⚔️ تحدّاه</button><button type="button" data-unfriend="' + escapeHtml(r.key) + '">شيل</button></span></div>';
+    }).join("") + '</div>' +
+     '<p class="soc-note">⚔️ التحدي: بيبعت لصاحبك رابط فيه أفضل سكور ليك — لو كسره بياخد +150 نقطة.</p>';
+    list.querySelectorAll("[data-challenge]").forEach(function (b) {
+     b.addEventListener("click", function () {
+      var target = Math.max(1, state.bestScore || 0);
+      var link = socBaseUrl() + "?challenge=" + target + "&from=" + encodeURIComponent(socMyName());
+      socShare("⚔️ تحدي فاير زون: أنا جبت " + target + " نقطة — تقدر تكسر رقمي؟ لو كسرته هتاخد +150 نقطة!", link);
+     });
+    });
+    list.querySelectorAll("[data-unfriend]").forEach(function (b) {
+     b.addEventListener("click", function () {
+      var k = b.getAttribute("data-unfriend");
+      if (FXS.friends && FXS.friends[k]) { delete FXS.friends[k]; saveProgress(); socRenderFriends(); }
+     });
+    });
+   });
+  }
+  /* ---------- Referral / invite ---------- */
+  function socRefreshReferrals(cb) {
+   var code = socMyCode();
+   function count(rows) {
+    if (rows) {
+     var seen = {};
+     rows.forEach(function (r) { var id = (r.meta && r.meta.dev) || r.user_id; if (id) seen[id] = 1; });
+     var n = Object.keys(seen).length;
+     if (n > (FXS.refCount || 0)) { FXS.refCount = n; saveProgress(); }
+     if ((FXS.refCount || 0) >= 1) { FXS.titlesWon = FXS.titlesWon || {}; FXS.titlesWon.ref1 = true; }
+     checkSkinUnlocks();
+    }
+    if (cb) cb();
+   }
+   socQuery(function (db) {
+    return db.from("game_events").select("user_id,meta").eq("event", "ref_complete").filter("meta->>ref", "eq", code).limit(500);
+   }, function (data) {
+    if (data) { count(data); return; }
+    socQuery(function (db) {
+     return db.from("game_events").select("user_id,meta").eq("event", "ref_complete").limit(500);
+    }, function (d2) {
+     count(d2 ? d2.filter(function (r) { return r.meta && r.meta.ref === code; }) : null);
+    });
+   });
+  }
+  function socRenderInvite() {
+   var body = document.getElementById("socBody"); if (!body) return;
+   var link = socInviteLink();
+   var links = socShareLinks("العب معايا فاير زون! خلّص أول مستوى وخد +300 نقطة هدية، وهنبقى صحاب في اللعبة.", link);
+   var count = FXS.refCount || 0, claimed = FXS.refClaimed || 0, pending = Math.max(0, count - claimed);
+   body.innerHTML = '<div class="fx-panel"><h3>🎁 ادعو صحابك واكسبوا انتوا الاتنين</h3>' +
+    '<p class="soc-note">ابعت رابط الدعوة لصاحبك: لما يدخل منه ويخلّص <b>المستوى الأول</b>، هو ياخد <b>+300 نقطة</b> وانت تاخد <b>+300 نقطة</b> عنه. أول دعوة ناجحة بتفتح لقب «سفير فاير زون»، و3 دعوات بتفتح سكن «السفير».</p>' +
+    '<div class="soc-code-big">' + socMyCode() + '</div>' +
+    '<div class="share-row">' +
+    '<button type="button" class="btn" id="socInviteShare">📣 شارك الدعوة</button>' +
+    '<a class="btn-ghost-dark" href="' + links.wa + '" target="_blank" rel="noopener">واتساب</a>' +
+    '<a class="btn-ghost-dark" href="' + links.tg + '" target="_blank" rel="noopener">تيليجرام</a>' +
+    '<a class="btn-ghost-dark" href="' + links.x + '" target="_blank" rel="noopener">X</a>' +
+    '<button type="button" class="btn-ghost-dark" id="socInviteCopy">📋 انسخ الرابط</button></div>' +
+    '<p class="soc-note">دعوات ناجحة: <b style="color:#ffd23e">' + count + '</b> · استلمت مكافآت عن: <b>' + claimed + '</b>' + (pending > 0 ? ' · جاهز للاستلام: <b style="color:#7be3a8">' + pending + ' × 300 نقطة</b>' : "") + '</p>' +
+    (pending > 0 ? '<div class="room-row"><button type="button" class="btn" id="socRefClaim" style="flex:1">🎁 استلم +' + (pending * 300) + ' نقطة</button></div>' : "") +
+    '<div class="room-row" style="margin-top:8px"><button type="button" class="btn-ghost-dark" id="socRefRefresh" style="flex:1">🔄 حدّث عدد الدعوات</button></div>' +
+    '<p class="soc-note">المكافأة مرة واحدة لكل صاحب جديد، ولازم يخلّص المستوى الأول من رابطك.</p></div>';
+   var sh = document.getElementById("socInviteShare");
+   if (sh) sh.addEventListener("click", function () { socShare("العب معايا فاير زون! خلّص أول مستوى وخد +300 نقطة هدية، وهنبقى صحاب في اللعبة.", link); });
+   var cp = document.getElementById("socInviteCopy");
+   if (cp) cp.addEventListener("click", function () { socCopyText(link, "✓ اتنسخ رابط الدعوة"); });
+   var cl = document.getElementById("socRefClaim");
+   if (cl) cl.addEventListener("click", function () {
+    var pend = Math.max(0, (FXS.refCount || 0) - (FXS.refClaimed || 0));
+    if (pend <= 0) return;
+    FXS.refClaimed = FXS.refCount;
+    state.coins += pend * 300;
+    if ((FXS.refCount || 0) >= 1) { FXS.titlesWon = FXS.titlesWon || {}; FXS.titlesWon.ref1 = true; }
+    saveProgress(); checkSkinUnlocks(); sfxWin();
+    menuToast("🎁 استلمت مكافآت الدعوات: +" + (pend * 300) + " نقطة");
+    socRenderInvite();
+   });
+   var rf = document.getElementById("socRefRefresh");
+   if (rf) rf.addEventListener("click", function () { socRefreshReferrals(function () { if (SOC.tab === "invite") socRenderInvite(); }); });
+  }
+  /* ---------- Social screen shell ---------- */
+  function renderSocial(tab) {
+   if (tab) SOC.tab = tab;
+   document.querySelectorAll("[data-soc-tab]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-soc-tab") === SOC.tab); });
+   var body = document.getElementById("socBody"); if (!body) return;
+   if (!systemUnlocked("social")) {
+    body.innerHTML = '<div class="fx-panel"><h3>🔒 الاجتماعي</h3><p>الدوري والأصدقاء والدعوات بيفتحوا بعد ما تخلص المستوى 5 — باقي ' + Math.max(0, 5 - completedMaxLevel()) + ' مستوى.</p></div>';
+    return;
+   }
+   if (SOC.tab === "clan") socRenderClan();
+   else if (SOC.tab === "friends") socRenderFriends();
+   else if (SOC.tab === "invite") { socRenderInvite(); socRefreshReferrals(function () { if (SOC.tab === "invite") socRenderInvite(); }); }
+   else socRenderLeague();
+  }
+  function renderChallengeBanner() {
+   var el = document.getElementById("challengeBanner"); if (!el) return;
+   var t = FXS.challengeTarget;
+   if (t && t.score > 0) {
+    el.hidden = false;
+    el.textContent = "⚔️ تحدي من " + (t.from || "صاحبك") + ": اكسر " + t.score + " نقطة في أي جولة وخد +150 نقطة!";
+   } else el.hidden = true;
+  }
+  function socRefreshGhostBtn() {
+   var has = !!(FXS.ghost && FXS.ghost.length > 2);
+   ["ghostRaceBtn", "ghostRaceBtn2"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) { b.hidden = !has; b.textContent = "👻 العب ضد شبح أحسن جولة (" + (FXS.ghostScore || 0) + ")"; }
+   });
+  }
+  /* ---------- Run hooks (called from endGame / completeLevel / online finish / boss kill) ---------- */
+  function socialOnRunEnd(score) {
+   try {
+    score = Math.round(score || 0);
+    if (score <= 0) return;
+    socLeagueEnsureWeek();
+    FXS.leagueScore = (FXS.leagueScore || 0) + score;
+    if (FXS.clan) socClanDmgLog(Math.max(1, Math.round(score / 10)));
+    if (FXS.challengeTarget && FXS.challengeTarget.score && score > FXS.challengeTarget.score) {
+     var from = FXS.challengeTarget.from || "صاحبك";
+     FXS.challengeTarget = null; state.coins += 150;
+     setTimeout(function () { showWaveBanner("🏆 كسرت تحدي " + from + "! +150 نقطة"); sfxWin(); }, 1300);
+    }
+    if (SOC.leagueCache) {
+     var rows = socLeagueCompose(SOC.leagueCache);
+     var me = rows.filter(function (r) { return r.me; })[0];
+     if (me) { FXS.leagueLastRank = me.rank; FXS.leagueLastWeek = weekNumber(); }
+    }
+    saveProgress(); renderChallengeBanner();
+   } catch (e) {}
+  }
+  function socialOnBossKill(e) { try { if (FXS.clan && e) socClanDmgLog(Math.max(1, Math.round(e.maxHp || 0))); } catch (err) {} }
+  function socialOnLevelComplete(level) {
+   try {
+    if (level === 1 && FXS.refBy && FXS.refBy.code && !(FXS.refDone && FXS.refDone.done)) {
+     FXS.refDone = { done: 1 };
+     state.coins += 300;
+     logEvent("ref_complete", { ref: FXS.refBy.code });
+     setTimeout(function () { showWaveBanner("🎁 مكافأة الدعوة: +300 نقطة — أهلاً بيك في فاير زون!"); sfxWin(); }, 1000);
+     saveProgress();
+    }
+   } catch (e) {}
+  }
+  /* ---------- Boot params: ?ref= / ?friend= / ?challenge= ---------- */
+  function socBootParams() {
+   try {
+    var q = new URLSearchParams(location.search);
+    var ref = (q.get("ref") || "").toUpperCase(), fr = (q.get("friend") || "").toUpperCase();
+    var ch = parseInt(q.get("challenge") || "", 10), from = String(q.get("from") || "").slice(0, 20);
+    if (/^[A-Z0-9]{6}$/.test(ref) && ref !== socMyCode() && !(FXS.refBy && FXS.refBy.code) && completedMaxLevel() === 0) {
+     FXS.refBy = { code: ref, at: Date.now() }; saveProgress();
+     setTimeout(function () { menuToast("🎁 صاحبك دعاك لفاير زون — خلّص المستوى الأول وخد +300 نقطة!"); }, 900);
+    }
+    if (/^[A-Z0-9]{6}$/.test(fr) && fr !== socMyCode()) {
+     socLookupPlayer(fr, function (p) {
+      if (p && p.username) {
+       FXS.friends = FXS.friends || {};
+       var k = playerNameKey(p.username);
+       if (!FXS.friends[k]) { FXS.friends[k] = { name: p.username, addedAt: Date.now() }; saveProgress(); menuToast("👥 اتضاف " + p.username + " لصحابك!"); }
+      }
+     });
+    }
+    if (ch > 0) {
+     FXS.challengeTarget = { score: ch, from: from, at: Date.now() }; saveProgress();
+     setTimeout(function () { menuToast("⚔️ تحدي من " + (from || "صاحبك") + ": اكسر " + ch + " نقطة وخد +150!"); }, 900);
+    }
+    renderChallengeBanner();
+   } catch (e) {}
+  }
+  (function bindSocial() {
+   document.querySelectorAll("[data-soc-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { tone(660, 0.05, "square", 0.04); renderSocial(b.getAttribute("data-soc-tab")); });
+   });
+   ["ghostRaceBtn", "ghostRaceBtn2"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function () { FXS.ghostOn = true; saveProgress(); startRun("endless"); });
+   });
+   socBootParams();
+   if (FXS.clan) socJoinClanChat();
+  })();
+  function shareScoreText(score, whereLabel) {
+   return "جبت " + score + " نقطة ووصلت " + whereLabel + " في فاير زون — تقدر تعمل أحسن؟ العب من هنا وخلّص أول مستوى وخد +300 نقطة هدية:";
+  }
+  function shareScoreUrl() { return socBaseUrl() + "?ref=" + socMyCode() + "&friend=" + socMyCode(); }
   function shareCopyLegacy(text, done) {
    try {
     var ta = document.createElement("textarea");
@@ -6251,15 +6971,21 @@ applyPreset("classic"); applyControlMode("joystick", true); syncFsButtons(); fit
   }
   function shareResult(score, whereLabel, waEl, noteEl) {
    var text = shareScoreText(score, whereLabel);
-   if (waEl) waEl.href = "https://wa.me/?text=" + encodeURIComponent(text);
-   function textOnly() { if (navigator.share) { navigator.share({ title: "فاير زون | Fire Zone", text: text }).then(function () { if (noteEl) noteEl.hidden = true; }).catch(function () { shareCopyFallback(text, waEl, noteEl); }); } else { shareCopyFallback(text, waEl, noteEl); } }
+   var url = shareScoreUrl();
+   var links = socShareLinks(text, url);
+   if (waEl) { waEl.href = links.wa; waEl.hidden = false; }
+   var tgEl = waEl ? document.getElementById(waEl.id.replace(/Wa$/, "Tg")) : null;
+   var xEl = waEl ? document.getElementById(waEl.id.replace(/Wa$/, "X")) : null;
+   if (tgEl) { tgEl.href = links.tg; tgEl.hidden = false; }
+   if (xEl) { xEl.href = links.x; xEl.hidden = false; }
+   function textOnly() { if (navigator.share) { navigator.share({ title: "فاير زون | Fire Zone", text: text, url: url }).then(function () { if (noteEl) noteEl.hidden = true; }).catch(function () { shareCopyFallback(text + " " + url, waEl, noteEl); }); } else { shareCopyFallback(text + " " + url, waEl, noteEl); } }
    if (navigator.share && navigator.canShare) {
     try {
      var cv = shareResultCard(score, whereLabel);
      cv.toBlob(function (blob) {
       if (!blob) { textOnly(); return; }
       var file = new File([blob], "fire-zone-result.png", { type: "image/png" });
-      if (navigator.canShare({ files: [file] })) { navigator.share({ title: "فاير زون | Fire Zone", text: text, files: [file] }).then(function () { if (noteEl) noteEl.hidden = true; }).catch(function () { textOnly(); }); }
+      if (navigator.canShare({ files: [file] })) { navigator.share({ title: "فاير زون | Fire Zone", text: text + " " + url, files: [file] }).then(function () { if (noteEl) noteEl.hidden = true; }).catch(function () { textOnly(); }); }
       else textOnly();
      }, "image/png");
      return;
