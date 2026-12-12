@@ -923,7 +923,50 @@
   .bloodmoon{box-shadow:inset 0 0 120px rgba(220,38,38,.45)}
   .team-ult-btn{background:#7c3aed!important}
 
- </style>
+  /* ===== Skins v2: full-screen preview stage ===== */
+  .skin-screen{padding:0!important;justify-content:flex-start;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(226,72,29,.28),transparent 55%),linear-gradient(180deg,#191b20,#0c0d10 70%)}
+  .skin-screen[hidden]{display:none!important}
+  #skinStage{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .skin-ui{position:relative;z-index:2;display:flex;flex-direction:column;width:100%;height:100%;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));box-sizing:border-box}
+  .skin-top{display:flex;align-items:flex-start;gap:10px;animation:skinIn .45s ease both}
+  .skin-back{flex:none;width:clamp(44px,9vmin,56px);height:clamp(44px,9vmin,56px);border:0;border-radius:16px;background:var(--accent);color:#fff;font-size:clamp(1.2rem,4.5vmin,1.6rem);font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(226,72,29,.5)}
+  .skin-back:active{transform:scale(.94)}
+  .skin-titlebox{flex:1;text-align:center;min-width:0}
+  .skin-name{font-size:clamp(1.7rem,7vmin,3rem);font-weight:900;line-height:1.15;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+  .skin-name.pop{animation:skinPop .38s cubic-bezier(.2,1.6,.4,1) both}
+  .skin-name.nari{background:linear-gradient(90deg,#ffd23e,#ff6b1a,#e2481d,#ffd23e);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:skinFlame 2.2s linear infinite;filter:drop-shadow(0 0 14px rgba(255,107,26,.55))}
+  .skin-rarity{display:inline-block;margin-top:2px;padding:2px 16px;border-radius:999px;font-weight:900;font-size:clamp(.85rem,3vmin,1.05rem);border:2px solid currentColor;background:rgba(0,0,0,.45)}
+  .skin-wallet{flex:none;text-align:center;background:rgba(0,0,0,.5);border:2px solid rgba(255,210,62,.5);color:#ffd23e;border-radius:16px;padding:6px 12px;font-weight:900;font-size:clamp(.8rem,3vmin,.95rem);line-height:1.5}
+  .skin-spacer{flex:1;min-height:0}
+  .skin-info{text-align:center;animation:skinIn .45s .08s ease both}
+  .skin-desc{color:#e8e2d4;font-weight:800;font-size:clamp(.9rem,3.4vmin,1.05rem);text-shadow:0 2px 10px rgba(0,0,0,.8);margin:0 8px}
+  .skin-cond{color:#ffd23e;font-weight:900;font-size:clamp(.85rem,3.2vmin,1rem);margin-top:2px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .skin-cond .prog{color:#cfc8ba}
+  .skin-action{margin:8px auto 2px;display:block;border:0;border-radius:999px;padding:clamp(10px,2.6vmin,14px) clamp(30px,8vmin,52px);font-size:clamp(1.05rem,4vmin,1.3rem);font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ff7a2f,var(--accent));box-shadow:0 10px 28px rgba(226,72,29,.55);min-height:48px}
+  .skin-action:active{transform:scale(.96)}
+  .skin-action:disabled{background:#3a3e44;color:#b9b1a2;box-shadow:none;cursor:default}
+  .skin-action.equipped{background:linear-gradient(180deg,#2e9e5b,#1f7a5a);box-shadow:0 10px 28px rgba(46,158,91,.45)}
+  .skin-tabs{display:flex;gap:8px;justify-content:center;margin:10px 0 8px;animation:skinIn .45s .14s ease both}
+  .skin-tab{border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#f6f1e7;border-radius:999px;padding:8px clamp(20px,6vmin,38px);font-weight:900;font-size:clamp(.95rem,3.6vmin,1.1rem);cursor:pointer;min-height:44px}
+  .skin-tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(226,72,29,.5)}
+  .skin-row{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:6px 4px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .skin-row::-webkit-scrollbar{display:none}
+  .skin-card2{flex:none;scroll-snap-align:center;width:clamp(86px,19vmin,122px);border:3px solid var(--rc,#9ca3af);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(0,0,0,.55));color:#fff;cursor:pointer;padding:6px 4px 8px;text-align:center;position:relative;animation:cardIn .5s cubic-bezier(.2,1.4,.4,1) both;transition:transform .15s ease,box-shadow .15s ease}
+  .skin-card2 canvas{width:100%;height:clamp(52px,12vmin,76px);display:block}
+  .skin-card2 .cn{font-weight:900;font-size:clamp(.78rem,3vmin,.95rem);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .skin-card2 .cr{font-weight:900;font-size:clamp(.68rem,2.6vmin,.8rem);color:var(--rc,#9ca3af)}
+  .skin-card2 .cc{font-weight:800;font-size:clamp(.64rem,2.4vmin,.75rem);color:#cfc8ba;line-height:1.35;min-height:2.7em;display:flex;align-items:center;justify-content:center}
+  .skin-card2.hl{transform:translateY(-6px) scale(1.06);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 22px var(--rc,#9ca3af)}
+  .skin-card2.eq::after{content:"✓";position:absolute;top:5px;inset-inline-start:5px;width:24px;height:24px;border-radius:50%;background:#2e9e5b;color:#fff;font-weight:900;line-height:24px;font-size:.9rem;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+  .skin-card2 .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,6vmin,2.2rem);background:rgba(8,8,10,.42);border-radius:15px;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+  .skin-toast{position:absolute;z-index:5;top:16%;left:50%;transform:translate(-50%,-16px);background:linear-gradient(180deg,#ff7a2f,var(--accent));color:#fff;font-weight:900;font-size:clamp(1rem,4vmin,1.3rem);padding:12px 26px;border-radius:999px;box-shadow:0 14px 38px rgba(226,72,29,.6);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;max-width:92%;text-align:center}
+  .skin-toast.show{opacity:1;transform:translate(-50%,0)}
+  @keyframes skinIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(34px) scale(.85)}to{opacity:1;transform:none}}
+  @keyframes skinPop{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes skinFlame{from{background-position:0 0}to{background-position:220% 0}}
+  @media (prefers-reduced-motion: reduce){.skin-top,.skin-info,.skin-tabs,.skin-card2,.skin-name.pop,.skin-name.nari{animation:none}}
+</style>
  <link rel="manifest" href="manifest.webmanifest" />
  <link rel="apple-touch-icon" href="icon.svg" />
  </head>
@@ -1128,18 +1171,30 @@
    </div>
   </div>
 
-  <div class="overlay menu-overlay" id="skinsOverlay" hidden>
-   <div class="sub-panel">
-   <h2> السكنات</h2>
-   <p class="sub-desc">غيّر لون وشكل لاعبك ولون طلقات سلاحك. السكنات بتتفتح بـ نقاط المكافآت من المهام أو ★ نجوم المستويات. <b style="color:#ffd23e" id="skinsWallet"></b></p>
-   <h3 style="margin:0 0 8px;font-weight:900"> سكن اللاعب</h3>
-   <div class="skin-grid" id="skinGrid"></div>
-   <h3 style="margin:16px 0 8px;font-weight:900"> لون السلاح والطلقات</h3>
-   <div class="skin-grid" id="gunSkinGrid"></div>
-   <h3 style="margin:16px 0 8px;font-weight:900">👀 معاينة سكنك</h3>
-   <div class="skin-preview"><canvas id="skinPreview" width="240" height="240" aria-label="معاينة شخصيتك بالسكن المختار"></canvas><div class="sp-txt"><div class="sp-name" id="skinPreviewName">الأصلي</div><div id="skinPreviewDesc">دي شخصيتك بالظبط زي ما هتظهر في الساحة — جرّب السكنات من فوق وهتتغير هنا فوراً.</div></div></div>
-   <button type="button" class="back-btn menu-back">↩ القائمة الرئيسية</button>
+  <div class="overlay skin-screen" id="skinsOverlay" hidden>
+   <canvas id="skinStage" aria-label="معاينة شخصيتك بالسكن"></canvas>
+   <div class="skin-ui">
+    <div class="skin-top">
+     <button type="button" class="skin-back menu-back" aria-label="رجوع للقائمة الرئيسية">↩</button>
+     <div class="skin-titlebox">
+      <div class="skin-name" id="skinName">الأصلي</div>
+      <span class="skin-rarity" id="skinRarity">عادي</span>
+     </div>
+     <div class="skin-wallet" id="skinsWallet"></div>
+    </div>
+    <div class="skin-spacer"></div>
+    <div class="skin-info">
+     <p class="skin-desc" id="skinDesc"></p>
+     <div class="skin-cond" id="skinCond"></div>
+     <button type="button" class="skin-action" id="skinAction">اختيار</button>
+    </div>
+    <div class="skin-tabs">
+     <button type="button" class="skin-tab on" id="skinTabChar">🧑 الشخصية</button>
+     <button type="button" class="skin-tab" id="skinTabGun">🔫 السلاح</button>
+    </div>
+    <div class="skin-row" id="skinRow"></div>
    </div>
+   <div class="skin-toast" id="skinToast"></div>
   </div>
 
 
@@ -2296,13 +2351,10 @@
    var legSwing = p.moving ? Math.sin(p.walkPhase) * 7 : 0; ctx.fillStyle = "#2b3440";
    ctx.beginPath(); ctx.arc(p.x - 7, p.y + p.r - 3 + Math.max(0, legSwing), 4.5, 0, Math.PI * 2); ctx.fill();
    ctx.beginPath(); ctx.arc(p.x + 7, p.y + p.r - 3 + Math.max(0, -legSwing), 4.5, 0, Math.PI * 2); ctx.fill();
-   var pColor = p.color || (p.num === 2 ? "#2563eb" : "#1f7a5a");
-   ctx.beginPath(); ctx.arc(p.x, p.y + bobY, p.r, 0, Math.PI * 2); ctx.fillStyle = pColor; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,.3)"; ctx.stroke();
-   ctx.beginPath(); ctx.arc(p.x, p.y + bobY - 2, 9.5, 0, Math.PI * 2); ctx.fillStyle = "#f2c094"; ctx.fill();
-   ctx.beginPath(); ctx.arc(p.x, p.y + bobY - 4.5, 9.5, Math.PI, Math.PI * 2); ctx.fillStyle = pColor; ctx.fill();
-   ctx.save(); ctx.translate(p.x, p.y + bobY); ctx.rotate(p.aim); ctx.fillStyle = gunSkinColor(p.gunSkin) || "#14161a"; var gunLen = p.weapon === "sniper" ? 30 : p.weapon === "launcher" ? 27 : p.weapon === "shotgun" ? 25 : 21; ctx.fillRect(8, -3, gunLen, 6); ctx.fillStyle = "#3a3e44"; ctx.fillRect(8 + gunLen - 5, -2, 5, 4); ctx.restore();
-   ctx.font = "900 12px sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; var hat = skinHat(p.skin); if (hat) { ctx.font = "17px sans-serif"; ctx.textAlign = "center"; ctx.fillText(hat, p.x, p.y + bobY - p.r - 16); }
-   ctx.font = "900 12px sans-serif"; var label = (isOnline() ? playerLabel(p) : (p.num === 2 ? "2 " : "1 ")) + (p.shield > 0 ? " " : ""); ctx.strokeText(label, p.x, p.y - p.r - (hat ? 30 : 14)); ctx.fillText(label, p.x, p.y - p.r - (hat ? 30 : 14));
+   drawSkinBody(p, bobY);
+   drawSkinGun(p, bobY);
+   ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 3; var hat = skinHat(p.skin); if (hat) { ctx.font = Math.round(p.r * 1.05) + "px sans-serif"; ctx.textAlign = "center"; ctx.fillText(hat, p.x, p.y + bobY - p.r * 1.55); }
+   if (!p.noLabel) { ctx.font = "900 12px sans-serif"; var label = (isOnline() ? playerLabel(p) : (p.num === 2 ? "2 " : "1 ")) + (p.shield > 0 ? " " : ""); ctx.strokeText(label, p.x, p.y - p.r - (hat ? 30 : 14)); ctx.fillText(label, p.x, p.y - p.r - (hat ? 30 : 14)); }
    if (p.chatTxt && performance.now() < p.chatUntil) { ctx.font = "900 13px sans-serif"; var tw = ctx.measureText(p.chatTxt).width + 18; var bx = Math.max(4, Math.min(arenaSize().w - tw - 4, p.x - tw / 2)), by = p.y - p.r - 62; ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, tw, 24, 12); else ctx.rect(bx, by, tw, 24); ctx.fill(); ctx.fillStyle = "#14161a"; ctx.fillText(p.chatTxt, bx + tw / 2, by + 13); }
   }
   function draw() {
@@ -3259,93 +3311,290 @@
    list.appendChild(card);
    });
   }
-  /* Skins */
+  /* ===== Skins v2: rarity tiers, distinctive looks, hard unlocks, full-screen preview ===== */
+  var SKIN_RARITY = {
+   common: { name: "عادي", color: "#9ca3af", glow: 0 },
+   rare: { name: "نادر", color: "#38bdf8", glow: 12 },
+   epic: { name: "ملحمي", color: "#c084fc", glow: 18 },
+   legend: { name: "أسطوري", color: "#ffd23e", glow: 24 },
+   nari: { name: "ناري 🔥", color: "#ff6b1a", glow: 34 }
+  };
+  /* cond: free | coins | stars | level (complete level n) | wave (best endless wave) |
+     score (best score) | season (season tier) | prestige. Owned skins are never taken away. */
   var SKINS = [
-   { id: "default", name: "الأصلي", hat: "🧑", color: null, cost: 0, stars: 0 },
-   { id: "blue", name: "الأزرق", hat: "💧", color: "#2563eb", cost: 150, stars: 0 },
-   { id: "orange", name: "الناري", hat: "🔥", color: "#ea580c", cost: 200, stars: 0 },
-   { id: "pink", name: "الوردي", hat: "🌸", color: "#db2777", cost: 250, stars: 0 },
-   { id: "ninja", name: "النينجا", hat: "🥷", color: "#1f2937", cost: 400, stars: 0 },
-   { id: "robot", name: "الروبوت", hat: "🤖", color: "#0e7490", cost: 500, stars: 0 },
-   { id: "gold", name: "الذهبي", hat: "✨", color: "#b8860b", cost: 0, stars: 10 },
-   { id: "king", name: "الملك", hat: "👑", color: "#7f1d1d", cost: 0, stars: 20 },
-   { id: "ghost", name: "الشبح", hat: "👻", color: "#9ca3af", cost: 0, stars: 25 },
-   { id: "dragon", name: "التنين", hat: "🐉", color: "#059669", cost: 0, stars: 35 },
-   { id: "samurai", name: "الساموراي", hat: "⚔️", color: "#b91c1c", cost: 0, stars: 45 },
-   { id: "pharaoh", name: "الفرعوني", hat: "🏺", color: "#a16207", cost: 0, stars: 55 },
-   { id: "legend", name: "الأسطورة", hat: "🌟", color: "#f97316", cost: 0, stars: 75 },
-   { id: "emperor", name: "إمبراطور الظلام", hat: "🌑", color: "#111827", cost: 0, stars: 150 }
+   { id: "default", name: "الأصلي", hat: "🧑", color: "#1f7a5a", color2: "#14532d", rarity: "common", pattern: "belt", cond: { t: "free" }, desc: "مقاتل فاير زون الأصلي — بداية كل أسطورة." },
+   { id: "blue", name: "الأزرق", hat: "💧", color: "#2563eb", color2: "#93c5fd", rarity: "common", pattern: "stripes", cond: { t: "coins", n: 300 }, desc: "موجة زرقا سريعة ما بتقفش." },
+   { id: "pink", name: "الوردي", hat: "🌸", color: "#db2777", color2: "#fbcfe8", rarity: "common", pattern: "dots", cond: { t: "coins", n: 500 }, desc: "ناعم في الشكل، قاتل في الساحة." },
+   { id: "orange", name: "اللهبي", hat: "🔥", color: "#ea580c", color2: "#fbbf24", rarity: "rare", pattern: "flame", fx: "#ff8a3d", cond: { t: "coins", n: 1200 }, desc: "لسان نار ماشي على رجليه." },
+   { id: "ninja", name: "النينجا", hat: "🥷", color: "#1f2937", color2: "#dc2626", rarity: "rare", pattern: "mask", cond: { t: "coins", n: 2000 }, desc: "ما بتشوفوش… غير لما يوقعك." },
+   { id: "robot", name: "الروبوت", hat: "🤖", color: "#0e7490", color2: "#67e8f9", rarity: "rare", pattern: "circuit", fx: "#67e8f9", cond: { t: "coins", n: 3000 }, desc: "آلة قتال مبرمجة على النصر." },
+   { id: "gold", name: "الذهبي", hat: "✨", color: "#d4a017", color2: "#fde68a", rarity: "epic", pattern: "shine", fx: "#ffd23e", cond: { t: "stars", n: 30 }, desc: "بيبرق في الساحة زي الكنز." },
+   { id: "ghost", name: "الشبح", hat: "👻", color: "#cbd5e1", color2: "#f8fafc", rarity: "epic", pattern: "ghost", fx: "#e2e8f0", cond: { t: "wave", n: 15 }, desc: "نجا من 15 موجة… وبقى شبحها." },
+   { id: "king", name: "الملك", hat: "👑", color: "#7f1d1d", color2: "#ffd23e", rarity: "epic", pattern: "trim", fx: "#ffd23e", cond: { t: "stars", n: 60 }, desc: "العرش ما بيتلبسش، العرش بيتحارب عليه." },
+   { id: "dragon", name: "التنين", hat: "🐉", color: "#059669", color2: "#a7f3d0", rarity: "epic", pattern: "scales", fx: "#34d399", cond: { t: "level", n: 25 }, desc: "قشور تنين حقيقي، ما بتخترقش." },
+   { id: "samurai", name: "الساموراي", hat: "⚔️", color: "#991b1b", color2: "#f8fafc", rarity: "legend", pattern: "sash", fx: "#f87171", cond: { t: "stars", n: 90 }, desc: "شرف، سيف، وضربة واحدة ما بتغلطش." },
+   { id: "pharaoh", name: "الفرعوني", hat: "🏺", color: "#1e3a8a", color2: "#f59e0b", rarity: "legend", pattern: "pharaoh", fx: "#fbbf24", cond: { t: "level", n: 35 }, desc: "ابن النيل، وريث الملوك القدام." },
+   { id: "legend", name: "الأسطورة", hat: "🌟", color: "#f97316", color2: "#fff7ed", rarity: "legend", pattern: "star", fx: "#ffd23e", cond: { t: "score", n: 50000 }, desc: "الاسم اللي الساحة كلها بتهمس بيه." },
+   { id: "emperor", name: "إمبراطور الظلام", hat: "🌑", color: "#111827", color2: "#7c3aed", rarity: "legend", pattern: "shadow", fx: "#a855f7", cond: { t: "stars", n: 150 }, desc: "خلّصت اللعبة كلها؟ الظلام نفسه بقى تابعك." },
+   { id: "inferno", name: "قلب الجحيم", hat: "🌋", color: "#450a0a", color2: "#ff6b1a", rarity: "nari", pattern: "cracks", fx: "#ff6b1a", cond: { t: "season", n: 20 }, desc: "سكن ناري حصري لفاير زون — قلب بركان ماشي." },
+   { id: "phoenix", name: "العنقاء", hat: "🦅", color: "#b45309", color2: "#fde68a", rarity: "nari", pattern: "feather", fx: "#ffb020", cond: { t: "prestige", n: 1 }, desc: "اتولد من رماده ورجع أقوى. ناري بجد." }
   ];
   var GUN_SKINS = [
-   { id: "default", name: "الأصلي", icon: "🔫", color: null, cost: 0, stars: 0 },
-   { id: "fire", name: "نارية", icon: "🔥", color: "#ff6b35", cost: 150, stars: 0 },
-   { id: "ice", name: "ثلجية", icon: "❄️", color: "#38bdf8", cost: 200, stars: 0 },
-   { id: "neon", name: "نيون", icon: "⚡", color: "#22ff88", cost: 300, stars: 0 },
-   { id: "goldgun", name: "ذهبية", icon: "🥇", color: "#ffd23e", cost: 0, stars: 15 },
-   { id: "shadow", name: "الظل", icon: "🖤", color: "#6b7280", cost: 0, stars: 30 },
-   { id: "rainbow", name: "قوس قزح", icon: "🌈", color: "#e879f9", cost: 0, stars: 50 }
+   { id: "default", name: "الأصلي", icon: "🔫", color: "#23262e", color2: "#4b5563", rarity: "common", cond: { t: "free" }, desc: "السلاح الأصلي، موثوق في كل معركة." },
+   { id: "fire", name: "نارية", icon: "🔥", color: "#c2410c", color2: "#fbbf24", rarity: "common", fx: "#ff8a3d", cond: { t: "coins", n: 400 }, desc: "طلقاتها بتولّع قبل ما توصل." },
+   { id: "ice", name: "ثلجية", icon: "❄️", color: "#0369a1", color2: "#bae6fd", rarity: "rare", fx: "#7dd3fc", cond: { t: "coins", n: 1000 }, desc: "برود قاتل من أول طلقة." },
+   { id: "neon", name: "نيون", icon: "⚡", color: "#14532d", color2: "#22ff88", rarity: "rare", fx: "#22ff88", cond: { t: "coins", n: 2500 }, desc: "بتلمع في الضلمة زي البرق." },
+   { id: "goldgun", name: "ذهبية", icon: "🥇", color: "#b8860b", color2: "#fde68a", rarity: "epic", fx: "#ffd23e", cond: { t: "stars", n: 45 }, desc: "سلاح الملوك، ما بيصداش أبداً." },
+   { id: "shadow", name: "الظل", icon: "🖤", color: "#111827", color2: "#6b7280", rarity: "epic", fx: "#9ca3af", cond: { t: "wave", n: 20 }, desc: "صامتة، سريعة، وما بتسيبش أثر." },
+   { id: "void", name: "الفراغ", icon: "🕳️", color: "#2e1065", color2: "#a855f7", rarity: "legend", fx: "#c084fc", cond: { t: "score", n: 75000 }, desc: "بتضرب من مكان ما فيهوش نور." },
+   { id: "rainbow", name: "قوس قزح", icon: "🌈", color: "#e879f9", color2: "#38bdf8", rarity: "legend", fx: "#e879f9", cond: { t: "stars", n: 100 }, desc: "كل طلقة بلون، وكل لون وجع." },
+   { id: "magma", name: "ماجما", icon: "🌋", color: "#450a0a", color2: "#ff6b1a", rarity: "nari", fx: "#ff6b1a", cond: { t: "season", n: 15 }, desc: "نارية حصرية — حمم بركانية في إيدك." }
   ];
   function findSkin(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return SKINS[0]; }
   function findGunSkin(id) { for (var i = 0; i < GUN_SKINS.length; i++) if (GUN_SKINS[i].id === id) return GUN_SKINS[i]; return GUN_SKINS[0]; }
   function skinHat(id) { return findSkin(id).hat; }
-  function gunSkinColor(id) { return findGunSkin(id).color; }
-  function applySkinToPlayer(p) {
-   var sk = findSkin(p.skin);
-   p.color = sk.color || ONLINE_COLORS[((p.slot || p.num) - 1) % 4];
+  function gunSkinColor(id) { var g = findGunSkin(id); return g.id === "default" ? null : g.color2; }
+  function applySkinToPlayer(p) { var sk = findSkin(p.skin); p.color = sk.id === "default" ? ONLINE_COLORS[((p.slot || p.num) - 1) % 4] : sk.color; }
+  function skinCondState(it) {
+   var c = it.cond || { t: "free" };
+   if (c.t === "coins") return { met: false, buyable: state.coins >= c.n, cur: state.coins, need: c.n, label: "🪙 " + c.n + " نقطة مكافآت" };
+   if (c.t === "stars") { var s = totalStars(); return { met: s >= c.n, cur: s, need: c.n, label: "★ " + c.n + " نجمة" }; }
+   if (c.t === "level") { var d = (state.levelStars[c.n] || 0) > 0; return { met: d, cur: d ? 1 : 0, need: 1, label: "خلّص المستوى " + c.n }; }
+   if (c.t === "wave") return { met: state.bestWave >= c.n, cur: state.bestWave, need: c.n, label: "اوصل للموجة " + c.n + " في اللانهائي" };
+   if (c.t === "score") return { met: state.bestScore >= c.n, cur: state.bestScore, need: c.n, label: "أفضل سكور " + c.n };
+   if (c.t === "season") { var t = FXS.seasonTier || 0; return { met: t >= c.n, cur: t, need: c.n, label: "مستوى الموسم " + c.n }; }
+   if (c.t === "prestige") { var pr = FXS.prestige || 0; return { met: pr >= c.n, cur: pr, need: c.n, label: "برستيج " + c.n }; }
+   return { met: true, cur: 1, need: 1, label: "متاح للكل" };
   }
-  function skinUnlocked(list, unlocked, id) { return !!unlocked[id]; }
-
-  /* ===== Skin preview (live character render, same as in-game) ===== */
-  function drawSkinPreview(skinId, gunId) {
-   var cv = document.getElementById("skinPreview"); if (!cv) return;
-   var c2 = cv.getContext("2d"); if (!c2) return;
-   c2.clearRect(0, 0, cv.width, cv.height);
-   c2.beginPath(); c2.arc(120, 132, 88, 0, Math.PI * 2); c2.fillStyle = "rgba(255,255,255,.05)"; c2.fill(); c2.strokeStyle = "rgba(255,210,62,.35)"; c2.lineWidth = 2; c2.stroke();
-   c2.beginPath(); c2.moveTo(120, 30); c2.lineTo(120, 60); c2.strokeStyle = "rgba(255,255,255,.12)"; c2.lineWidth = 1; c2.stroke();
-   var sk = findSkin(skinId);
-   var fake = { x: 120, y: 134, r: 34, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0, aim: -Math.PI / 2, num: 1, color: sk.color || "#1f7a5a", skin: skinId, gunSkin: gunId || state.gunSkin, weapon: "pistol" };
-   var _oldCtx = ctx; ctx = c2; drawPlayer(fake); ctx = _oldCtx;
-   var nm = document.getElementById("skinPreviewName"); if (nm) nm.textContent = sk.name + " + " + findGunSkin(gunId || state.gunSkin).name;
-   var ds = document.getElementById("skinPreviewDesc"); if (ds) ds.textContent = (sk.desc || "سكن لاعب") + " — السلاح: " + findGunSkin(gunId || state.gunSkin).name + ". دي شخصيتك بالظبط زي ما هتظهر في الساحة.";
+  /* Auto-unlock condition skins the moment the condition is met. Returns newly unlocked. */
+  function checkSkinUnlocks() {
+   var fresh = [];
+   SKINS.forEach(function (it) { if (!state.unlockedSkins[it.id] && it.cond.t !== "coins" && skinCondState(it).met) { state.unlockedSkins[it.id] = true; fresh.push(it.name); } });
+   GUN_SKINS.forEach(function (it) { if (!state.unlockedGuns[it.id] && it.cond.t !== "coins" && skinCondState(it).met) { state.unlockedGuns[it.id] = true; fresh.push("سلاح " + it.name); } });
+   if (fresh.length) saveProgress();
+   return fresh;
   }
+  /* ---- Distinctive skin rendering (used in-game, on cards, and on the preview stage) ---- */
+  function drawSkinBody(p, bobY) {
+   var sk = findSkin(p.skin), rar = SKIN_RARITY[sk.rarity] || SKIN_RARITY.common;
+   var baseCol = sk.id === "default" ? (p.color || sk.color) : sk.color;
+   var x = p.x, y = p.y + bobY, r = p.r, c2 = sk.color2 || "#ffffff";
+   ctx.save();
+   if (rar.glow) { var gg = ctx.createRadialGradient(x, y, r * 0.4, x, y, r * 1.9); gg.addColorStop(0, rar.color + "55"); gg.addColorStop(1, rar.color + "00"); ctx.beginPath(); ctx.arc(x, y, r * 1.9, 0, Math.PI * 2); ctx.fillStyle = gg; ctx.fill(); }
+   if (sk.pattern === "ghost") ctx.globalAlpha = 0.78;
+   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+   var bg = ctx.createLinearGradient(x, y - r, x, y + r); bg.addColorStop(0, baseCol); bg.addColorStop(1, shade(baseCol, -38));
+   ctx.fillStyle = bg; ctx.fill();
+   ctx.clip();
+   ctx.fillStyle = c2; ctx.strokeStyle = c2;
+   if (sk.pattern === "belt") { ctx.globalAlpha *= 0.85; ctx.fillRect(x - r, y + r * 0.42, r * 2, r * 0.34); ctx.globalAlpha /= 0.85; }
+   else if (sk.pattern === "stripes") { ctx.save(); ctx.translate(x, y); ctx.rotate(-0.6); ctx.globalAlpha *= 0.75; for (var i = -2; i < 3; i++) ctx.fillRect(-r * 1.4, i * r * 0.52 - r * 0.13, r * 2.8, r * 0.26); ctx.restore(); }
+   else if (sk.pattern === "dots") { ctx.globalAlpha *= 0.8; [[-0.55, 0.35], [0.1, 0.62], [0.62, 0.3], [-0.15, 0.05], [0.45, -0.35], [-0.6, -0.3]].forEach(function (d) { ctx.beginPath(); ctx.arc(x + d[0] * r, y + d[1] * r, r * 0.16, 0, Math.PI * 2); ctx.fill(); }); }
+   else if (sk.pattern === "flame" || sk.pattern === "feather") { var fg = ctx.createLinearGradient(x, y + r, x, y - r * 0.2); fg.addColorStop(0, "#e2481d"); fg.addColorStop(0.55, "#ff8a3d"); fg.addColorStop(1, "rgba(251,191,36,0)"); ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(x - r, y + r); for (var fi = 0; fi <= 6; fi++) { var fx2 = x - r + (fi / 6) * r * 2; ctx.lineTo(fx2, y + r * (fi % 2 ? 0.05 : 0.55)); } ctx.lineTo(x + r, y + r); ctx.closePath(); ctx.fill(); }
+   else if (sk.pattern === "mask") { ctx.fillRect(x - r, y - r * 0.34, r * 2, r * 0.3); ctx.fillStyle = sk.color; ctx.fillRect(x - r * 0.42, y - r * 0.27, r * 0.84, r * 0.16); }
+   else if (sk.pattern === "circuit") { ctx.lineWidth = Math.max(1.4, r * 0.07); ctx.globalAlpha *= 0.9; ctx.beginPath(); ctx.moveTo(x - r * 0.7, y + r * 0.55); ctx.lineTo(x - r * 0.2, y + r * 0.55); ctx.lineTo(x - r * 0.2, y + r * 0.1); ctx.lineTo(x + r * 0.45, y + r * 0.1); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + r * 0.65, y + r * 0.7); ctx.lineTo(x + r * 0.65, y + r * 0.25); ctx.stroke(); [[-0.7, 0.55], [0.45, 0.1], [0.65, 0.7]].forEach(function (d) { ctx.beginPath(); ctx.arc(x + d[0] * r, y + d[1] * r, r * 0.09, 0, Math.PI * 2); ctx.fill(); }); }
+   else if (sk.pattern === "shine" || sk.pattern === "trim") { ctx.save(); ctx.translate(x, y); ctx.rotate(-0.7); var sg = ctx.createLinearGradient(-r, 0, r, 0); sg.addColorStop(0, "rgba(255,255,255,0)"); sg.addColorStop(0.5, "rgba(255,255,255,.55)"); sg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = sg; ctx.fillRect(-r * 1.4, -r * 0.5, r * 2.8, r * 0.55); ctx.restore(); if (sk.pattern === "trim") { ctx.fillStyle = c2; ctx.fillRect(x - r, y + r * 0.55, r * 2, r * 0.2); } }
+   else if (sk.pattern === "scales") { ctx.lineWidth = Math.max(1.4, r * 0.08); ctx.globalAlpha *= 0.75; for (var row = 0; row < 3; row++) for (var col = -2; col < 3; col++) { ctx.beginPath(); ctx.arc(x + col * r * 0.48 + (row % 2) * r * 0.24, y + r * (0.05 + row * 0.34), r * 0.26, 0, Math.PI); ctx.stroke(); } }
+   else if (sk.pattern === "sash") { ctx.save(); ctx.translate(x, y); ctx.rotate(0.65); ctx.fillRect(-r * 1.4, -r * 0.16, r * 2.8, r * 0.32); ctx.restore(); }
+   else if (sk.pattern === "pharaoh") { for (var pi = 0; pi < 4; pi++) { ctx.globalAlpha = 0.9 - pi * 0.14; ctx.fillRect(x - r, y + r * (0.08 + pi * 0.24), r * 2, r * 0.13); } ctx.globalAlpha = 1; }
+   else if (sk.pattern === "star") { ctx.save(); ctx.translate(x, y + r * 0.32); ctx.beginPath(); for (var si2 = 0; si2 < 10; si2++) { var sa = -Math.PI / 2 + si2 * Math.PI / 5, sr = si2 % 2 ? r * 0.2 : r * 0.46; ctx.lineTo(Math.cos(sa) * sr, Math.sin(sa) * sr); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+   else if (sk.pattern === "shadow") { var shg = ctx.createRadialGradient(x, y, r * 0.2, x, y, r); shg.addColorStop(0, "rgba(124,58,237,.0)"); shg.addColorStop(1, "rgba(124,58,237,.65)"); ctx.fillStyle = shg; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+   else if (sk.pattern === "cracks") { ctx.strokeStyle = "#ff6b1a"; ctx.lineWidth = Math.max(1.6, r * 0.09); ctx.shadowColor = "#ff6b1a"; ctx.shadowBlur = r * 0.5; ctx.beginPath(); ctx.moveTo(x - r * 0.6, y + r * 0.8); ctx.lineTo(x - r * 0.25, y + r * 0.35); ctx.lineTo(x - r * 0.45, y - r * 0.05); ctx.moveTo(x - r * 0.25, y + r * 0.35); ctx.lineTo(x + r * 0.25, y + r * 0.5); ctx.lineTo(x + r * 0.55, y + r * 0.15); ctx.moveTo(x + r * 0.1, y + r * 0.85); ctx.lineTo(x + r * 0.3, y + r * 0.5); ctx.stroke(); ctx.shadowBlur = 0; }
+   ctx.restore();
+   ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.lineWidth = Math.max(2, r * 0.14); ctx.strokeStyle = rar.glow ? rar.color : "rgba(0,0,0,.3)"; if (rar.glow) { ctx.shadowColor = rar.color; ctx.shadowBlur = rar.glow * (r / 16); } ctx.stroke(); ctx.shadowBlur = 0;
+   var fr = r * 0.56;
+   ctx.beginPath(); ctx.arc(x, y - r * 0.12, fr, 0, Math.PI * 2); ctx.fillStyle = sk.pattern === "ghost" ? "rgba(248,250,252,.9)" : "#f2c094"; ctx.fill();
+   ctx.beginPath(); ctx.arc(x, y - r * 0.26, fr, Math.PI, Math.PI * 2); ctx.fillStyle = baseCol; ctx.fill();
+   ctx.fillStyle = "#14161a"; ctx.beginPath(); ctx.arc(x - fr * 0.36, y - r * 0.1, Math.max(1.4, r * 0.09), 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(x + fr * 0.36, y - r * 0.1, Math.max(1.4, r * 0.09), 0, Math.PI * 2); ctx.fill();
+   if (state.playing && sk.fx && Math.random() < (sk.rarity === "nari" ? 0.22 : sk.rarity === "legend" ? 0.13 : 0.07)) state.particles.push({ x: x + rand(-r, r), y: y + r * 0.8, vx: rand(-8, 8), vy: rand(-55, -30), life: rand(0.5, 0.9), t: 0, color: sk.fx, r: rand(1.6, 3.2) });
+  }
+  function shade(hex, amt) { var n = parseInt(hex.slice(1), 16), r = Math.max(0, Math.min(255, (n >> 16) + amt)), g = Math.max(0, Math.min(255, ((n >> 8) & 255) + amt)), b = Math.max(0, Math.min(255, (n & 255) + amt)); return "#" + ((r << 16) | (g << 8) | b).toString(16).padStart(6, "0"); }
+  /* Gun drawn pointing +x from origin; L = total length. */
+  function drawGunShape(gs, L) {
+   var rar = SKIN_RARITY[gs.rarity] || SKIN_RARITY.common;
+   var main = gs.id === "rainbow" ? "hsl(" + ((performance.now() / 12) % 360) + ",85%,62%)" : gs.color;
+   ctx.save();
+   if (rar.glow) { ctx.shadowColor = gs.id === "rainbow" ? main : rar.color; ctx.shadowBlur = rar.glow * (L / 60); }
+   ctx.fillStyle = main;
+   ctx.fillRect(0, -L * 0.09, L * 0.72, L * 0.18);
+   ctx.fillRect(L * 0.72, -L * 0.055, L * 0.28, L * 0.11);
+   ctx.fillRect(L * 0.1, -L * 0.16, L * 0.3, L * 0.07);
+   ctx.save(); ctx.translate(L * 0.16, L * 0.09); ctx.rotate(0.32); ctx.fillRect(-L * 0.05, 0, L * 0.11, L * 0.3); ctx.restore();
+   ctx.save(); ctx.translate(L * 0.46, L * 0.09); ctx.rotate(0.14); ctx.fillRect(-L * 0.045, 0, L * 0.1, L * 0.34); ctx.restore();
+   ctx.shadowBlur = 0;
+   ctx.fillStyle = gs.color2;
+   ctx.fillRect(L * 0.06, -L * 0.045, L * 0.6, L * 0.05);
+   ctx.fillRect(L * 0.94, -L * 0.07, L * 0.06, L * 0.14);
+   ctx.beginPath(); ctx.arc(L * 0.3, 0, L * 0.045, 0, Math.PI * 2); ctx.fill();
+   ctx.restore();
+  }
+  function drawSkinGun(p, bobY) {
+   var base = p.weapon === "sniper" ? 30 : p.weapon === "launcher" ? 27 : p.weapon === "shotgun" ? 25 : 21;
+   ctx.save(); ctx.translate(p.x, p.y + bobY); ctx.rotate(p.aim);
+   drawGunShape(findGunSkin(p.gunSkin), base * (p.r / 16) * 1.25);
+   ctx.restore();
+  }
+  /* ===== Full-screen skin preview stage ===== */
+  var skinTab = "char", skinHi = { char: null, gun: null }, skinStageRaf = null, skinEmbers = [], skinPopT = 0, skinCeleb = [];
+  function skinItems() { return skinTab === "char" ? SKINS : GUN_SKINS; }
+  function skinUnlockedMap() { return skinTab === "char" ? state.unlockedSkins : state.unlockedGuns; }
+  function skinEquippedId() { return skinTab === "char" ? state.skin : state.gunSkin; }
   function renderSkins() {
-   var wallet = document.getElementById("skinsWallet");
-   if (wallet) wallet.textContent = " " + state.coins + " نقطة · ★ " + totalStars() + "/" + maxStars() + " نجمة";
-   function build(gridId, items, unlocked, selected, isGun) {
-   var grid = document.getElementById(gridId); if (!grid) return;
-   grid.innerHTML = "";
-   items.forEach(function (it) {
-    var open = skinUnlocked(items, unlocked, it.id), sel = selected === it.id;
-    var btn = document.createElement("button"); btn.type = "button";
-    btn.className = "skin-card" + (sel ? " selected" : "") + (open ? "" : " locked");
-    var dotColor = it.color || (isGun ? "#3a3e44" : "#1f7a5a");
-    var status = sel ? "✓ مختار" : open ? "دوس للاختيار" : (it.stars ? " محتاج ★ " + it.stars + " نجمة" : " " + it.cost + " نقطة");
-    btn.innerHTML = '<div class="skin-dot" style="background:' + dotColor + '">' + (isGun ? it.icon : (it.hat || "")) + '</div><div class="sn">' + escapeHtml(it.name) + '</div><div class="ss">' + status + "</div>";
-    btn.addEventListener("pointerenter", function () { if (isGun) drawSkinPreview(state.skin, it.id); else drawSkinPreview(it.id, state.gunSkin); });
-    btn.addEventListener("pointerleave", function () { drawSkinPreview(state.skin, state.gunSkin); });
-    btn.addEventListener("click", function () {
-    if (!open) {
-     if (it.stars) {
-     if (totalStars() < it.stars) { tone(140, 0.12, "square", 0.07); return; }
-     } else {
-     if (state.coins < it.cost) { tone(140, 0.12, "square", 0.07); return; }
-     state.coins -= it.cost;
-     }
-     unlocked[it.id] = true;
-    }
-    if (isGun) { state.gunSkin = it.id; state.player.gunSkin = it.id; }
-    else { state.skin = it.id; state.player.skin = it.id; applySkinToPlayer(state.player); }
-    tone(880, 0.1, "sine", 0.12);
-    if (NET.active) sendProfile();
-    renderSkins(); draw(); saveProgress();
-    });
-    grid.appendChild(btn);
+   var fresh = checkSkinUnlocks();
+   if (!skinHi.char) skinHi.char = state.skin;
+   if (!skinHi.gun) skinHi.gun = state.gunSkin;
+   document.getElementById("skinTabChar").classList.toggle("on", skinTab === "char");
+   document.getElementById("skinTabGun").classList.toggle("on", skinTab === "gun");
+   document.getElementById("skinsWallet").innerHTML = "🪙 " + state.coins + "<br>★ " + totalStars() + "/" + maxStars();
+   var row = document.getElementById("skinRow"); row.innerHTML = "";
+   var unlocked = skinUnlockedMap(), eq = skinEquippedId(), hi = skinHi[skinTab];
+   skinItems().forEach(function (it, idx) {
+    var rar = SKIN_RARITY[it.rarity], open = !!unlocked[it.id], cs = skinCondState(it);
+    var card = document.createElement("button"); card.type = "button";
+    card.className = "skin-card2" + (it.id === hi ? " hl" : "") + (it.id === eq ? " eq" : "");
+    card.style.setProperty("--rc", rar.color);
+    card.style.animationDelay = (idx * 0.045) + "s";
+    var status = it.id === eq ? "✓ مُختار" : open ? "مفتوح — دوس للمعاينة" : cs.label;
+    card.innerHTML = "<canvas width='176' height='128'></canvas><div class='cn'>" + escapeHtml(it.name) + "</div><div class='cr'>" + rar.name + "</div><div class='cc'>" + escapeHtml(status) + "</div>" + (open ? "" : "<div class='lock'>🔒</div>");
+    card.addEventListener("click", function () { selectSkinCard(it.id); });
+    card.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") selectSkinCard(it.id, true); });
+    row.appendChild(card);
+    drawSkinCardArt(card.querySelector("canvas"), it);
    });
-   }
-   build("skinGrid", SKINS, state.unlockedSkins, state.skin, false);
-   build("gunSkinGrid", GUN_SKINS, state.unlockedGuns, state.gunSkin, true);
-   drawSkinPreview(state.skin, state.gunSkin);
+   updateSkinInfo();
+   startSkinStage();
+   if (fresh.length) skinToast("🎉 اتفتح سكن جديد: " + fresh.join("، "));
+   var hlCard = row.querySelector(".hl"); if (hlCard) hlCard.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
   }
+  function drawSkinCardArt(cv, it) {
+   var c = cv.getContext("2d"); if (!c) return;
+   var _old = ctx; ctx = c;
+   if (skinTab === "char") {
+    var fake = { x: 88, y: 66, r: 40, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0, aim: -0.5, num: 1, color: it.color, skin: it.id, gunSkin: skinHi.gun || state.gunSkin, weapon: "rifle", noLabel: true };
+    drawPlayer(fake);
+   } else {
+    ctx.save(); ctx.translate(26, 74); ctx.rotate(-0.32); drawGunShape(it, 128); ctx.restore();
+   }
+   ctx = _old;
+  }
+  function selectSkinCard(id, hover) {
+   if (skinHi[skinTab] === id) { if (!hover) updateSkinInfo(); return; }
+   skinHi[skinTab] = id; skinPopT = performance.now();
+   tone(660, 0.06, "sine", 0.07);
+   var row = document.getElementById("skinRow");
+   skinItems().forEach(function (it, i) { if (row.children[i]) row.children[i].classList.toggle("hl", it.id === id); });
+   updateSkinInfo(true);
+  }
+  function updateSkinInfo(pop) {
+   var it = skinTab === "char" ? findSkin(skinHi.char) : findGunSkin(skinHi.gun);
+   var rar = SKIN_RARITY[it.rarity], open = !!skinUnlockedMap()[it.id], eq = skinEquippedId() === it.id, cs = skinCondState(it);
+   var nameEl = document.getElementById("skinName");
+   nameEl.textContent = (skinTab === "char" ? it.hat + " " : it.icon + " ") + it.name;
+   nameEl.classList.toggle("nari", it.rarity === "nari");
+   nameEl.style.color = it.rarity === "nari" ? "" : rar.color;
+   if (pop) { nameEl.classList.remove("pop"); void nameEl.offsetWidth; nameEl.classList.add("pop"); }
+   var rarEl = document.getElementById("skinRarity");
+   rarEl.textContent = rar.name; rarEl.style.color = rar.color;
+   document.getElementById("skinDesc").textContent = it.desc || "";
+   var condEl = document.getElementById("skinCond"), act = document.getElementById("skinAction");
+   act.className = "skin-action" + (eq ? " equipped" : "");
+   if (eq) { condEl.textContent = "ده السكن اللي لابسه دلوقتي"; act.textContent = "✓ مُختار"; act.disabled = true; }
+   else if (open) { condEl.textContent = "مفتوح عندك"; act.textContent = "اختيار"; act.disabled = false; }
+   else if (it.cond.t === "coins") {
+    condEl.innerHTML = cs.label + " <span class='prog'>(معاك 🪙 " + state.coins + ")</span>";
+    act.textContent = cs.buyable ? "شراء بـ 🪙 " + it.cond.n : "محتاج 🪙 " + it.cond.n;
+    act.disabled = !cs.buyable;
+   } else {
+    condEl.innerHTML = "🔒 " + escapeHtml(cs.label) + (cs.need > 1 ? " <span class='prog'>— تقدمك: " + cs.cur + "/" + cs.need + "</span>" : "");
+    act.textContent = "لسه مقفول"; act.disabled = true;
+   }
+   document.getElementById("skinsWallet").innerHTML = "🪙 " + state.coins + "<br>★ " + totalStars() + "/" + maxStars();
+  }
+  function skinToast(txt) {
+   var t = document.getElementById("skinToast"); if (!t) return;
+   t.textContent = txt; t.classList.add("show");
+   clearTimeout(skinToast._t); skinToast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function skinActionTap() {
+   var it = skinTab === "char" ? findSkin(skinHi.char) : findGunSkin(skinHi.gun);
+   var unlocked = skinUnlockedMap();
+   if (!unlocked[it.id]) {
+    if (it.cond.t !== "coins" || state.coins < it.cond.n) { tone(140, 0.12, "square", 0.07); return; }
+    state.coins -= it.cond.n; unlocked[it.id] = true;
+    skinCelebBurst(); skinToast("🎉 اشتريت سكن " + it.name + "!");
+   }
+   if (skinTab === "char") { state.skin = it.id; state.player.skin = it.id; applySkinToPlayer(state.player); }
+   else { state.gunSkin = it.id; state.player.gunSkin = it.id; }
+   sfxWin(); buzz(40);
+   if (NET.active) sendProfile();
+   saveProgress(); draw(); renderSkins();
+  }
+  function skinCelebBurst() { for (var i = 0; i < 70; i++) skinCeleb.push({ x: 0.5, y: 0.42, vx: rand(-0.45, 0.45), vy: rand(-0.75, -0.15), t: 0, life: rand(0.7, 1.3), color: ["#ffd23e", "#ff6b1a", "#fff", "#ff8a3d"][i % 4], r: rand(2, 4.5) }); }
+  function startSkinStage() {
+   if (skinStageRaf) return;
+   var cv = document.getElementById("skinStage"); if (!cv) return;
+   var c = cv.getContext("2d");
+   function frame(ts) {
+    var ov = document.getElementById("skinsOverlay");
+    if (!ov || ov.hidden) { skinStageRaf = null; return; }
+    skinStageRaf = requestAnimationFrame(frame);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = ov.clientWidth, H = ov.clientHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawSkinStage(c, W, H, ts / 1000);
+   }
+   skinStageRaf = requestAnimationFrame(frame);
+  }
+  function drawSkinStage(c, W, H, t) {
+   var it = skinTab === "char" ? findSkin(skinHi.char || state.skin) : findGunSkin(skinHi.gun || state.gunSkin);
+   var rar = SKIN_RARITY[it.rarity];
+   var bg = c.createRadialGradient(W / 2, H * 0.4, 40, W / 2, H * 0.45, Math.max(W, H) * 0.75);
+   bg.addColorStop(0, "#26202a"); bg.addColorStop(0.55, "#141318"); bg.addColorStop(1, "#0a0a0d");
+   c.fillStyle = bg; c.fillRect(0, 0, W, H);
+   var halo = c.createRadialGradient(W / 2, H * 0.42, 10, W / 2, H * 0.42, Math.min(W, H) * 0.52);
+   halo.addColorStop(0, rar.color + "3d"); halo.addColorStop(1, rar.color + "00");
+   c.fillStyle = halo; c.fillRect(0, 0, W, H);
+   var cx = W / 2, groundY = H * (W > H ? 0.66 : 0.6), R = Math.min(W, H) * (W > H ? 0.17 : 0.2);
+   /* arena floor grid */
+   c.strokeStyle = "rgba(255,255,255,.05)"; c.lineWidth = 1;
+   for (var gi = -6; gi <= 6; gi++) { c.beginPath(); c.moveTo(cx + gi * R * 0.55, groundY); c.lineTo(cx + gi * R * 1.5, H); c.stroke(); }
+   for (var gj = 0; gj < 4; gj++) { var gy = groundY + gj * gj * R * 0.14 + gj * R * 0.18; c.beginPath(); c.moveTo(0, gy); c.lineTo(W, gy); c.stroke(); }
+   /* glowing platform */
+   var pulse = 1 + Math.sin(t * 2.2) * 0.03;
+   c.save(); c.translate(cx, groundY + R * 0.92); c.scale(1, 0.32);
+   var pg = c.createRadialGradient(0, 0, R * 0.2, 0, 0, R * 1.85 * pulse);
+   pg.addColorStop(0, "rgba(255,138,61,.5)"); pg.addColorStop(0.7, "rgba(226,72,29,.22)"); pg.addColorStop(1, "rgba(226,72,29,0)");
+   c.beginPath(); c.arc(0, 0, R * 1.85 * pulse, 0, Math.PI * 2); c.fillStyle = pg; c.fill();
+   c.beginPath(); c.arc(0, 0, R * 1.35 * pulse, 0, Math.PI * 2); c.strokeStyle = rar.color; c.lineWidth = 3; c.shadowColor = rar.color; c.shadowBlur = 18; c.stroke();
+   c.beginPath(); c.arc(0, 0, R * 1.05, 0, Math.PI * 2); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1.6; c.stroke();
+   c.restore();
+   /* rising embers — denser and brighter for higher rarities */
+   var target = it.rarity === "nari" ? 90 : it.rarity === "legend" ? 60 : it.rarity === "epic" ? 42 : it.rarity === "rare" ? 26 : 14;
+   while (skinEmbers.length < target) skinEmbers.push({ x: Math.random(), y: Math.random(), s: rand(0.6, 2.4), v: rand(0.02, 0.07), sway: rand(0, 6.28) });
+   if (skinEmbers.length > target) skinEmbers.length = target;
+   skinEmbers.forEach(function (e) {
+    e.y -= e.v * 0.016; e.sway += 0.02; if (e.y < -0.02) { e.y = 1.02; e.x = Math.random(); }
+    var ex = (e.x + Math.sin(e.sway) * 0.012) * W, ey = e.y * H;
+    c.beginPath(); c.arc(ex, ey, e.s, 0, Math.PI * 2);
+    c.fillStyle = it.rarity === "common" ? "rgba(255,170,90,.5)" : rar.color; c.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(e.sway * 2)); c.fill(); c.globalAlpha = 1;
+   });
+   /* character with idle bob + slow aim sway + selection pop */
+   var popAge = (performance.now() - skinPopT) / 1000;
+   var popScale = popAge < 0.45 ? 1 + Math.sin(popAge / 0.45 * Math.PI) * 0.09 : 1;
+   var bob = Math.sin(t * 2.4) * R * 0.045;
+   var fake = { x: cx, y: groundY - R * 0.1 + bob, r: R * popScale, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0, aim: -0.55 + Math.sin(t * 0.9) * 0.38, num: 1, color: findSkin(skinHi.char || state.skin).color, skin: skinHi.char || state.skin, gunSkin: skinHi.gun || state.gunSkin, weapon: "rifle", noLabel: true };
+   var _old = ctx; ctx = c; drawPlayer(fake); ctx = _old;
+   /* celebration confetti */
+   for (var ci = skinCeleb.length - 1; ci >= 0; ci--) {
+    var cp = skinCeleb[ci]; cp.t += 0.016; cp.x += cp.vx * 0.016; cp.y += cp.vy * 0.016; cp.vy += 0.9 * 0.016;
+    if (cp.t > cp.life) { skinCeleb.splice(ci, 1); continue; }
+    c.globalAlpha = Math.max(0, 1 - cp.t / cp.life); c.beginPath(); c.arc(cp.x * W, cp.y * H, cp.r, 0, Math.PI * 2); c.fillStyle = cp.color; c.fill(); c.globalAlpha = 1;
+   }
+  }
+  document.getElementById("skinTabChar").addEventListener("click", function () { if (skinTab !== "char") { skinTab = "char"; skinPopT = performance.now(); tone(660, 0.06, "sine", 0.07); renderSkins(); } });
+  document.getElementById("skinTabGun").addEventListener("click", function () { if (skinTab !== "gun") { skinTab = "gun"; skinPopT = performance.now(); tone(660, 0.06, "sine", 0.07); renderSkins(); } });
+  document.getElementById("skinAction").addEventListener("click", skinActionTap);
   /* Minimap */
   var minimapEl = document.getElementById("minimap");
   var minimapCtx = minimapEl ? minimapEl.getContext("2d") : null;
@@ -4403,6 +4652,8 @@
    if(state.bestKills>=100) achUnlock("kills100");
    if(state.bestScore>=10000) achUnlock("score10k");
    if(state.bestComboAll>=5) achUnlock("combo5");
+   var freshSkins = checkSkinUnlocks();
+   if (freshSkins.length) { showWaveBanner("🎉 سكن جديد اتفتح: " + freshSkins.join("، ")); sfxWin(); }
   }
   function achRender(){
    var list=document.getElementById("achList"); if(!list) return;
