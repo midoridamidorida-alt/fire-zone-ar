@@ -6855,7 +6855,7 @@
      device contributes a zero delta and can never resurrect spent points or erase skill nodes. */
   var SYNC = { applying:false, ownerId:null, ownerKind:null, baseRev:0, baseUpdatedAt:"", baseProgress:null,
    pendingProgress:null, pendingRev:0, pendingCloudRev:0, pendingCloudProgress:null, pendingBaseProgress:null,
-   fieldAt:{}, lastSyncAt:0, dirty:false, syncing:false, queued:false, timer:null, lastError:"", token:null,
+   fieldAt:{}, lastSyncAt:0, dirty:false, syncing:false, queued:false, timer:null, lastError:"", lastErrorKind:"", retryCount:0, token:null,
    serverOffset:0, lastFetchAt:0, pendingSettings:null, hydrated:false };
   function syncNow(){ return Date.now() + (SYNC.serverOffset || 0); }
   function syncClone(o){ if(o===undefined||o===null) return o; try{ return JSON.parse(JSON.stringify(o)); }catch(e){ return o; } }
@@ -6959,7 +6959,16 @@
    var online=(typeof navigator==="undefined" || navigator.onLine!==false);
    if(!sbUser){ short="💾 حفظ على الجهاز"; full="💾 الحفظ على الجهاز ده بس — سجّل دخول عشان تقدّمك يتزامن بين اللاب والموبايل."; cls="warn"; }
    else if(SYNC.syncing){ short="☁️ جاري المزامنة…"; full="☁️ جاري مزامنة تقدّمك مع حسابك…"; cls="syncing"; }
-   else if(!online || SYNC.lastError){ short="⚠️ المزامنة واقفة"; full="⚠️ المزامنة واقفة دلوقتي — تغييراتك محفوظة على الجهاز ده وهتتزامن أول ما النت يرجع."; cls="warn"; }
+   else if(!online || SYNC.lastError){
+    short="⚠️ المزامنة واقفة"; cls="warn";
+    var kind=!online?"offline":(SYNC.lastErrorKind||"code");
+    if(kind==="offline") full="⚠️ المزامنة واقفة دلوقتي — شكله مفيش نت. تغييراتك محفوظة على الجهاز ده وهتتزامن أول ما النت يرجع.";
+    else if(kind==="auth") full="⚠️ المزامنة واقفة — جلسة الدخول محتاجة تتجدد. تغييراتك محفوظة على الجهاز ده؛ جرّب «حاول المزامنة تاني» ولو فضلت كده اخرج وادخل تاني.";
+    else if(kind==="conflict") full="⚠️ المزامنة واقفة — جهاز تاني بيكتب على حسابك في نفس اللحظة. تغييراتك محفوظة على الجهاز ده وهتحاول تاني لوحدها.";
+    else if(kind==="server") full="⚠️ المزامنة واقفة — السيرفر رد بخطأ. تغييراتك محفوظة على الجهاز ده وهتحاول تاني لوحدها.";
+    else full="⚠️ المزامنة واقفة — حصل خطأ غير متوقع. تغييراتك محفوظة على الجهاز ده ومش هتضيع.";
+    if(SYNC.lastError) full+=" (كود التشخيص: "+SYNC.lastError+")";
+   }
    else if(SYNC.dirty){ short="☁️ تغييرات مستنية المزامنة"; full="☁️ عندك تغييرات محفوظة على الجهاز ومستنية تتزامن مع حسابك."; cls="warn"; }
    else if(SYNC.lastSyncAt){ short="☁️ متزامن "+syncTimeText(SYNC.lastSyncAt); full="☁️ آخر مزامنة: "+syncTimeText(SYNC.lastSyncAt)+" — تقدّمك محفوظ على حسابك وبيظهر على أي جهاز تفتح منه."; cls=""; }
    else { short="☁️ الحساب مربوط"; full="☁️ حسابك مربوط — أول مزامنة هتحصل دلوقتي."; cls="syncing"; }
@@ -7136,10 +7145,22 @@
     });
    });
   }
+  function syncErr(kind, code){
+   var e=new Error(code); e.syncKind=kind; e.syncCode=code; return e;
+  }
+  function syncHttpKind(status){
+   if(status===401 || status===403) return "auth";
+   if(status===409) return "conflict";
+   return "server";
+  }
+  function syncServerMsg(r){
+   var m=r && r.data && (r.data.message || r.data.code);
+   return m ? " "+String(m).slice(0,80) : "";
+  }
   function syncFetchRow(userId, token){
    return syncRest("player_profiles?select=progress,updated_at,best_score,best_wave&id=eq."+encodeURIComponent(userId), {method:"GET"}, token)
     .then(function(r){
-     if(!r.ok) throw new Error("fetch "+r.status);
+     if(!r.ok) throw syncErr(syncHttpKind(r.status), "fetch "+r.status+syncServerMsg(r));
      SYNC.lastFetchAt=Date.now();
      return (r.data && r.data.length) ? r.data[0] : null;
     });
@@ -7174,7 +7195,7 @@
   function syncOnce(user, attempt){
    attempt=attempt||0;
    return syncAccessToken().then(function(token){
-    if(!token) throw new Error("no-session");
+    if(!token) throw syncErr("auth", "no-session");
     return syncFetchRow(user.id, token).then(function(row){
      if(!sbUser || sbUser.id!==user.id) return false;
      var cloud=row?row.progress:null, cloudAt=row&&row.updated_at?Date.parse(row.updated_at):0;
@@ -7231,7 +7252,8 @@
        return true;
       }
       if(attempt<3 && (r.status===409 || (r.ok && (!r.data || !r.data.length)))) return syncOnce(user, attempt+1);
-      throw new Error("write "+r.status);
+      if(r.ok) throw syncErr("conflict", "write-conflict");
+      throw syncErr(syncHttpKind(r.status), "write "+r.status+syncServerMsg(r));
      });
     });
    });
@@ -7239,17 +7261,26 @@
   function syncNowCloud(reason){
    if(!sbUser){ renderSyncStatus(); return Promise.resolve(false); }
    if(SYNC.syncing){ SYNC.queued=true; return Promise.resolve(false); }
-   if(typeof navigator!=="undefined" && navigator.onLine===false){ SYNC.lastError="offline"; renderSyncStatus(); return Promise.resolve(false); }
+   if(typeof navigator!=="undefined" && navigator.onLine===false){ SYNC.lastError="offline"; SYNC.lastErrorKind="offline"; renderSyncStatus(); return Promise.resolve(false); }
    var user=sbUser;
    SYNC.syncing=true; renderSyncStatus();
    return syncOnce(user, 0).then(function(ok){
-    SYNC.syncing=false; SYNC.lastError=""; renderSyncStatus();
+    SYNC.syncing=false; SYNC.lastError=""; SYNC.lastErrorKind=""; SYNC.retryCount=0; renderSyncStatus();
     if(SYNC.queued || SYNC.dirty){ SYNC.queued=false; scheduleSync(250); }
     return ok;
    }).catch(function(err){
-    SYNC.syncing=false; SYNC.lastError=String((err&&err.message)||err||"sync");
-    if(typeof console!=="undefined" && console.warn) console.warn("cloud sync failed", SYNC.lastError);
+    SYNC.syncing=false;
+    /* Honest classification: a code/server/auth failure must never be labeled "no internet". */
+    var kind=(err && err.syncKind) || ((err && err.name==="TypeError") ? "offline" : "code");
+    SYNC.lastErrorKind=kind;
+    SYNC.lastError=String((err && (err.syncCode || err.message)) || err || "sync").slice(0,120);
+    if(typeof console!=="undefined" && console.warn) console.warn("cloud sync failed", kind, SYNC.lastError);
     saveProgressLocal(); renderSyncStatus();
+    /* Transient failures retry with backoff; auth/code wait for the next trigger or manual retry. */
+    if(kind==="offline" || kind==="server" || kind==="conflict"){
+     var delays=[5000,15000,45000,120000];
+     if(SYNC.retryCount<delays.length){ scheduleSync(delays[SYNC.retryCount]); SYNC.retryCount++; }
+    }
     return false;
    });
   }
@@ -7293,8 +7324,8 @@
   });
   window.addEventListener("focus", function(){ if(sbUser) scheduleSync(150); });
   window.addEventListener("pageshow", function(){ if(sbUser) scheduleSync(150); });
-  window.addEventListener("online", function(){ SYNC.lastError=""; renderSyncStatus(); if(sbUser) scheduleSync(150); });
-  window.addEventListener("offline", function(){ SYNC.lastError="offline"; renderSyncStatus(); });
+  window.addEventListener("online", function(){ SYNC.lastError=""; SYNC.lastErrorKind=""; SYNC.retryCount=0; renderSyncStatus(); if(sbUser) scheduleSync(150); });
+  window.addEventListener("offline", function(){ SYNC.lastError="offline"; SYNC.lastErrorKind="offline"; renderSyncStatus(); });
   setInterval(function(){
    if(!sbUser || document.hidden) return;
    if(state.playing && !state.paused){ if(SYNC.dirty) syncNowCloud("autosave"); }
@@ -7302,7 +7333,7 @@
   }, 20000);
   ["syncRetryAuth","syncRetrySettings"].forEach(function(id){
    var b=document.getElementById(id);
-   if(b) b.addEventListener("click", function(){ SYNC.lastError=""; renderSyncStatus(); syncNowCloud("retry"); });
+   if(b) b.addEventListener("click", function(){ SYNC.lastError=""; SYNC.lastErrorKind=""; SYNC.retryCount=0; renderSyncStatus(); syncNowCloud("retry"); });
   });
   function refreshAuthUI(){ var t=document.getElementById("authMenuTitle"), d=document.getElementById("authMenuDesc"), u=document.getElementById("authUser"), lo=document.getElementById("authLogout"); if(sbUser){ var nm=(sbUser.user_metadata&&sbUser.user_metadata.username)||(sbUser.email||"لاعب"); if(t) t.textContent="مسجّل: "+nm; if(d) d.textContent="تقدّمك بيتحفظ على حسابك — دوس للخروج أو تغيير الحساب"; if(u){ u.hidden=false; u.textContent="مسجّل دخول باسم: "+nm; } if(lo) lo.hidden=false; } else { if(t) t.textContent="تسجيل الدخول"; if(d) d.textContent="احفظ تقدمك على حسابك — إيميل أو اسم لاعب أو ضيف"; if(u) u.hidden=true; if(lo) lo.hidden=true; } var lb=document.getElementById("linkEmailBox"), rr=document.getElementById("recoveryReminder"), needLink=needsRecoveryEmail(); if(lb) lb.hidden=!needLink; if(rr) rr.hidden=!needLink; lbRefreshRank(); if (typeof renderTopBar === "function") renderTopBar(); if (typeof renderSyncStatus === "function") renderSyncStatus(); }
   /* ===== Password recovery + linked recovery email (world-games style) ===== */
@@ -7441,6 +7472,31 @@
    for(k in localMap) if(localMap[k] && cloudMap[k] && !baseMap[k]) out.push(k);
    return out;
   }
+  /* Coin price of a skin/gun-skin/hero item: heroes carry .cost, skins carry cond {t:"coins",n}. */
+  function syncItemCoinCost(it){
+   if(!it) return 0;
+   if(typeof it.cost==="number") return it.cost;
+   if(it.cond && it.cond.t==="coins") return syncNum(it.cond.n);
+   return 0;
+  }
+  /* Login-calendar reward for a day claimed on both devices: streak-based table from
+     claimLoginDay ([50..500] by consecutive days ending on that date in the merged calendar). */
+  function syncLoginCalReward(day, calMap){
+   var rewards=[50,100,150,200,250,300,500];
+   var parts=String(day).split("-");
+   if(parts.length!==3) return 50;
+   var d=new Date(+parts[0], (+parts[1])-1, +parts[2]);
+   if(isNaN(d)) return 50;
+   calMap=calMap||{};
+   var streak=0;
+   for(var i=0;i<7;i++){
+    var k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+    var kp=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    if(calMap[k] || calMap[kp]) streak++; else break;
+    d.setDate(d.getDate()-1);
+   }
+   return rewards[Math.min(Math.max(streak,1),7)-1];
+  }
   function mergeProgress(cloud, local, cloudAt, localAt, base){
    cloud=cloud||{}; local=local||{};
    var hasBase=!!base; base=base||{};
@@ -7570,32 +7626,35 @@
    out.fx=fx;
    var coinAdj=treeMerge.coinAdjustment+dailyCoinAdj+seasonCoinAdj;
    if(hasBase){
-    /* Same deterministic purchase/claim done on both devices must not charge/pay twice. */
-    syncNewKeys(cloud.unlockedSkins, local.unlockedSkins, base.unlockedSkins).forEach(function(id){
-     var it=SKINS.filter(function(x){ return x.id===id; })[0]; if(it) coinAdj+=it.cost||0; });
-    syncNewKeys(cloud.unlockedGuns, local.unlockedGuns, base.unlockedGuns).forEach(function(id){
-     var it=GUNS.filter(function(x){ return x.id===id; })[0]; if(it) coinAdj+=it.cost||0; });
-    syncNewKeys(cf.unlockedHeroes, lf.unlockedHeroes, bf.unlockedHeroes).forEach(function(id){
-     var h=findHero(id); if(h) coinAdj+=h.cost||0; });
-    syncNewKeys(cloud.missionClaimed, local.missionClaimed, base.missionClaimed).forEach(function(mk){
-     var parts=String(mk).split("_"), mid=parts[parts.length-1];
-     var m=MISSIONS.filter(function(x){ return x.id===mid; })[0]; if(m) coinAdj-=m.reward||0; });
-    syncNewKeys(cf.weeklyClaimed, lf.weeklyClaimed, bf.weeklyClaimed).forEach(function(){ coinAdj-=200; });
-    syncNewKeys(cf.weeklyChainDone, lf.weeklyChainDone, bf.weeklyChainDone).forEach(function(){ coinAdj-=500; });
-    syncNewKeys(cf.clanClaimed, lf.clanClaimed, bf.clanClaimed).forEach(function(ck){
-     var tier=parseInt(String(ck).split("_").pop(),10);
-     if(SOC_CLAN_TIERS[tier]) coinAdj-=SOC_CLAN_TIERS[tier].reward||0; });
-    syncNewKeys(cf.loginCal, lf.loginCal, bf.loginCal).forEach(function(day){
-     var d=new Date(day+"T00:00:00"); if(!isNaN(d)) coinAdj-=LOGIN_CAL[d.getDay()]||0; });
-    if(cf.refDone && lf.refDone && !bf.refDone) coinAdj-=300;
+    /* Same deterministic purchase/claim done on both devices must not charge/pay twice.
+       Best-effort: an adjustment bug must never block syncing the progress itself. */
+    try{
+     syncNewKeys(cloud.unlockedSkins, local.unlockedSkins, base.unlockedSkins).forEach(function(id){
+      coinAdj+=syncItemCoinCost(SKINS.filter(function(x){ return x.id===id; })[0]); });
+     syncNewKeys(cloud.unlockedGuns, local.unlockedGuns, base.unlockedGuns).forEach(function(id){
+      coinAdj+=syncItemCoinCost(GUN_SKINS.filter(function(x){ return x.id===id; })[0]); });
+     syncNewKeys(cf.unlockedHeroes, lf.unlockedHeroes, bf.unlockedHeroes).forEach(function(id){
+      coinAdj+=syncItemCoinCost(findHero(id)); });
+     syncNewKeys(cloud.missionClaimed, local.missionClaimed, base.missionClaimed).forEach(function(mk){
+      var parts=String(mk).split("_"), mid=parts[parts.length-1];
+      var m=MISSION_POOL.filter(function(x){ return x.id===mid; })[0]; if(m) coinAdj-=m.reward||0; });
+     syncNewKeys(cf.weeklyClaimed, lf.weeklyClaimed, bf.weeklyClaimed).forEach(function(){ coinAdj-=200; });
+     syncNewKeys(cf.weeklyChainDone, lf.weeklyChainDone, bf.weeklyChainDone).forEach(function(){ coinAdj-=500; });
+     syncNewKeys(cf.clanClaimed, lf.clanClaimed, bf.clanClaimed).forEach(function(ck){
+      var tier=parseInt(String(ck).split("_").pop(),10);
+      if(SOC_CLAN_TIERS[tier]) coinAdj-=SOC_CLAN_TIERS[tier].reward||0; });
+     syncNewKeys(cf.loginCal, lf.loginCal, bf.loginCal).forEach(function(day){
+      coinAdj-=syncLoginCalReward(day, fx.loginCal||{}); });
+     if(cf.refDone===true && lf.refDone===true && bf.refDone!==true) coinAdj-=300;
+    }catch(e){ if(typeof console!=="undefined" && console.warn) console.warn("sync coin adjustment skipped", e && e.message); }
     out.coins=Math.max(0, Math.round(syncNum(cloud.coins)+(syncNum(local.coins)-syncNum(base.coins))+coinAdj));
    } else {
     /* Legacy migration (no base yet): prefer the side that clearly spent on purchases/skill tree,
        otherwise the newer balance. After the first v2 sync a base exists and delta logic takes over. */
     function spentScore(p,f){
      var n=skillSpent(f.skillTree);
-     Object.keys(p.unlockedSkins||{}).forEach(function(id){ var it=SKINS.filter(function(x){ return x.id===id; })[0]; if(it) n+=it.cost||0; });
-     Object.keys(p.unlockedGuns||{}).forEach(function(id){ var it=GUNS.filter(function(x){ return x.id===id; })[0]; if(it) n+=it.cost||0; });
+     Object.keys(p.unlockedSkins||{}).forEach(function(id){ n+=syncItemCoinCost(SKINS.filter(function(x){ return x.id===id; })[0]); });
+     Object.keys(p.unlockedGuns||{}).forEach(function(id){ n+=syncItemCoinCost(GUN_SKINS.filter(function(x){ return x.id===id; })[0]); });
      return n;
     }
     var cSpent=spentScore(cloud,cf), lSpent=spentScore(local,lf);
