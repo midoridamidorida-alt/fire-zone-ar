@@ -138,7 +138,7 @@
   html, body { margin: 0; padding: 0; }
   body {
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-  background: var(--bg);
+  background: radial-gradient(120% 90% at 50% 0%, #171a21, #07080b 72%);
   color: var(--ink);
   min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
@@ -198,6 +198,7 @@
   min-height: 340px;
   border-radius: 20px;
   background:
+   radial-gradient(ellipse at center, transparent 56%, rgba(0,0,0,.34) 100%),
    radial-gradient(circle at 50% 120%, rgba(226,72,29,.16), transparent 55%),
    repeating-linear-gradient(0deg, transparent 0 47px, var(--arena-grid) 47px 48px),
    repeating-linear-gradient(90deg, transparent 0 47px, var(--arena-grid) 47px 48px),
@@ -3075,6 +3076,262 @@
    }
    if (_decalCache.cv) ctx.drawImage(_decalCache.cv, 0, 0, size.w, size.h);
   }
+  /* ===== Arena frame: layered energy barrier (VISUAL ONLY — playable
+     bounds, collision and spawns unchanged). Static layers pre-rendered
+     per map/size/quality; per frame = 1 drawImage + a few cheap strokes.
+     No shadowBlur anywhere (Stage E rule). ===== */
+  var FRAME_ACCENTS = {
+   classic: "255,122,47", desert: "255,176,32", city: "56,225,255",
+   forest: "74,222,128", snow: "125,211,252", neon: "232,121,249",
+   ruins: "232,196,118", station: "56,189,248", moon: "196,181,253"
+  };
+  var _frameCache = { key: "", cv: null, geo: null };
+  function frameGeo(size) {
+   var m = Math.min(size.w, size.h);
+   return {
+    inset: Math.max(6, Math.min(9, m * 0.018)),
+    radius: Math.max(16, Math.min(26, m * 0.06)),
+    margin: Math.max(22, Math.min(34, m * 0.07)),
+    bracket: Math.max(38, Math.min(64, m * 0.14))
+   };
+  }
+  function framePath(g, size, inset, radius) {
+   var x = inset, y = inset, w = size.w - inset * 2, h = size.h - inset * 2;
+   var r = Math.max(0, Math.min(radius, w / 2, h / 2));
+   g.beginPath();
+   if (!g.arcTo || r <= 0) { g.rect(x, y, w, h); return; }
+   g.moveTo(x + r, y);
+   g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+   g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
+   g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r);
+   g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r);
+   g.closePath();
+  }
+  function frameDiamond(g, x, y, acc) {
+   g.fillStyle = "rgba(" + acc + ",.9)";
+   g.beginPath();
+   g.moveTo(x, y - 4); g.lineTo(x + 4, y); g.lineTo(x, y + 4); g.lineTo(x - 4, y);
+   g.closePath(); g.fill();
+   g.fillStyle = "rgba(255,255,255,.9)";
+   g.beginPath(); g.arc(x, y, 1.3, 0, Math.PI * 2); g.fill();
+  }
+  function buildArenaFrame(size, lowDetail) {
+   var geo = frameGeo(size);
+   var scale = Math.min(2, dprCap(), window.devicePixelRatio || 1);
+   if (lowDetail) scale = Math.min(scale, 1.25);
+   var cv = document.createElement("canvas");
+   cv.width = Math.max(2, Math.round(size.w * scale));
+   cv.height = Math.max(2, Math.round(size.h * scale));
+   var g = cv.getContext("2d");
+   if (!g) return { cv: null, geo: geo };
+   g.setTransform(scale, 0, 0, scale, 0, 0);
+   var acc = FRAME_ACCENTS[mapCurrent] || FRAME_ACCENTS.classic;
+   var W = size.w, H = size.h, i, gr;
+   var corners = [[0, 0], [W, 0], [0, H], [W, H]];
+   /* 1) dark outer margin: wall shadow fading inward on all sides */
+   var sides = [
+    [0, 0, W, geo.margin, 0, 0, 0, geo.margin],
+    [0, H - geo.margin, W, geo.margin, 0, H, 0, H - geo.margin],
+    [0, 0, geo.margin, H, 0, 0, geo.margin, 0],
+    [W - geo.margin, 0, geo.margin, H, W, 0, W - geo.margin, 0]
+   ];
+   for (i = 0; i < 4; i++) {
+    var s = sides[i];
+    gr = g.createLinearGradient(s[4], s[5], s[6], s[7]);
+    gr.addColorStop(0, "rgba(0,0,0,.62)");
+    gr.addColorStop(0.45, "rgba(0,0,0,.34)");
+    gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(s[0], s[1], s[2], s[3]);
+   }
+   for (i = 0; i < 4; i++) { /* corner deepening */
+    gr = g.createRadialGradient(corners[i][0], corners[i][1], 4, corners[i][0], corners[i][1], geo.margin * 2.4);
+    gr.addColorStop(0, "rgba(0,0,0,.5)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+   }
+   if (!lowDetail) {
+    /* 2) hazard ticks in the margin near the corners */
+    try {
+     g.save();
+     g.beginPath(); g.rect(0, 0, W, H);
+     framePath(g, size, geo.inset + 3, Math.max(6, geo.radius - 3));
+     g.clip("evenodd");
+     g.strokeStyle = "rgba(" + acc + ",.20)"; g.lineWidth = 3;
+     for (i = 0; i < 4; i++) {
+      var cx = corners[i][0], cy = corners[i][1];
+      var dirx = cx === 0 ? 1 : -1, diry = cy === 0 ? 1 : -1;
+      for (var k = 1; k <= 5; k++) {
+       g.beginPath();
+       g.moveTo(cx + dirx * k * 13, cy + diry * 1);
+       g.lineTo(cx + dirx * 1, cy + diry * k * 13);
+       g.stroke();
+      }
+     }
+     g.restore();
+    } catch (e) { try { g.restore(); } catch (e2) {} }
+   }
+   /* 3) bevel: light from top-left, shade to bottom-right */
+   gr = g.createLinearGradient(0, 0, W, H);
+   gr.addColorStop(0, "rgba(255,255,255,.18)");
+   gr.addColorStop(0.5, "rgba(255,255,255,.03)");
+   gr.addColorStop(1, "rgba(0,0,0,.38)");
+   g.strokeStyle = gr; g.lineWidth = 2.5;
+   framePath(g, size, geo.inset + 4.5, Math.max(8, geo.radius - 4)); g.stroke();
+   /* 4) soft outer glow: layered strokes, never shadowBlur */
+   if (!lowDetail) {
+    g.strokeStyle = "rgba(" + acc + ",.07)"; g.lineWidth = 17;
+    framePath(g, size, geo.inset, geo.radius); g.stroke();
+    g.strokeStyle = "rgba(" + acc + ",.13)"; g.lineWidth = 10;
+    framePath(g, size, geo.inset, geo.radius); g.stroke();
+   }
+   /* 5) main energy line: map accent <-> brand orange, bright core */
+   gr = g.createLinearGradient(0, 0, W, H);
+   gr.addColorStop(0, "rgba(" + acc + ",.95)");
+   gr.addColorStop(0.5, "rgba(255,107,53,.95)");
+   gr.addColorStop(1, "rgba(" + acc + ",.95)");
+   g.strokeStyle = gr; g.lineWidth = 3;
+   framePath(g, size, geo.inset, geo.radius); g.stroke();
+   g.strokeStyle = "rgba(255,244,230,.75)"; g.lineWidth = 1.1;
+   framePath(g, size, geo.inset, geo.radius); g.stroke();
+   /* 6) thin inner accent line */
+   g.strokeStyle = "rgba(" + acc + ",.45)"; g.lineWidth = 1.5;
+   framePath(g, size, geo.inset + 7, Math.max(8, geo.radius - 7)); g.stroke();
+   /* 7) corner brackets: tech L-plates hugging the rounded corners */
+   var bIn = Math.max(2.5, geo.inset - 3.5), bl = geo.bracket;
+   for (i = 0; i < 4; i++) {
+    var px = corners[i][0] === 0 ? bIn : W - bIn;
+    var py = corners[i][1] === 0 ? bIn : H - bIn;
+    var dx = corners[i][0] === 0 ? 1 : -1;
+    var dy = corners[i][1] === 0 ? 1 : -1;
+    var pass;
+    for (pass = 0; pass < 2; pass++) {
+     g.strokeStyle = pass === 0 ? "rgba(0,0,0,.55)" : "rgba(" + acc + ",.95)";
+     g.lineWidth = pass === 0 ? 7 : 4;
+     g.beginPath();
+     g.moveTo(px + dx * bl, py);
+     g.lineTo(px + dx * geo.radius * 0.55, py);
+     if (g.quadraticCurveTo) g.quadraticCurveTo(px, py, px, py + dy * geo.radius * 0.55);
+     else g.lineTo(px, py + dy * geo.radius * 0.55);
+     g.lineTo(px, py + dy * bl);
+     g.stroke();
+    }
+    g.strokeStyle = "rgba(255,244,230,.9)"; g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(px + dx * bl, py - dy * 5); g.lineTo(px + dx * bl, py + dy * 5);
+    g.moveTo(px - dx * 5, py + dy * bl); g.lineTo(px + dx * 5, py + dy * bl);
+    g.stroke();
+    g.fillStyle = "rgba(255,244,230,.95)";
+    g.beginPath(); g.arc(px + dx * geo.radius * 0.3, py + dy * geo.radius * 0.3, 2.6, 0, Math.PI * 2); g.fill();
+   }
+   /* 8) emitter nodes spaced along the barrier */
+   if (!lowDetail) {
+    var spacing = 150, nx, ny;
+    for (nx = spacing; nx < W - 40; nx += spacing) {
+     frameDiamond(g, nx, geo.inset, acc);
+     frameDiamond(g, nx, H - geo.inset, acc);
+    }
+    for (ny = spacing; ny < H - 40; ny += spacing) {
+     frameDiamond(g, geo.inset, ny, acc);
+     frameDiamond(g, W - geo.inset, ny, acc);
+    }
+   }
+   return { cv: cv, geo: geo };
+  }
+  function drawArenaFrame(size, shx, shy) {
+   if (!size || size.w < 40 || size.h < 40) return;
+   var lowDetail = state.quality === "low" || perfTier() >= 2;
+   var key = mapCurrent + "|" + Math.round(size.w) + "x" + Math.round(size.h) + "|" + (lowDetail ? 1 : 0);
+   if (_frameCache.key !== key) {
+    var built = null;
+    try { built = buildArenaFrame(size, lowDetail); } catch (e) { built = null; }
+    _frameCache = { key: key, cv: built ? built.cv : null, geo: built ? built.geo : frameGeo(size) };
+   }
+   var geo = _frameCache.geo || frameGeo(size);
+   var acc = FRAME_ACCENTS[mapCurrent] || FRAME_ACCENTS.classic;
+   var a = a11y();
+   var motion = a.reduceMotion >= 50 ? 0 : 1 - a.reduceMotion / 100;
+   var t = performance.now() / 1000;
+   /* one cheap scan: boss presence + spawn-gate flares on the barrier */
+   var bossHere = false, flares = null, i, e;
+   for (i = 0; i < state.enemies.length; i++) {
+    e = state.enemies[i];
+    if (e.type === "boss") bossHere = true;
+    if (e.spawnT > 0 && state.playing) {
+     var edge = -1, pos = 0;
+     if (e.y < 46) { edge = 0; pos = e.x; }
+     else if (e.y > size.h - 46) { edge = 1; pos = e.x; }
+     else if (e.x < 46) { edge = 2; pos = e.y; }
+     else if (e.x > size.w - 46) { edge = 3; pos = e.y; }
+     if (edge >= 0) {
+      if (!flares) flares = [];
+      if (flares.length < 8) flares.push({ edge: edge, pos: pos, boss: e.type === "boss" });
+     }
+    }
+   }
+   ctx.save();
+   if (shx || shy) ctx.translate(-shx, -shy); /* frame stays steady while the world shakes */
+   if (_frameCache.cv) ctx.drawImage(_frameCache.cv, 0, 0, size.w, size.h);
+   ctx.lineCap = "round";
+   if (!lowDetail && glowEnabled()) {
+    /* breathing glow */
+    var breathe = motion > 0 ? 0.13 + Math.sin(t * 1.6) * 0.05 * motion : 0.14;
+    ctx.strokeStyle = "rgba(" + acc + "," + breathe.toFixed(3) + ")";
+    ctx.lineWidth = 11;
+    framePath(ctx, size, geo.inset, geo.radius); ctx.stroke();
+    /* energy pulses travelling around the barrier */
+    if (motion > 0 && ctx.setLineDash) {
+     ctx.strokeStyle = bossHere ? "rgba(255,120,110,.65)" : "rgba(255,246,235,.55)";
+     ctx.lineWidth = 3;
+     ctx.setLineDash([30, 210]);
+     ctx.lineDashOffset = -((t * 130 * motion) % 240);
+     framePath(ctx, size, geo.inset, geo.radius); ctx.stroke();
+     ctx.setLineDash([]);
+    }
+   }
+   if (flares) { /* spawn gates flare where an enemy materializes */
+    for (i = 0; i < flares.length; i++) {
+     var fl = flares[i], fx, fy;
+     if (fl.edge === 0) { fx = fl.pos; fy = geo.inset; }
+     else if (fl.edge === 1) { fx = fl.pos; fy = size.h - geo.inset; }
+     else if (fl.edge === 2) { fx = geo.inset; fy = fl.pos; }
+     else { fx = size.w - geo.inset; fy = fl.pos; }
+     ctx.strokeStyle = "rgba(" + (fl.boss ? "255,59,48" : acc) + ",.85)";
+     ctx.lineWidth = 4;
+     ctx.beginPath();
+     if (fl.edge < 2) { ctx.moveTo(fx - 26, fy); ctx.lineTo(fx + 26, fy); }
+     else { ctx.moveTo(fx, fy - 26); ctx.lineTo(fx, fy + 26); }
+     ctx.stroke();
+     ctx.fillStyle = "rgba(255,255,255,.9)";
+     ctx.beginPath(); ctx.arc(fx, fy, 3, 0, Math.PI * 2); ctx.fill();
+    }
+   }
+   if (bossHere && state.playing) { /* boss: barrier burns red */
+    var bossA = (motion > 0 ? 0.30 + Math.sin(t * 2.2) * 0.10 * motion : 0.32) * (1 - a.reduceFlash / 200);
+    ctx.strokeStyle = "rgba(255,59,48," + bossA.toFixed(3) + ")";
+    ctx.lineWidth = 5;
+    framePath(ctx, size, geo.inset, geo.radius); ctx.stroke();
+   }
+   if (FXR.clearPulse > 0 && state.playing) { /* wave clear: golden surge */
+    var surgeA = 0.55 * Math.max(0, Math.min(1, FXR.clearPulse)) * (1 - a.reduceFlash / 100);
+    if (surgeA > 0.01) {
+     ctx.strokeStyle = "rgba(255,210,62," + surgeA.toFixed(3) + ")";
+     ctx.lineWidth = 6;
+     framePath(ctx, size, geo.inset, geo.radius); ctx.stroke();
+    }
+   }
+   if (state.playing && LOWHP_VIGNETTE) { /* low HP: red edge, same gate as vignette */
+    var lowHp = false, pls = allPlayers();
+    for (i = 0; i < pls.length; i++) {
+     if (pls[i].alive && pls[i].maxHp > 0 && pls[i].hp / pls[i].maxHp <= 0.30) { lowHp = true; break; }
+    }
+    if (lowHp) {
+     var pulse = motion > 0 ? 0.34 + Math.sin(t * Math.PI * 2) * 0.16 * motion : 0.38;
+     ctx.strokeStyle = "rgba(217,44,44," + (pulse * (1 - a.reduceFlash / 100)).toFixed(3) + ")";
+     ctx.lineWidth = 7;
+     framePath(ctx, size, geo.inset, geo.radius); ctx.stroke();
+    }
+   }
+   ctx.restore();
+  }
   /* Enemy silhouettes: readable by SHAPE first, colour second. Fixed colour
      language — dark outline on every character, background stays desaturated. */
   function drawEnemyBody(e, wob, ea) {
@@ -3607,7 +3864,7 @@
    if (p.chatTxt && performance.now() < p.chatUntil) { ctx.font = "900 13px sans-serif"; var tw = ctx.measureText(p.chatTxt).width + 18; var bx = Math.max(4, Math.min(arenaSize().w - tw - 4, p.x - tw / 2)), by = p.y - p.r - 62; ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, tw, 24, 12); else ctx.rect(bx, by, tw, 24); ctx.fill(); ctx.fillStyle = "#14161a"; ctx.fillText(p.chatTxt, bx + tw / 2, by + 13); }
   }
   function draw() {
-   var size = arenaSize(); ctx.clearRect(0, 0, size.w, size.h); ctx.save(); if (FXR.trauma > 0) { var _sh = FXR.trauma * FXR.trauma * 16; ctx.translate((Math.random() * 2 - 1) * _sh, (Math.random() * 2 - 1) * _sh); } drawFloorDecals(size); mapDrawObstacles(size);
+   var size = arenaSize(); ctx.clearRect(0, 0, size.w, size.h); ctx.save(); var _shx = 0, _shy = 0; if (FXR.trauma > 0) { var _sh = FXR.trauma * FXR.trauma * 16; _shx = (Math.random() * 2 - 1) * _sh; _shy = (Math.random() * 2 - 1) * _sh; ctx.translate(_shx, _shy); } drawFloorDecals(size); mapDrawObstacles(size);
    if (FXR.weather && FXR.weather !== "clear" && FXR.weatherParts) {
     var _wk3 = FXR.weather;
     if (_wk3 === "sand") { ctx.fillStyle = "rgba(210,180,140,.10)"; for (var _sb = 0; _sb < 4; _sb++) { var _sy = (performance.now() / 90 + _sb * size.h / 4) % (size.h + 80) - 40; ctx.beginPath(); ctx.ellipse(size.w / 2, _sy, size.w * 0.62, 26, 0, 0, Math.PI * 2); ctx.fill(); } }
@@ -3666,6 +3923,7 @@
    if (FXS.ghostOn && FXS.ghost && FXS.ghost.length > 2 && state.playing && !isOnline() && state.runType !== "level") { var _gi = Math.min(FXS.ghost.length - 1, Math.floor(state.elapsed / 0.5)); var _gp = FXS.ghost[_gi]; if (_gp) { ctx.globalAlpha = 0.35; ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("👻", _gp[0], _gp[1]); ctx.globalAlpha = 1; } }
    if ((state.event === "dark" || (FXR.towerTwist && FXR.towerTwist.id === "dark" && state.runType === "tower")) && state.playing) { drawDarkSprite(anchor.x, anchor.y, Math.max(size.w, size.h) * 0.78, 0.82); }
    if (FXR.bloodMoon && state.playing) { ctx.fillStyle = "rgba(220,38,38,.09)"; ctx.fillRect(0, 0, size.w, size.h); ctx.font = "900 13px sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#f87171"; ctx.fillText("🌑 قمر دموي — خبرة ×2", 12, 24); }
+   drawArenaFrame(size, _shx, _shy);
    if (state.runType === "defend" && FXR.core) { ctx.beginPath(); ctx.arc(FXR.core.x, FXR.core.y, 30 + Math.sin(state.elapsed * 2) * 3, 0, Math.PI * 2); ctx.fillStyle = "rgba(125,211,252,.3)"; ctx.fill(); ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 3; ctx.stroke(); ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("💎", FXR.core.x, FXR.core.y + 8); ctx.font = "900 12px sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText("النواة: " + Math.max(0, Math.ceil(FXR.coreHp || 0)) + "/" + (FXR.coreMax || 100), FXR.core.x, FXR.core.y - 40); }
    if (FXR.supply) { var _sp2 = FXR.supply; ctx.beginPath(); ctx.arc(_sp2.x, _sp2.y, _sp2.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,210,62,.15)"; ctx.fill(); ctx.strokeStyle = "#ffd23e"; ctx.lineWidth = 3; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]); if (_sp2.prog > 0) { ctx.beginPath(); ctx.arc(_sp2.x, _sp2.y, _sp2.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (_sp2.prog / 3)); ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 5; ctx.stroke(); } ctx.font = "22px sans-serif"; ctx.textAlign = "center"; ctx.fillText("📦", _sp2.x, _sp2.y + 8); }
    if (FXR.portalOpen && FXR.portalPos) { var _pp3 = FXR.portalPos; ctx.beginPath(); ctx.arc(_pp3.x, _pp3.y, 34 + Math.sin(state.elapsed * 4) * 4, 0, Math.PI * 2); ctx.fillStyle = "rgba(168,85,247,.3)"; ctx.fill(); ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 3; ctx.stroke(); ctx.font = "24px sans-serif"; ctx.textAlign = "center"; ctx.fillText("🌀", _pp3.x, _pp3.y + 9); ctx.font = "900 12px sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText("البوابة — اقف فيها 3 ثواني", _pp3.x, _pp3.y - 44); }
