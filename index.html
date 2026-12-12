@@ -1790,6 +1790,7 @@
      <span class="cur" id="menuCoins" title="نقاط المكافآت">🪙 0</span>
      <span class="cur" id="menuStars" title="نجوم المستويات">★ 0/150</span>
     </div>
+    <button type="button" class="top-icon" id="topbarFsBtn" aria-label="ملء الشاشة">⛶</button>
     <button type="button" class="top-icon" data-menu="settings" aria-label="الإعدادات">⚙️</button>
    </div>
    <div class="menu-kicker">🔥 ساحة القتال</div>
@@ -3021,7 +3022,7 @@
     var t = _toastQ.shift();
     if (!t) { _toastBusy = false; return; }
     var el = document.getElementById("menuToast");
-    if (!el) { el = document.createElement("div"); el.id = "menuToast"; el.className = "menu-toast"; document.body.appendChild(el); }
+    if (!el) { el = document.createElement("div"); el.id = "menuToast"; el.className = "menu-toast"; (document.getElementById("stage") || document.body).appendChild(el); }
     el.textContent = t; el.classList.add("show");
     setTimeout(function () { el.classList.remove("show"); setTimeout(next, 280); }, 2600);
    })();
@@ -3487,10 +3488,23 @@
    ruins: "232,196,118", station: "56,189,248", moon: "196,181,253"
   };
   var _frameCache = { key: "", cv: null, geo: null };
+  var _safeProbe = null, _safeCache = { at: 0, max: 0 };
+  function safeInsetMax() {
+   var now = Date.now();
+   if (now - _safeCache.at < 600) return _safeCache.max;
+   var v = 0;
+   try {
+    if (!_safeProbe) { _safeProbe = document.createElement("div"); _safeProbe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"; document.body.appendChild(_safeProbe); }
+    var cs = getComputedStyle(_safeProbe);
+    v = Math.max(parseFloat(cs.paddingTop) || 0, parseFloat(cs.paddingRight) || 0, parseFloat(cs.paddingBottom) || 0, parseFloat(cs.paddingLeft) || 0);
+   } catch (e) {}
+   _safeCache = { at: now, max: v };
+   return v;
+  }
   function frameGeo(size) {
    var m = Math.min(size.w, size.h);
    return {
-    inset: Math.max(6, Math.min(9, m * 0.018)),
+    inset: Math.max(6, Math.min(9, m * 0.018), Math.min(30, safeInsetMax() + 5)),
     radius: Math.max(16, Math.min(26, m * 0.06)),
     margin: Math.max(22, Math.min(34, m * 0.07)),
     bracket: Math.max(38, Math.min(64, m * 0.14))
@@ -3640,7 +3654,7 @@
   function drawArenaFrame(size, shx, shy) {
    if (!size || size.w < 40 || size.h < 40) return;
    var lowDetail = state.quality === "low" || perfTier() >= 2;
-   var key = mapCurrent + "|" + Math.round(size.w) + "x" + Math.round(size.h) + "|" + (lowDetail ? 1 : 0);
+   var key = mapCurrent + "|" + Math.round(size.w) + "x" + Math.round(size.h) + "|" + (lowDetail ? 1 : 0) + "|" + Math.round(safeInsetMax());
    if (_frameCache.key !== key) {
     var built = null;
     try { built = buildArenaFrame(size, lowDetail); } catch (e) { built = null; }
@@ -4815,6 +4829,7 @@
   }
 
   function startRun(runType, levelNum) {
+   autoFsOnPlay();
    if (runType) state.runType = runType;
    fxResetRun();
    FXR.runToken = newRunToken(); FXR.runStartedAt = Date.now(); FXR.validation = null; FXR.competitiveEligible = null; FXR.levelFailLogged = false;
@@ -5144,7 +5159,7 @@
    if (e.code === _km2.fire) { if (a11y().fireToggle) { if (!e.repeat) { state.player.fireLatch = !state.player.fireLatch; state.player.spaceFire = state.player.fireLatch; } } else state.player.spaceFire = true; sendGuestInputNow(); }
    if (e.code === "Enter" || e.code === "NumpadEnter" || e.code === "Comma" || e.code === "Period") state.player2.spaceFire = true;
    if (e.code === "Digit1") setWeapon("pistol"); if (e.code === "Digit2") setWeapon("smg"); if (e.code === "Digit3") setWeapon("shotgun"); if (e.code === "Digit4") setWeapon("sniper"); if (e.code === "Digit5") setWeapon("launcher"); if (e.code === "Digit6") setWeapon("ricochet"); if (e.code === "Digit7") setWeapon("flame"); if (e.code === "Digit8") setWeapon("railgun"); if (e.code === "Digit9") setWeapon("boomerang");
-   if (e.code === _km2.weapon && !e.repeat) cycleFor(state.player); if ((e.code === "KeyP" || e.code === "Escape") && state.playing) togglePause(); if (e.code === "KeyF" && !e.repeat) { try { if (document.fullscreenElement) document.exitFullscreen(); else if (arena.requestFullscreen) arena.requestFullscreen(); } catch (err) {} } if (e.code === _km2.dash && !e.repeat) tryDash(state.player); if (e.code === _km2.bomb && !e.repeat) useBomb(state.player); if (e.code === "KeyM" && !e.repeat && !isOnline()) useBomb(state.player2); if (e.code === "Numpad0" && !e.repeat && !isOnline()) tryDash(state.player2); if (e.code === _km2.bolt && !e.repeat) useBolt(state.player); if (e.code === "KeyT" && !e.repeat) placeTurret(state.player); if (e.code === "KeyV" && !e.repeat) useSlowmo(state.player); if (e.code === "KeyU" && !e.repeat) useTeamUlt(state.player); if (e.code === "Numpad1" && !e.repeat && !isOnline()) useBolt(state.player2);
+   if (e.code === _km2.weapon && !e.repeat) cycleFor(state.player); if ((e.code === "KeyP" || e.code === "Escape") && state.playing) togglePause(); if (e.code === "KeyF" && !e.repeat) { enterFullMobile(); } if (e.code === _km2.dash && !e.repeat) tryDash(state.player); if (e.code === _km2.bomb && !e.repeat) useBomb(state.player); if (e.code === "KeyM" && !e.repeat && !isOnline()) useBomb(state.player2); if (e.code === "Numpad0" && !e.repeat && !isOnline()) tryDash(state.player2); if (e.code === _km2.bolt && !e.repeat) useBolt(state.player); if (e.code === "KeyT" && !e.repeat) placeTurret(state.player); if (e.code === "KeyV" && !e.repeat) useSlowmo(state.player); if (e.code === "KeyU" && !e.repeat) useTeamUlt(state.player); if (e.code === "Numpad1" && !e.repeat && !isOnline()) useBolt(state.player2);
    if ((e.code === "Slash" || e.code === "ShiftRight") && !e.repeat && !isOnline()) cycleFor(state.player2);
   });
  /* Space belongs to the game (shoot): never let it scroll the page. Block the
@@ -5276,33 +5291,78 @@
    if (ob) ob.addEventListener("click", function () { state.orientLock = state.orientLock === "any" ? "landscape" : "any"; syncOrient(); }); syncOrient();
    if (qB) qB.addEventListener("click", function () { state.quality = state.quality === "low" ? "high" : "low"; perfResetTier(); fitCanvas(); syncQ(); saveProgress(); }); syncQ();
   })();
-  /* Fullscreen landscape mode — toggle, stable on mobile, with pseudo-fullscreen fallback (e.g. iPhone Safari) */
-  function isFs() { return !!document.fullscreenElement || document.body.classList.contains("fs-active"); }
-  function syncFsButtons() { var on = isFs(); [["fullMobileBtn", "⛶ ملء الشاشة — العب بالعرض", "✕ إغلاق ملء الشاشة"], ["arenaFsBtn", "⛶ ملء الشاشة", "✕ إغلاق ملء الشاشة"], ["rotateGoBtn", "بالعرض ⛶", "بالعرض ⛶"]].forEach(function (t) { var b = document.getElementById(t[0]); if (b) b.textContent = on ? t[2] : t[1]; }); }
-  function enterFullMobile() {
-   if (isFs()) { exitFullMobile(); return; }
+  /* True fullscreen like native games: auto-engage on Play (touch), manual
+     toggles in top bar / pause / arena / rotate gate, session respect if the
+     user exits, pseudo-fullscreen fallback where the API is missing (iPhone). */
+  var fsUserOff = false; /* user exited fullscreen this session: don't auto re-enter */
+  var fsWasOn = false;
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsApi() { var st = document.getElementById("stage"); return st ? (st.requestFullscreen || st.webkitRequestFullscreen || null) : null; }
+  function isFs() { return !!fsElement() || document.body.classList.contains("fs-active"); }
+  function syncFsButtons() { var on = isFs(); [["fullMobileBtn", "⛶ ملء الشاشة — العب بالعرض", "✕ إغلاق ملء الشاشة"], ["arenaFsBtn", "⛶ ملء الشاشة", "✕ إغلاق ملء الشاشة"], ["pauseFsBtn", "⛶ ملء الشاشة", "✕ إغلاق ملء الشاشة"], ["topbarFsBtn", "⛶", "✕"], ["rotateGoBtn", "بالعرض ⛶", "بالعرض ⛶"]].forEach(function (t) { var b = document.getElementById(t[0]); if (b) { b.textContent = on ? t[2] : t[1]; b.setAttribute("aria-pressed", on ? "true" : "false"); } }); }
+  function enterFsCore(auto) {
    var stage = document.getElementById("stage");
    document.body.classList.add("fs-active");
-   var done = false;
-   try { if (stage && stage.requestFullscreen) { var pr = stage.requestFullscreen({ navigationUI: "hide" }); if (pr && pr.then) { done = true; pr.then(function () { lockLandscape(); refitSoon(); }).catch(function () { try { var p2 = stage.requestFullscreen(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e2) {} lockLandscape(); refitSoon(); }); } } } catch (e) {}
+   var req = fsApi(), done = false;
+   if (stage && req) {
+    try {
+     var pr = stage.requestFullscreen ? stage.requestFullscreen({ navigationUI: "hide" }) : req.call(stage);
+     if (pr && pr.then) { done = true; pr.then(function () { lockLandscape(); refitSoon(); }).catch(function () { try { var p2 = stage.requestFullscreen(); if (p2 && p2.then) p2.then(function () { lockLandscape(); refitSoon(); }).catch(function () { if (auto && !fsElement()) { document.body.classList.remove("fs-active"); syncFsButtons(); } lockLandscape(); refitSoon(); }); } catch (e2) { if (auto && !fsElement()) { document.body.classList.remove("fs-active"); syncFsButtons(); } } }); }
+     else done = true;
+    } catch (e) {}
+   }
    if (!done) { lockLandscape(); refitSoon(); }
    syncFsButtons();
+  }
+  function enterFullMobile() {
+   if (isFs()) { fsUserOff = true; exitFullMobile(); return; }
+   fsUserOff = false;
+   enterFsCore();
   }
   function exitFullMobile() {
    document.body.classList.remove("fs-active");
    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
-   if (document.fullscreenElement) { var pr = document.exitFullscreen(); if (pr && pr.catch) pr.catch(function () {}); }
+   if (fsElement()) { try { var pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if (pr && pr.catch) pr.catch(function () {}); } catch (e2) {} }
    refitSoon(); syncFsButtons();
+  }
+  /* Called at the top of startRun (inside the Play tap gesture on touch):
+     engage immersive fullscreen + landscape lock so status/nav/browser bars
+     hide like native games. Never blocks or breaks starting the run. */
+  function autoFsOnPlay() {
+   try {
+    if ((!DEVICE.isMobile && !DEVICE.isTablet) || DEVICE.standalone || fsUserOff || isFs() || document.hidden) return;
+    if (!fsApi()) {
+     /* iPhone Safari has no element fullscreen: honest one-time hint. */
+     var seen = false;
+     try { seen = localStorage.getItem("firezone-ios-fs-hint") === "1"; if (!seen) localStorage.setItem("firezone-ios-fs-hint", "1"); } catch (e) {}
+     if (!seen) setTimeout(function () { menuToast("⛶ على الآيفون: دوس مشاركة ← «إضافة إلى الشاشة الرئيسية» عشان تلعب ملء الشاشة زي التطبيقات"); }, 900);
+     return;
+    }
+    enterFsCore(true);
+   } catch (e) {}
   }
   function lockLandscape() { try { if (screen.orientation && screen.orientation.lock) { var want = state.orientLock === "any" ? null : "landscape"; if (want) { var lp = screen.orientation.lock(want); if (lp && lp.catch) lp.catch(function () {}); } } } catch (e3) {} }
   function refitSoon() { fitCanvas(); setTimeout(fitCanvas, 120); setTimeout(fitCanvas, 400); setTimeout(function () { fitCanvas(); if (!state.playing) draw(); }, 800); }
-  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement) document.body.classList.remove("fs-active"); syncFsButtons(); refitSoon(); resetTouchControls(); });
-  document.addEventListener("webkitfullscreenchange", function () { syncFsButtons(); refitSoon(); });
+  function onFsChange() {
+   if (fsElement()) { fsWasOn = true; }
+   else {
+    if (fsWasOn) fsUserOff = true; /* exited via system gesture/button: respect it this session */
+    fsWasOn = false;
+    document.body.classList.remove("fs-active");
+   }
+   syncFsButtons(); refitSoon(); resetTouchControls();
+  }
+  document.addEventListener("fullscreenchange", onFsChange);
+  document.addEventListener("webkitfullscreenchange", onFsChange);
   window.addEventListener("orientationchange", function () { document.body.classList.toggle("is-phone", DEVICE.isMobile || (DEVICE.touch && Math.min(window.innerWidth, window.innerHeight) < 600 && Math.max(window.innerWidth, window.innerHeight) < 1000)); resetTouchControls(); setTimeout(function () { fitCanvas(); if (!state.playing) draw(); }, 250); });
+  /* Rotate gate must live inside #stage or it cannot render in fullscreen. */
+  (function () { var rg = document.getElementById("rotateGate"), st = document.getElementById("stage"); if (rg && st && rg.parentNode !== st) st.appendChild(rg); })();
   var fmb = document.getElementById("fullMobileBtn"); if (fmb) fmb.addEventListener("click", enterFullMobile);
+  var tfb = document.getElementById("topbarFsBtn"); if (tfb) tfb.addEventListener("click", enterFullMobile);
   var afb = document.getElementById("arenaFsBtn"); if (afb) afb.addEventListener("click", function (e) { e.stopPropagation(); enterFullMobile(); });
-  var rgb = document.getElementById("rotateGoBtn"); if (rgb) rgb.addEventListener("click", enterFullMobile);
-  var rgb2 = document.getElementById("rotateGateBtn"); if (rgb2) rgb2.addEventListener("click", enterFullMobile);
+  function gateFs() { if (isFs()) { lockLandscape(); refitSoon(); } else enterFullMobile(); }
+  var rgb = document.getElementById("rotateGoBtn"); if (rgb) rgb.addEventListener("click", gateFs);
+  var rgb2 = document.getElementById("rotateGateBtn"); if (rgb2) rgb2.addEventListener("click", gateFs);
   var rga = document.getElementById("rotateGateAny"); if (rga) rga.addEventListener("click", function () { state.orientLock = "any"; document.body.classList.add("orient-any"); var ob2 = document.getElementById("pauseOrientBtn"); if (ob2) { ob2.classList.remove("on"); ob2.textContent = " اتجاه اللعب: أي اتجاه"; } }); var rdb = document.getElementById("rotateDismiss"); if (rdb) rdb.addEventListener("click", function () { var rh = document.getElementById("rotateHint"); if (rh) rh.classList.remove("show-portrait"); });
   /* Layout customization: drag controls, size, opacity, presets */
   var draggables = ["joyMove", "joyAim", "clusterMain", "dpadArena"];
