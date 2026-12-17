@@ -1,7 +1,8 @@
 # Fire Zone — Design System (DESIGN.md)
 
 > Source of truth for any new page, menu, card, or UI in Fire Zone (فاير زون).
-> Extracted from the live build (`index.html`, 2026-12-17) and the SEO pages
+> Extracted from the live build (`index.html`, 2026-12-17; UI redesign
+> direction A «بطل في النص» shipped 2026-12-17) and the SEO pages
 > (`about.html` et al.). Values below are copied from the code — when this file
 > and the code disagree, fix this file. Follow it instead of inventing a style.
 
@@ -10,6 +11,11 @@
 Dark arena, fire-orange brand, gold reserved for stars/rewards, heavy Arabic-first
 type, chunky rounded cards with soft glows, strong-but-short motion. Mobile
 landscape (≈800×360) is the base size; everything scales fluidly from there.
+The home screen is direction A «بطل في النص»: the hero character (equipped skin
++ gun skin) large center stage on a fiery platform, glowing logo above, giant
+«العب الآن» below, systems as two side rails, modes as a bottom strip — the
+pattern of world-class mobile games, in our identity. The same chunky style
+propagates to every menu so the game reads as one professional product.
 
 ## 2. Color
 
@@ -179,6 +185,50 @@ profile chip (skin avatar canvas `clamp(38px,9vmin,52px)`, radius 13px, gold
 rank `--fs-xs` muted), currency chips, settings. Name truncates, never wraps
 the bar taller (EN name capped `max-width:28vw`).
 
+### Home (direction A «بطل في النص»)
+- Full-viewport, **no scroll at 800×360 landscape** (verified scrollH == clientH).
+  Grid: rail `clamp(72px,13.5vmin,104px)` · center · rail, max-width 1180px.
+- Center column: pill top bar (profile chip with round avatar, coins/stars,
+  language, fullscreen, settings) → gradient fire logo «فاير زون» + letterspaced
+  `FIRE ZONE` (hidden in EN, where the title itself is English) → hero zone
+  (flex-1) → giant Play → modes strip.
+- Hero zone: `#homeStage` canvas behind everything — sunburst rays, halo,
+  fiery platform ellipse, ~26 embers, and `drawPlayer` (the skin-preview
+  renderer) wearing the equipped skin + gun skin, idle bob + aim sway,
+  `noHat` (the hat emoji already lives in titles; drawn huge it covers the
+  logo). Tapping the hero opens Skins (lock toast if still locked).
+  Best-score / next-goal pills sit at the hero zone's top corners; pre-run
+  chips at its bottom corners: hero+arena summary opening a popover panel
+  (change hero + map picker, unchanged IDs) and a gun chip showing the
+  equipped gun skin, opening the Skins weapon tab.
+- Play `#startBtn`: `min(460px,100%)`, min-height `clamp(54px,14.5vmin,84px)`,
+  orange gradient, 3px light border, hard bottom edge + glow, grid
+  `▶ | title / mode chip` (اللانهائي ∞; new players get «العب المستوى الأول»).
+- Modes strip (4 chunky buttons): المستويات / ثنائي / غرف أونلاين (direct to
+  rooms lobby, same level-5 lock) / أوضاع تانية opening a sheet with the
+  extra-modes grid + draft note + about/privacy links.
+- Side rails: 7 systems each, icon + colored label (per-system accent),
+  flex-1 so each is ≥42px tall at 360px height; subtitles stay in DOM
+  (lock text / i18n) but hidden; locked = dimmed + 🔒 corner; red dot only
+  for claimable value (daily/missions), top-inline-end corner.
+- Event/challenge banners render in-flow under the logo and shrink the hero
+  zone; the daily-claim toast sits under the top bar, never over Play/strip.
+- Portrait (after the rotate gate escape): rails narrow to 62px, modes strip
+  2×2, profile text + fullscreen button hidden (both reachable elsewhere),
+  no horizontal overflow. Desktop scales up via vmin clamps.
+
+### Chunky system (all menus)
+Cards/buttons share: `linear-gradient(180deg,rgba(255,255,255,.075),…rgba(0,0,0,.28))`,
+2px `rgba(255,255,255,.16)` border, radius 18px, hard bottom edge
+`0 4px 0 rgba(0,0,0,.45)` + soft shadow; hover border = menu accent;
+active `translateY(2px)`. Primary `.btn` gets the Play gradient + light border.
+Menu overlays add a faint sunburst (`repeating-conic-gradient`, .045 alpha)
+over the per-menu glow. Sub-screens: back button is a sticky pill at
+top-inline-start (order -1 in a flex column panel), title pill centered —
+the header pattern on every screen. Pause/draft panels and result stat
+cards use the same chunky treatment; results scroll instead of clipping
+at small landscape heights.
+
 ### Overlays / panels / modals
 Full-screen overlay: `background:rgba(14,15,18,.84)`, text `#f6f1e7`, centered
 column, gap 12px, padding 20px. Sub-panels animate `panelIn .42s
@@ -198,10 +248,14 @@ radius 999px), XP bar 7px below it, boss bar `min(460px,72vw)`. Corner pills
 on touch devices; desktop stays clean. Duo: P1 left half, P2 right half (blue),
 arena stays full-size.
 
-### Skin preview (reference pattern)
+### Skin preview (direction-a2)
 Character large center wearing the skin + holding the weapon on a fiery
-platform, name `--fs-xl`+, rarity pill, scrollable card row below,
-الشخصية/السلاح tabs, locked skins previewable with unlock condition shown.
+platform (sunburst backdrop, `noHat` on stage), name `--fs-xl`+, rarity pill,
+scrollable card row below (chunky 86–122px cards, rarity border, highlighted
+card lifts with rarity glow), الشخصية/السلاح pill tabs (selected = cream
+fill, dark text), giant gradient equip button (grey ✓ مُختار when equipped),
+wallet pills top corner, back pill top-inline-start. Locked skins
+previewable with unlock condition shown. Honest count: 17 skins.
 
 ## 6. Motion
 
@@ -210,6 +264,10 @@ platform, name `--fs-xl`+, rarity pill, scrollable card row below,
   `riseIn .5s cubic-bezier(.2,1.3,.35,1)`, `skinIn .45s ease` (stagger .08/.14s),
   `skinPop .38s cubic-bezier(.2,1.6,.4,1)` — overshoot easing is the house feel.
 - Loops: `playPulse 1.6s`, `skinFlame 2.2s linear`, `lowhpPulse`, `rotatePhone 1.7s alternate`.
+- Home hero: canvas bob/aim sway/ember rise/slow ray rotation, rAF only while
+  home is visible (stops in-game and on other menus), DPR capped 1.5, no
+  shadowBlur. Reduced motion (media query or in-game setting ≥50) = one
+  static frame, redrawn on show/resize.
 - Feedback: `shake .3s`, `hurtFlash .3s`, `countPop .55s` on currency counters.
 - **Reduced motion is mandatory**: under `prefers-reduced-motion: reduce`,
   kill pulses/shake/celebration/menu entrances (already wired for Play, arena,
