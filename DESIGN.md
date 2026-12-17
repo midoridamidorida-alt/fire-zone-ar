@@ -296,7 +296,7 @@ previewable with unlock condition shown. Honest count: 17 skins.
 - Arabic-first, Egyptian-friendly, short labels («العب», «العب مع صحابك»),
   one-line subtitles that say what you get. EN mirrors meaning, not word order.
 - Honest numbers everywhere: **9 base weapons + 5 evolutions, 17 skins,
-  50 levels / 150 stars, rooms 2–4 players**. No fabricated ratings, reviews,
+  100 levels / 300 stars, rooms 2–4 players**. No fabricated ratings, reviews,
   player counts, or countdowns.
 - Emoji as icon accents in labels is house style (🔥 ⚡ 👥); bots are labeled
   «🤖 بوت» — never pass bots off as people.
@@ -416,3 +416,41 @@ previewable with unlock condition shown. Honest count: 17 skins.
   picks present sequentially. FTUE's scripted first pick stays immediate.
   No draft in online rooms (unchanged). Reroll/skip-for-coins/ban/synergy/
   epic-pity unchanged; cards clearer (bigger icon, rarity-coloured border).
+
+## 13. 100 levels + full-screen menus (2026-12-17)
+
+### Levels 50 → 100 (10 chapters × 10)
+- Chapters 1–5 unchanged. New: 6 «أطلال الفراعنة» (ruins), 7 «مدينة النيون»
+  (neon), 8 «محطة الفضاء» (station), 9 «سطح القمر» (moon), 10 «عرش النار»
+  (throne — new arena map). Dark Emperor at L50 is now the midpoint
+  milestone; final boss L100 «إمبراطور الظلام الأبدي» (Eternal Dark Emperor).
+  Chapter bosses at every 5: tomb/pharaoh, neon beast/lord, station
+  guardian/fleet commander, moon beast/king, throne guardian/emperor.
+- Illustrated chapter maps + arena env themes for all 10 chapters (pyramids/
+  obelisks, neon skyline, station ring + Earth, moon craters + flag, throne
+  silhouette + braziers); ambient particles incl. new `stars` for space/moon.
+- Worlds journey is horizontally scrollable (10 islands, auto-scrolls to the
+  current chapter). Chapter chest 24★ extends: ch6 +950, ch7 +1100,
+  ch8 +1300, ch9 +1500, ch10 +2000 (same claim-once + sync union rules).
+- Difficulty: enemy HP factor continues from the L50 value (×5.175) with a
+  gentle +1.6%/level slope to L100 — no wall at 51; boss HP multiplier
+  4.4 (L55) → 7.5 (L100); kill totals plateau ~112–124. Player power keeps
+  growing: max HP 180 at L60 done, 200 at L90; bomb cap 5 at L70.
+- Ranks extend without demotion: 210★ «ملك النجوم», 280★ «إمبراطور النار»
+  (140★ «أسطوري» unchanged). New achievements: level75, level100, stars300.
+  Emperor skin stays at 150★ (already earned by veterans).
+- Honest counts updated everywhere: game meta/JSON-LD, home strip, SEO pages
+  (about/faq/how-to-play/levels/weapons-skins), sitemap lastmod.
+
+### Full-screen menus
+- Owner rule: menus fill the screen like pro games — never a small centered
+  panel. `.sub-panel` is full width (cap 1680px ultrawide) and full height;
+  panel-in-panel boxes (`.fx-panel`, `.auth-box`, `.room-box`, `.daily-box`)
+  are de-boxed; lists/grids auto-fill (`repeat(auto-fill,minmax(...))`):
+  missions/achievements/leaderboard 2-col at 800×360, heroes/season/tree
+  4-col, settings 2-col, records/how/duo stretch to fill height; sticky back
+  pill + title, footer-pinned CTAs, logical properties for RTL/LTR.
+- Journey scenes taller (worlds ~58dvh, chapter map ~56dvh); draft choice
+  dominates (panel ~1020px, cards flex full height); pause/journey cards
+  widened but stay modals over gameplay; modes sheet near-full-screen;
+  home inner cap raised to 1500px. Portrait collapses grids to 1–2 columns.
