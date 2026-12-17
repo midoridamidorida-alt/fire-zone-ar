@@ -2278,7 +2278,7 @@
   <div class="overlay menu-overlay theme-levels" id="levelsOverlay" hidden>
    <div class="sub-panel">
    <h2>🗺️ رحلة فاير زون</h2>
-   <p class="sub-desc">كل فصل عالم مرسوم لوحده بساحته وأجوائه. امشِ في الرحلة من صحراء البداية لقلب الجحيم، واجمع 24 نجمة في كل فصل عشان تفتح صندوقه. <b style="color:#ffd23e" id="levelsStarsLine"></b></p>
+   <p class="sub-desc">كل فصل عالم مرسوم لوحده بساحته وأجوائه. امشِ في الرحلة من صحراء البداية لعرش النار، واجمع 24 نجمة في كل فصل عشان تفتح صندوقه. <b style="color:#ffd23e" id="levelsStarsLine"></b></p>
    <div class="map-picker" id="mapPicker" hidden>
     <h3>الساحة</h3>
     <div class="map-list" id="mapList" role="group" aria-label="اختيار الساحة"></div>
@@ -4815,7 +4815,8 @@
    if (FXR.forceElite && type !== "boss") { elite = true; eliteMod = "armored"; FXR.forceElite = false; }
    else if (!golden && type !== "boss" && state.wave >= 3 && Math.random() < ((state.runType === "level" && state.level >= 51) ? 0.06 : (state.runType === "level" && state.level >= 26) ? 0.05 : 0.03)) { elite = true; eliteMod = ["fast", "armored", "explosive", "regen"][Math.floor(Math.random() * 4)]; }
    var _dda = ddaMul();
-   var hpMul = diff.hpMul * (1 + (state.wave - 1) * 0.08) * _dda.hp;
+   var _waveCap = (state.runType === "level" && state.level > 50) ? 50 : state.wave;
+   var hpMul = diff.hpMul * (1 + (_waveCap - 1) * 0.08) * _dda.hp;
    if (FXR.bloodMoon) hpMul *= 1.25;
    var _lowGSpd = (typeof mapCurrent !== "undefined" && mapCurrent === "moon") ? 0.9 : 1;
    if (state.runType === "level" && state.level > 50) hpMul *= 5.175 * (1 + (state.level - 50) * 0.016); /* 51-100: continue from the L50 factor, gentle slope — no wall at 51 */
@@ -4831,7 +4832,7 @@
    hp = Math.max(1, Math.round(hp * assistSettings().hp));
    var _en = poolGet("enemies");
    _en.id = (spawnEnemy._id = (spawnEnemy._id || 0) + 1); _en.type = type; _en.golden = golden; _en.x = x; _en.y = y; _en.tx = x; _en.ty = y; _en.r = cfg.r; _en.hp = hp; _en.maxHp = hp;
-   _en.speed = cfg.speed * diff.speedMul * rand(0.9, 1.1) * (1 + (state.wave - 1) * 0.03) * (golden ? 1.35 : 1) * (state.event === "rage" ? 1.25 : 1) * _lowGSpd * (FXR.bloodMoon ? 1.25 : 1) * ((FXR.mutator && FXR.mutator.id === "fast") ? 1.25 : 1) * ((state.runType === "tower" && FXR.towerTwist && FXR.towerTwist.id === "fast") ? 1.3 : 1);
+   _en.speed = cfg.speed * diff.speedMul * rand(0.9, 1.1) * (1 + (((state.runType === "level" && state.level > 50) ? 50 + (state.level - 50) * 0.15 : state.wave) - 1) * 0.03) * (golden ? 1.35 : 1) * (state.event === "rage" ? 1.25 : 1) * _lowGSpd * (FXR.bloodMoon ? 1.25 : 1) * ((FXR.mutator && FXR.mutator.id === "fast") ? 1.25 : 1) * ((state.runType === "tower" && FXR.towerTwist && FXR.towerTwist.id === "fast") ? 1.3 : 1);
    _en.dmg = cfg.dmg * diff.dmgMul * _dda.dmg; _en.score = golden ? cfg.score * 5 : cfg.score; _en.color = golden ? "#ffd23e" : cfg.color; _en.dark = golden ? "#b8860b" : cfg.dark;
    _en.atkTimer = 0; _en.shootTimer = type === "boss" ? 2.4 : (type === "shooter" || type === "marksman" || type === "sniperE") ? rand(1.9, 2.8) : rand(1.2, 2.4); _en.spawnT = 0; _en.shotsFired = 0; _en.token = false;
    _en.windup = 0; _en.chargeT = 0; _en.chargeWind = 0; _en.chargeCd = rand(3.2, 4.6); _en.chargeAng = 0; _en.summonWarn = 0; _en.summonT = 6; _en.hazT = 9; _en.dashWind = 0; _en.beepT = 0; _en.flash = 0; _en.wob = rand(0, Math.PI * 2);
@@ -8646,7 +8647,7 @@
     if(pr.fx){ var FX_NULLABLE={clan:1,ghost:1,challengeTarget:1,seenUnlocks:1};
      for(var fk in pr.fx){ if(pr.fx[fk]!==undefined && (pr.fx[fk]!==null || FX_NULLABLE[fk])) FXS[fk]=syncClone(pr.fx[fk]); } }
     ["unlockedLevel","levelStars","levelBest","bestScore","bestWave","bestKills","bestComboAll","coins","skin","gunSkin","unlockedSkins","unlockedGuns","missionProgress","missionClaimed","duoWins","controlMode","aimAssist","quality","achievements","dailyLastClaim","dailyStreak","chapterChest","chapterSeen"].forEach(function(k){ if(pr[k]!==undefined && pr[k]!==null) state[k]=syncClone(pr[k]); });
-    state.unlockedLevel=Math.max(1,Math.min(LEVELS.length,state.unlockedLevel||1));
+    state.unlockedLevel=Math.max(1,Math.min(LEVELS.length,Math.max(state.unlockedLevel||1,completedMaxLevel()+1))); /* migration: pre-100 saves capped unlockedLevel at 50 */
     state.coins=Math.max(0,Math.round(state.coins||0));
     if(!state.chapterChest || typeof state.chapterChest!=="object") state.chapterChest={};
     if(!state.chapterSeen || typeof state.chapterSeen!=="object") state.chapterSeen={};
