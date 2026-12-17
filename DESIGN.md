@@ -336,3 +336,54 @@ previewable with unlock condition shown. Honest count: 17 skins.
   and SEO pages; muted text likewise (`#a79f92` vs `#cfc8ba` vs `#b9b1a2`).
 - Radius is mostly 14/16/999 but 10/12/13/15/18px appear ad hoc; prefer `--rad`.
 - Legacy light-theme `:root` tokens remain under the dark override.
+
+## 12. Chapters/worlds, environment, touch arc, calmer draft (2026-12-17)
+
+### Chapters
+- 50 levels = **5 chapters × 10**: 1 «صحراء البداية» (desert), 2 «غابة الظلال»
+  (forest), 3 «مدينة الليل» (city), 4 «قمم الثلج» (snow), 5 «قلب الجحيم»
+  (hell — chapter-only theme, excluded from the 9-map picker; Dark Emperor L50).
+- Chapter select = world cards (theme gradient, icon, ★ x/30, boss preview
+  name, 🔒 + unlock condition). Inside a chapter: winding snake path (SVG
+  dashed line), numbered circular nodes, stars under the number, current node
+  pulsing gold, boss nodes (5 & 10) bigger with 💀 (👑 on L50), locked dimmed.
+- **Access is derived from existing progress** (`unlockedLevel`/`levelStars`):
+  next chapter opens when the previous chapter's level 10 is completed;
+  grandfathered progress counts identically — nothing earned is ever re-locked
+  and the save format is unchanged.
+- Level start sets the arena theme to the chapter theme; endless/duo/rooms
+  keep the saved map-picker choice (restored on non-level start).
+
+### Environment (direction A «عمق وإضاءة»)
+- ONE pre-rendered static floor layer per map/size/quality (`drawFloorDecals`):
+  textured alternating tiles, per-theme motifs (dunes, leaf pools, road lines,
+  snow drifts, lava cracks), engraved centre emblem, scorch/cracks/runes,
+  warm corner light pools, baked vignette. Per frame = one `drawImage`.
+- Soft ellipse shadows under player/enemies/boss/pickups/cover/obstacles;
+  obstacles get a darker side face (height); warm light pool around the hero
+  (and boss) via the cached radial sprite; ambient particles per theme
+  (embers desert/hell, leaves jungle, neon dust city, falling snow).
+- No per-frame gradients/`shadowBlur` in the hot loop; quality setting and
+  auto-quality tier shrink the static layer detail and particle counts;
+  reduced-motion scales ambient motion.
+
+### Touch controls (arc layout)
+- Big fire button bottom-right (press = glow), arc around it: weapon switch
+  (shows current weapon icon), bomb with ×count badge, lightning with circular
+  cooldown ring + seconds, dash; team/turret/slow-mo keep their slots.
+- Translucent chunky dark circles, orange rims, tiny Arabic labels (EN too).
+- Movement joystick floats to where the thumb lands (left half) — now the
+  default (one-time settings migration; explicit toggle-off is preserved).
+  Aim stick stays manual (dashed gold), left of the arc.
+- Customization preserved: control size/opacity settings, drag-to-place edit
+  layout (cluster moves as one), presets, left-handed. Duo P2 layout
+  functionally unchanged (restyle only). Desktop unchanged.
+
+### Calmer draft
+- XP curve raised **8+4/level → 16+10/level** (~50% fewer picks by wave 10,
+  ~38% fewer by wave 20 in a typical endless run).
+- Picks **queue to a calm moment** — between waves (endless/duo), level
+  midpoint lull or pre-boss lull (levels) — never mid-wave; multiple queued
+  picks present sequentially. FTUE's scripted first pick stays immediate.
+  No draft in online rooms (unchanged). Reroll/skip-for-coins/ban/synergy/
+  epic-pity unchanged; cards clearer (bigger icon, rarity-coloured border).
