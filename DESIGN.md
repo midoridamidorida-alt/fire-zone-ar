@@ -349,8 +349,37 @@ previewable with unlock condition shown. Honest count: 17 skins.
   pulsing gold, boss nodes (5 & 10) bigger with 💀 (👑 on L50), locked dimmed.
 - **Access is derived from existing progress** (`unlockedLevel`/`levelStars`):
   next chapter opens when the previous chapter's level 10 is completed;
-  grandfathered progress counts identically — nothing earned is ever re-locked
-  and the save format is unchanged.
+  grandfathered progress counts identically — nothing earned is ever re-locked.
+
+### «رحلة فاير زون» journey upgrade — phases 1+2 (2026-12-17, owner-approved)
+- **Worlds = one connected journey**: night-sky scene with planet arc and a
+  dotted route through 5 themed islands (★ x/30 or 🔒 + unlock condition,
+  🎁 dot when a chest is ready), hero in equipped skin/weapon standing on the
+  current island, giant «كمّل الرحلة ▶» continue button to the current level.
+- **Illustrated chapter maps**: original pre-rendered canvas scenery per
+  theme (desert dunes/ruins/oasis, forest pines/river/fireflies, neon
+  rooftops skyline, snow peaks/aurora, hell volcano) where the path is part
+  of the scenery (lava river in hell, sandy track, dirt trail, neon rooftop
+  route, icy track) + DOM nodes. Boss gate arch over node 10 (👑 on L50),
+  💀 boss node 5, hero on the current node with pulsing «إنت هنا ▶ العب»
+  badge (tap node or badge plays). Ambient particles per theme
+  (sand/leaves/neon/snow/embers), hidden under reduced-motion
+  (`prefers-reduced-motion` and the in-game a11y toggle). Static layer is
+  painted once per render — zero per-frame cost.
+- **Chapter chest**: 24★ in a chapter opens a one-time chest of reward
+  points (coins — the game has no gems currency): ch1 +300, ch2 +400,
+  ch3 +500, ch4 +650, ch5 +800. Clear locked/ready/claimed bar under the
+  map; claim is persisted in the additive save field `chapterChest`
+  (union-merged in cloud sync; a claim made on both devices is un-paid once
+  in `mergeProgress`, never double-paid, never lost).
+- **Chapter intro card** on first entry to a chapter (scene, tagline, boss,
+  chest) and on unlock; veterans grandfathered into a played chapter are
+  marked seen silently (`chapterSeen`, additive + union-merged) and never
+  interrupted. **Chapter-complete celebration** on first clearing a
+  chapter's level 10 replaces the result card: stars, chest presentation
+  (claimable there), «اتفتح فصل جديد» card with direct entry; L50 shows the
+  Dark Emperor variant. Phase 3 (treasure/challenge nodes) NOT built —
+  awaits owner balance decision.
 - Level start sets the arena theme to the chapter theme; endless/duo/rooms
   keep the saved map-picker choice (restored on non-level start).
 
