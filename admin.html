@@ -85,13 +85,34 @@
  .sess li:last-child { border-bottom: none; }
  .sess .t { color: var(--muted); font-size: .82rem; }
  .tag { display: inline-block; background: rgba(226,72,29,.15); border: 1px solid rgba(226,72,29,.4); color: #ffb199; border-radius: 999px; padding: 1px 10px; font-size: .8rem; font-weight: 800; }
+ #login { max-width: 380px; margin: 8vh auto; padding: 0 14px; }
+ #login .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+ #login h1 { font-size: 1.3rem; margin: 0 0 6px; }
+ #login label { display: block; color: var(--muted); font-size: .85rem; margin: 10px 0 4px; }
+ #login input { width: 100%; min-height: 2.6rem; background: #171a1f; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 1rem; }
+ #login button { width: 100%; margin-top: 12px; min-height: 2.7rem; }
+ #login .err { margin: 10px 0 0; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="login">
+ <div class="panel">
+  <h1>🎯 لوحة تحكم <span style="color:var(--accent)">فاير زون</span></h1>
+  <p class="sub">الدخول بحساب المالك بس.</p>
+  <label for="li-email">الإيميل</label>
+  <input id="li-email" type="email" autocomplete="username" value="abdelrahmanngoda@gmail.com" />
+  <label for="li-pass">كلمة السر</label>
+  <input id="li-pass" type="password" autocomplete="current-password" />
+  <div id="li-err" class="err" hidden></div>
+  <button id="li-btn" type="button" class="primary">دخول</button>
+  <button id="li-google" type="button">الدخول بجوجل</button>
+ </div>
+</div>
+
+<div class="wrap" id="dash" hidden>
  <header>
   <h1>🎯 لوحة تحكم <span>فاير زون</span></h1>
-  <span class="meta" id="lastUpdate"></span>
+  <span><span class="meta" id="lastUpdate"></span> <button id="logoutBtn" type="button">خروج</button></span>
  </header>
  <p class="sub"><span class="live-dot"></span>نشاط اللاعبين لحظة بلحظة — بتتحدث تلقائياً كل 30 ثانية</p>
  <p class="note">💡 البيانات الجديدة (الجهاز، المتصفح، الجلسات، مصدر الدخول...) بتتجمع من أول زيارة بعد تحديث <b>6 ديسمبر 2026</b> — اللاعبين القدامى هيظهر عندهم <b>—</b> في الحقول دي لحد ما يدخلوا تاني. مفيش جمع لـ IP أو موقع جغرافي — اللعبة ملف واحد من غير طلبات خارجية.</p>
@@ -159,8 +180,28 @@
 (function () {
  var SUPABASE_URL = "https://wihuiaqjyerfwzrlgrca.supabase.co";
  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndpaHVpYXFqeWVyZnd6cmxncmNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MTQ2MDIsImV4cCI6MjExMjA5MDYwMn0.ergdexOUYzxGGKedQVXDIZf9zYEsxeRWwbh8qIBP7Es";
+ var OWNER_EMAIL = "abdelrahmanngoda@gmail.com";
+ var AUTH_URL = SUPABASE_URL + "/auth/v1";
+ var adminToken = "";
+ try { adminToken = sessionStorage.getItem("firezone_admin_token") || ""; } catch (e) { adminToken = ""; }
+ (function () { /* رجوع جوجل: التوكن في الهاش */
+  if (location.hash.indexOf("access_token=") >= 0) {
+   var p = new URLSearchParams(location.hash.slice(1));
+   var t = p.get("access_token");
+   if (t) { adminToken = t; try { sessionStorage.setItem("firezone_admin_token", t); } catch (e) {} }
+   history.replaceState(null, "", location.pathname);
+  }
+ })();
  var sb = null;
- try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); } catch (e) { sb = null; }
+ function makeClient() {
+  try {
+   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
+    accessToken: function () { return Promise.resolve(adminToken || null); },
+    auth: { persistSession: false }
+   });
+  } catch (e) { sb = null; }
+ }
+ makeClient();
 
  var EV_AR = { visit: "دخول", signup: "تسجيل حساب", login: "دخول بحساب", level_complete: "إنهاء مستوى", game_over: "نهاية جولة", heartbeat: "بيلعب", play_click: "بدأ لعب", ftue_start: "بداية التعليم", ftue_complete: "خلّص التعليم", level_start: "بداية مستوى", level_fail: "وقع في مستوى", draft_pick: "اختار ترقية", share_click: "مشاركة", league_view: "شاف الدوري", clan_join: "انضم لعشيرة", skin_equip: "لبس سكن", session_end: "نهاية جلسة", score_flagged: "نتيجة متعلّمة", daily_seed: "تحدي يومي", clan_dmg: "ضرر عشيرة", clan_donate: "تبرع عشيرة", ref_complete: "دعوة اكتملت", chat_report: "بلاغ شات", world_boss: "زعيم عالمي" };
  var AUTH_AR = { guest: "ضيف", email: "إيميل", username: "يوزرنيم", google: "جوجل" };
@@ -599,10 +640,75 @@
   setText("lastUpdate", "آخر تحديث: " + now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
  }
 
+ /* ---------- الدخول أولًا: اللوحة مخفية لحد ما المالك يدخل ---------- */
+ var refreshTimer = null;
+ function loginErr(msg) {
+  var b = document.getElementById("li-err");
+  if (!b) return;
+  if (msg) { b.hidden = false; b.textContent = msg; } else { b.hidden = true; b.textContent = ""; }
+ }
+ function clearToken() {
+  adminToken = "";
+  try { sessionStorage.removeItem("firezone_admin_token"); } catch (e) {}
+  makeClient();
+ }
+ function showDash() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dash").hidden = false;
+  loadAll();
+  if (refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(loadAll, 30000);
+ }
+ function showLogin() {
+  document.getElementById("dash").hidden = true;
+  document.getElementById("login").style.display = "";
+  if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+ }
+ function verifyOwner(token) {
+  return fetch(AUTH_URL + "/user", { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + token } })
+   .then(function (r) { return r.ok ? r.json() : null; })
+   .then(function (u) { return !!(u && u.email === OWNER_EMAIL); })
+   .catch(function () { return false; });
+ }
+ function signIn() {
+  var email = document.getElementById("li-email").value.trim();
+  var pass = document.getElementById("li-pass").value;
+  loginErr("");
+  fetch(AUTH_URL + "/token?grant_type=password", {
+   method: "POST",
+   headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+   body: JSON.stringify({ email: email, password: pass })
+  }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+   .then(function (res) {
+    if (!res.ok || !res.d.access_token) { loginErr("الدخول ما نفعش، راجع الإيميل وكلمة السر."); return; }
+    if (!res.d.user || res.d.user.email !== OWNER_EMAIL) { loginErr("الحساب ده مش حساب المالك."); return; }
+    adminToken = res.d.access_token;
+    try { sessionStorage.setItem("firezone_admin_token", adminToken); } catch (e) {}
+    makeClient();
+    showDash();
+   })
+   .catch(function () { loginErr("مش قادر أوصل دلوقتي، جرّب تاني."); });
+ }
+ function signInGoogle() {
+  location.href = AUTH_URL + "/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+ }
+ function signOut() { clearToken(); showLogin(); }
+
  document.getElementById("refreshBtn").addEventListener("click", loadAll);
  document.getElementById("detailBackBtn").addEventListener("click", closeDetail);
- loadAll();
- setInterval(loadAll, 30000);
+ document.getElementById("li-btn").addEventListener("click", signIn);
+ document.getElementById("li-google").addEventListener("click", signInGoogle);
+ document.getElementById("logoutBtn").addEventListener("click", signOut);
+ document.getElementById("li-pass").addEventListener("keydown", function (e) { if (e.key === "Enter") signIn(); });
+
+ if (adminToken) {
+  verifyOwner(adminToken).then(function (ok) {
+   if (ok) { makeClient(); showDash(); }
+   else { clearToken(); showLogin(); loginErr("الجلسة انتهت أو الحساب مش حساب المالك — ادخل تاني."); }
+  });
+ } else {
+  showLogin();
+ }
 })();
 </script>
 </body>
