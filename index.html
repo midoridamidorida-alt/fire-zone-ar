@@ -8479,7 +8479,7 @@
     var meta = eventMeta();
     for (var _ek in extra) { if (_ek !== "level" && _ek !== "wave" && _ek !== "score") meta[_ek] = extra[_ek]; }
     try { meta.dev = socDeviceId(); } catch (e2) {}
-    var row = { player_name: nm, user_id: (sbUser ? sbUser.id : null), event: ev,
+    var row = { player_name: nm, user_id: (ev === "session_end" ? null : (sbUser ? sbUser.id : null)), event: ev,
      level: (extra.level != null ? extra.level : null),
      wave: (extra.wave != null ? extra.wave : null),
      score: (extra.score != null ? extra.score : null),
@@ -8737,7 +8737,7 @@
   function lbRankName(){ var s=totalStars(); if(s>=280) return "إمبراطور النار"; if(s>=210) return "ملك النجوم"; if(s>=140) return "أسطوري"; if(s>=110) return "بلاتيني"; if(s>=70) return "ذهبي"; if(s>=30) return "فضي"; return "برونزي"; }
   function lbRefreshRank(){ var el=document.getElementById("lbRankTag"); if(el) el.textContent="· رتبة: "+lbRankName(); }
   /* Leaderboard */
-  function lbMyName(){ if(!sbUser) return ""; return (sbUser.user_metadata&&sbUser.user_metadata.username)||sbUser.email||""; }
+  function lbMyName(){ if(!sbUser) return ""; var m=sbUser.user_metadata||{}; var nm=m.display_name||m.username||""; if(!nm&&sbUser.email) nm=String(sbUser.email).split("@")[0]; return nm; }
   function lbRenderRows(rows){
    var box=document.getElementById("lbList"); if(!box) return;
    var me=lbMyName();
@@ -8755,7 +8755,7 @@
    loadSupabase(function(){
     if(!sb){ lbRenderRows([]); return; }
     try{
-     sb.from("player_profiles").select("username,best_score,best_wave").order("best_score",{ascending:false}).limit(10).then(function(r){
+     sb.from("public_profiles").select("username,best_score,best_wave").order("best_score",{ascending:false}).limit(10).then(function(r){
       if(r.error||!r.data){ lbRenderRows([]); return; }
       lbRenderRows(r.data);
      });
@@ -8915,7 +8915,7 @@
     });
   }
   function syncProfileBody(user, prog, updatedAt){
-   return {id:user.id, username:(user.user_metadata&&user.user_metadata.username)||user.email,
+   return {id:user.id, username:(user.user_metadata&&(user.user_metadata.username||user.user_metadata.display_name))||("player-"+String(user.id).slice(0,8)),
     display_name:(user.user_metadata&&user.user_metadata.display_name)||null,
     progress:prog, best_score:prog.bestScore||0, best_wave:prog.bestWave||0, updated_at:updatedAt};
   }
@@ -9559,8 +9559,9 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
    });
   });
   /* ===== SOCIAL (Stage D): weekly leagues, clan boss/donations/chat, friends,
-     referral, share everywhere. Built only on player_profiles + game_events +
-     Realtime broadcast/presence + local/FXS state (no new tables).
+     referral, share everywhere. Reads only safe public_profiles + aggregate
+     RPCs (league_standings/clan_standings/referral_count/lookup_player);
+     raw player_profiles/game_events are never read client-side.
      Honesty rule: filler league players are always labeled 🤖 bots in the UI. ===== */
   var SOC = { tab: "league", leagueCache: null, clanCache: null, clanChannel: null, clanChanKey: null, chatMsgs: [], lastChatSend: 0, friendsCache: {} };
   var SOC_TIERS = ["برونزي", "فضي", "ذهبي", "ماسي", "ماستر"];
@@ -9645,7 +9646,7 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
    var meKey = sbUser ? ("u:" + sbUser.id) : ("n:" + playerNameKey(socMyName()));
    var myEventScore = 0, rows = [], seen = {};
    (real || []).forEach(function (r) {
-    if (r.key === meKey) { myEventScore = Math.max(myEventScore, r.score); return; }
+    if (r.isMe || r.key === meKey) { myEventScore = Math.max(myEventScore, r.score); return; }
     if (seen[r.key]) return; seen[r.key] = 1;
     rows.push({ name: r.name, score: r.score, bot: false });
    });
@@ -9663,21 +9664,17 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
    return rows;
   }
   function socFetchLeague(cb) {
+   /* Aggregate RPC only: raw game_events are owner-read since the 2026-12-30
+      lock. Before the security SQL runs this returns null and the league
+      paints local score + labeled bots, exactly like offline. */
    var wk = weekNumber(), from = socWeekStart(wk).toISOString();
    socQuery(function (db) {
-    return db.from("game_events").select("player_name,user_id,score,event").in("event", ["game_over", "level_complete"]).gte("created_at", from).order("created_at", { ascending: false }).limit(3000);
+    return db.rpc("league_standings", { week_start: from });
    }, function (data) {
     if (!data) { cb(null); return; }
-    var map = {};
-    data.forEach(function (r) {
-     if (!r.score) return;
-     var key = r.user_id ? ("u:" + r.user_id) : (r.player_name ? ("n:" + playerNameKey(r.player_name)) : null);
-     if (!key) return;
-     if (!map[key]) map[key] = { key: key, name: r.player_name || "لاعب", score: 0 };
-     map[key].score += r.score;
-     if (r.player_name) map[key].name = r.player_name;
-    });
-    cb(Object.keys(map).map(function (k) { return map[k]; }));
+    cb(data.filter(function (r) { return r && r.score > 0; }).map(function (r) {
+     return { key: r.player_key || ("n:" + playerNameKey(r.name || "لاعب")), name: r.name || "لاعب", score: +r.score || 0, isMe: !!r.is_me };
+    }));
    });
   }
   function socRenderLeague() {
@@ -9740,15 +9737,16 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
    var key = socClanKey(); if (!key) { cb(null); return; }
    var wk = weekNumber();
    socQuery(function (db) {
-    return db.from("game_events").select("player_name,user_id,event,meta,created_at").in("event", ["clan_dmg", "clan_donate", "clan_join"]).filter("meta->>clan", "eq", key).order("created_at", { ascending: false }).limit(2000);
+    return db.rpc("clan_standings", { clan_key: key, week_start: socWeekStart(wk).toISOString() });
    }, function (data) {
-    if (data) { cb(socClanAggregate(data, wk)); return; }
-    socQuery(function (db) {
-     return db.from("game_events").select("player_name,user_id,event,meta,created_at").in("event", ["clan_dmg", "clan_donate", "clan_join"]).order("created_at", { ascending: false }).limit(2000);
-    }, function (d2) {
-     if (!d2) { cb(null); return; }
-     cb(socClanAggregate(d2.filter(function (r) { return r.meta && r.meta.clan === key; }), wk));
-    });
+    if (!data) { cb(null); return; }
+    var dmg = 0, donatedTotal = 0;
+    var members = data.map(function (r) {
+     dmg += +r.dmg || 0;
+     donatedTotal = Math.max(donatedTotal, +r.donated_total || 0);
+     return { name: r.name || "لاعب", dmg: +r.dmg || 0, donated: +r.donated || 0 };
+    }).sort(function (a, b) { return b.dmg - a.dmg; });
+    cb({ dmg: dmg, donatedTotal: donatedTotal, members: members });
    });
   }
   function socClanLevel(donatedTotal) { return Math.min(10, 1 + Math.floor(Math.sqrt(Math.max(0, donatedTotal) / 400))); }
@@ -9971,13 +9969,8 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
   function socLookupPlayer(query, cb) {
    var q = String(query || "").trim(); if (!q) { cb(null); return; }
    socQuery(function (db) {
-    return db.from("player_profiles").select("username,best_score,best_wave,progress").ilike("username", q).limit(1);
-   }, function (data) {
-    if (data && data.length) { cb(data[0]); return; }
-    socQuery(function (db) {
-     return db.from("player_profiles").select("username,best_score,best_wave,progress").filter("progress->fx->>myCode", "eq", q.toUpperCase()).limit(1);
-    }, function (d2) { cb(d2 && d2.length ? d2[0] : null); });
-   });
+    return db.rpc("lookup_player", { q: q });
+   }, function (data) { cb(data && data.length ? data[0] : null); });
   }
   function socAddFriendByQuery(query, done) {
    socLookupPlayer(query, function (p) {
@@ -10020,14 +10013,14 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
    if (!keys.length) return;
    var names = keys.map(function (k) { return friends[k].name; });
    socQuery(function (db) {
-    return db.from("player_profiles").select("username,best_score,best_wave,progress").in("username", names).limit(100);
+    return db.from("public_profiles").select("username,best_score,best_wave,stars").in("username", names).limit(100);
    }, function (data) {
     if (SOC.tab !== "friends") return;
     (data || []).forEach(function (p) { if (p.username) SOC.friendsCache[playerNameKey(p.username)] = p; });
     var list = document.getElementById("socFriendsList"); if (!list) return;
     var rows = keys.map(function (k) {
      var f = friends[k], p = SOC.friendsCache[k];
-     var stars = p ? socStarsOf(p.progress) : null;
+     var stars = p ? (p.stars != null ? p.stars : socStarsOf(p.progress)) : null;
      return { key: k, name: f.name, best: p ? (p.best_score || 0) : null, wave: p ? (p.best_wave || 0) : null, stars: stars };
     }).sort(function (a, b) { return (b.best || 0) - (a.best || 0); });
     list.innerHTML = '<div class="lb-list">' + rows.map(function (r) {
@@ -10055,11 +10048,8 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
   /* ---------- Referral / invite ---------- */
   function socRefreshReferrals(cb) {
    var code = socMyCode();
-   function count(rows) {
-    if (rows) {
-     var seen = {};
-     rows.forEach(function (r) { var id = (r.meta && r.meta.dev) || r.user_id; if (id) seen[id] = 1; });
-     var n = Object.keys(seen).length;
+   function count(n) {
+    if (n != null) {
      if (n > (FXS.refCount || 0)) { FXS.refCount = n; saveProgressNow(); }
      if ((FXS.refCount || 0) >= 1) { FXS.titlesWon = FXS.titlesWon || {}; FXS.titlesWon.ref1 = true; }
      checkSkinUnlocks();
@@ -10067,15 +10057,8 @@ applyPreset("classic"); applyControlMode(state.controlMode || "joystick", true);
     if (cb) cb();
    }
    socQuery(function (db) {
-    return db.from("game_events").select("user_id,meta").eq("event", "ref_complete").filter("meta->>ref", "eq", code).limit(500);
-   }, function (data) {
-    if (data) { count(data); return; }
-    socQuery(function (db) {
-     return db.from("game_events").select("user_id,meta").eq("event", "ref_complete").limit(500);
-    }, function (d2) {
-     count(d2 ? d2.filter(function (r) { return r.meta && r.meta.ref === code; }) : null);
-    });
-   });
+    return db.rpc("referral_count", { code: code });
+   }, function (data) { count(typeof data === "number" ? data : null); });
   }
   function socRenderInvite() {
    var body = document.getElementById("socBody"); if (!body) return;
