@@ -1,0 +1,16 @@
+# Fire Zone | فاير زون
+
+> Free Arabic-first arena shooter that runs in the browser on phone and PC, no download. 100 levels across 10 chapters, boss fights, 9 base weapons + 5 evolutions, 17 character skins, online rooms for 2-4 friends, same-device 2-player, fully manual aiming (no auto-aim). Arabic and English.
+
+## Play
+- [Play Fire Zone](https://fire-zone-ar.vercel.app/): the game itself, free, no download, guest play allowed.
+- [Fire Zone on itch.io](https://fire-zone-ar.itch.io/fire-zone)
+
+## About the game
+- [About](https://fire-zone-ar.vercel.app/about.html)
+- [How to play](https://fire-zone-ar.vercel.app/how-to-play.html)
+- [Levels and bosses](https://fire-zone-ar.vercel.app/levels.html)
+- [Weapons and skins](https://fire-zone-ar.vercel.app/weapons-skins.html)
+- [Play with friends](https://fire-zone-ar.vercel.app/play-with-friends.html)
+- [FAQ](https://fire-zone-ar.vercel.app/faq.html)
+- [Privacy](https://fire-zone-ar.vercel.app/privacy.html)
