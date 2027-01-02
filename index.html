@@ -3124,42 +3124,42 @@
   /* MAPS */
   var MAPS = {
    classic: { name: "أطلال الليل", desc: "صحراء ليلية — أطلال حجرية وقمر ونار", bg: "#2a1c12", grid: "rgba(255,220,170,0)", obsColor: "#8a5a34", obsColor2: "#5d3d22", obstacles: [] },
-   desert: { name: "الصحراء", desc: "رملية ليلية — صخور وصبار ونار", bg: "#33241a", grid: "rgba(255,238,200,0)", obsColor: "#8a5a34", obsColor2: "#2e4a34", obstacles: [
+   desert: { name: "الصحراء", desc: "رملية ليلية — صخور وصبار ونار", bg: "#33241a", grid: "rgba(255,220,170,0)", obsColor: "#8a5a34", obsColor2: "#2e4a34", obstacles: [
     { kind: "rock", x: 0.09, y: 0.12, w: 0.11, h: 0.09 }, { kind: "rock", x: 0.83, y: 0.10, w: 0.12, h: 0.10 },
     { kind: "cactus", x: 0.26, y: 0.68, w: 0.06, h: 0.20 }, { kind: "cactus", x: 0.70, y: 0.70, w: 0.06, h: 0.18 },
     { kind: "rock", x: 0.14, y: 0.80, w: 0.10, h: 0.08 }, { kind: "cactus", x: 0.60, y: 0.10, w: 0.05, h: 0.17 },
     { kind: "rock", x: 0.62, y: 0.82, w: 0.09, h: 0.07 } ] },
-   city: { name: "المدينة ليلاً", desc: "كحلية غامقة — مباني شاهقة", bg: "#151b2e", grid: "rgba(140,170,255,.06)", obsColor: "#232c47", obsColor2: "#2c3a5e", obstacles: [
+   city: { name: "المدينة ليلاً", desc: "كحلية غامقة — مباني شاهقة", bg: "#151b2e", grid: "rgba(255,220,170,0)", obsColor: "#232c47", obsColor2: "#2c3a5e", obstacles: [
     { kind: "building", x: 0.06, y: 0.08, w: 0.12, h: 0.32 }, { kind: "building", x: 0.84, y: 0.06, w: 0.11, h: 0.36 },
     { kind: "building", x: 0.08, y: 0.66, w: 0.11, h: 0.28 }, { kind: "building", x: 0.85, y: 0.64, w: 0.10, h: 0.30 },
     { kind: "building", x: 0.30, y: 0.05, w: 0.09, h: 0.20 }, { kind: "building", x: 0.62, y: 0.78, w: 0.10, h: 0.18 } ] },
-  forest: { name: "الغابة", desc: "خضرة كثيفة — أشجار وصخور", bg: "#1e3324", grid: "rgba(190,255,200,.05)", obsColor: "#3a5a40", obsColor2: "#2d6a4f", obstacles: [
+  forest: { name: "الغابة", desc: "خضرة كثيفة — أشجار وصخور", bg: "#1e3324", grid: "rgba(255,220,170,0)", obsColor: "#3a5a40", obsColor2: "#2d6a4f", obstacles: [
    { kind: "tree", x: 0.08, y: 0.10, w: 0.09, h: 0.20 }, { kind: "tree", x: 0.84, y: 0.08, w: 0.09, h: 0.22 },
    { kind: "rock", x: 0.28, y: 0.66, w: 0.10, h: 0.08 }, { kind: "tree", x: 0.62, y: 0.70, w: 0.09, h: 0.20 },
    { kind: "tree", x: 0.12, y: 0.74, w: 0.08, h: 0.18 }, { kind: "rock", x: 0.70, y: 0.12, w: 0.11, h: 0.08 } ] },
-  snow: { name: "الثلج", desc: "بيضا وباردة — صنوبر وثلج", bg: "#2b3648", grid: "rgba(255,255,255,.06)", obsColor: "#8ea2b8", obsColor2: "#3f7a5c", obstacles: [
+  snow: { name: "الثلج", desc: "بيضا وباردة — صنوبر وثلج", bg: "#2b3648", grid: "rgba(255,220,170,0)", obsColor: "#8ea2b8", obsColor2: "#3f7a5c", obstacles: [
    { kind: "pine", x: 0.07, y: 0.08, w: 0.10, h: 0.30 }, { kind: "pine", x: 0.85, y: 0.06, w: 0.10, h: 0.32 },
    { kind: "rock", x: 0.30, y: 0.72, w: 0.10, h: 0.07 }, { kind: "pine", x: 0.64, y: 0.68, w: 0.09, h: 0.28 },
    { kind: "pine", x: 0.10, y: 0.68, w: 0.09, h: 0.26 }, { kind: "rock", x: 0.72, y: 0.82, w: 0.09, h: 0.06 } ] }
   };
-  MAPS.neon = { name: "مدينة النيون", desc: "بنفسجية مضيئة — أعمدة نيون ورياح", bg: "#1a0b2e", grid: "rgba(232,121,249,.09)", obsColor: "#7c3aed", obsColor2: "#e879f9", hazards: [{ kind: "wind", x: 0.3, y: 0.35, w: 0.4, h: 0.3 }], cover: [{ x: 0.2, y: 0.2, w: 0.09, h: 0.09 }, { x: 0.7, y: 0.65, w: 0.09, h: 0.09 }], obstacles: [
+  MAPS.neon = { name: "مدينة النيون", desc: "أطلال ليلية — أعمدة حجرية بإضاءة فيروزية ورياح", bg: "#1c1a24", grid: "rgba(255,220,170,0)", obsColor: "#6e5a44", obsColor2: "#2dd4bf", hazards: [{ kind: "wind", x: 0.3, y: 0.35, w: 0.4, h: 0.3 }], cover: [{ x: 0.2, y: 0.2, w: 0.09, h: 0.09 }, { x: 0.7, y: 0.65, w: 0.09, h: 0.09 }], obstacles: [
    { kind: "neon", x: 0.06, y: 0.1, w: 0.07, h: 0.3 }, { kind: "neon", x: 0.86, y: 0.08, w: 0.07, h: 0.32 },
    { kind: "neon", x: 0.1, y: 0.68, w: 0.07, h: 0.26 }, { kind: "neon", x: 0.84, y: 0.66, w: 0.07, h: 0.28 } ] };
-  MAPS.ruins = { name: "أطلال الصحراء", desc: "أطلال حجرية ليلية — أعمدة مكسورة ورياح", bg: "#2e2015", grid: "rgba(255,230,180,0)", obsColor: "#8a7a5a", obsColor2: "#6b5d43", hazards: [{ kind: "wind", x: 0.1, y: 0.4, w: 0.25, h: 0.25 }], cover: [{ x: 0.45, y: 0.3, w: 0.09, h: 0.09 }, { x: 0.3, y: 0.7, w: 0.09, h: 0.09 }], obstacles: [
+  MAPS.ruins = { name: "أطلال الصحراء", desc: "أطلال حجرية ليلية — أعمدة مكسورة ورياح", bg: "#2e2015", grid: "rgba(255,220,170,0)", obsColor: "#8a7a5a", obsColor2: "#6b5d43", hazards: [{ kind: "wind", x: 0.1, y: 0.4, w: 0.25, h: 0.25 }], cover: [{ x: 0.45, y: 0.3, w: 0.09, h: 0.09 }, { x: 0.3, y: 0.7, w: 0.09, h: 0.09 }], obstacles: [
    { kind: "pillar", x: 0.08, y: 0.08, w: 0.08, h: 0.34 }, { kind: "pillar", x: 0.84, y: 0.06, w: 0.08, h: 0.36 },
    { kind: "rock", x: 0.3, y: 0.7, w: 0.1, h: 0.08 }, { kind: "pillar", x: 0.62, y: 0.7, w: 0.08, h: 0.26 } ] };
-  MAPS.station = { name: "محطة الفضاء", desc: "معدنية باردة — ألواح وجليد", bg: "#0f1b2d", grid: "rgba(120,200,255,.08)", obsColor: "#3a4a63", obsColor2: "#7dd3fc", hazards: [{ kind: "ice", x: 0.35, y: 0.3, w: 0.3, h: 0.4 }], cover: [{ x: 0.25, y: 0.25, w: 0.09, h: 0.09 }, { x: 0.65, y: 0.6, w: 0.09, h: 0.09 }], obstacles: [
+  MAPS.station = { name: "محطة الفضاء", desc: "معدنية باردة — ألواح وجليد", bg: "#0f1b2d", grid: "rgba(255,220,170,0)", obsColor: "#3a4a63", obsColor2: "#7dd3fc", hazards: [{ kind: "ice", x: 0.35, y: 0.3, w: 0.3, h: 0.4 }], cover: [{ x: 0.25, y: 0.25, w: 0.09, h: 0.09 }, { x: 0.65, y: 0.6, w: 0.09, h: 0.09 }], obstacles: [
    { kind: "panel", x: 0.06, y: 0.1, w: 0.12, h: 0.2 }, { kind: "panel", x: 0.82, y: 0.08, w: 0.12, h: 0.22 },
    { kind: "panel", x: 0.08, y: 0.7, w: 0.12, h: 0.2 }, { kind: "panel", x: 0.82, y: 0.68, w: 0.12, h: 0.22 } ] };
-  MAPS.moon = { name: "سطح القمر", desc: "جاذبية قليلة — رصاصك بيطير أبعد والداش أطول", bg: "#23262e", grid: "rgba(200,200,220,.07)", obsColor: "#6b7280", obsColor2: "#9ca3af", lowG: true, hazards: [{ kind: "lava", x: 0.4, y: 0.4, w: 0.2, h: 0.2 }], cover: [{ x: 0.2, y: 0.6, w: 0.09, h: 0.09 }, { x: 0.7, y: 0.25, w: 0.09, h: 0.09 }], obstacles: [
+  MAPS.moon = { name: "سطح القمر", desc: "جاذبية قليلة — رصاصك بيطير أبعد والداش أطول", bg: "#23262e", grid: "rgba(255,220,170,0)", obsColor: "#6b7280", obsColor2: "#9ca3af", lowG: true, hazards: [{ kind: "lava", x: 0.4, y: 0.4, w: 0.2, h: 0.2 }], cover: [{ x: 0.2, y: 0.6, w: 0.09, h: 0.09 }, { x: 0.7, y: 0.25, w: 0.09, h: 0.09 }], obstacles: [
    { kind: "crater", x: 0.1, y: 0.12, w: 0.14, h: 0.1 }, { kind: "crater", x: 0.78, y: 0.1, w: 0.14, h: 0.1 },
    { kind: "rock", x: 0.3, y: 0.72, w: 0.1, h: 0.07 }, { kind: "crater", x: 0.66, y: 0.72, w: 0.13, h: 0.09 } ] };
-  MAPS.hell = { name: "قلب الجحيم", desc: "قلب الجحيم — حمم ونار", bg: "#2a0d08", grid: "rgba(255,120,60,.08)", obsColor: "#4a1f14", obsColor2: "#7c2d12", hazards: [{ kind: "lava", x: 0.36, y: 0.34, w: 0.28, h: 0.32 }], cover: [{ x: 0.24, y: 0.3, w: 0.09, h: 0.09 }, { x: 0.66, y: 0.6, w: 0.09, h: 0.09 }], obstacles: [
+  MAPS.hell = { name: "قلب الجحيم", desc: "قلب الجحيم — حمم ونار", bg: "#2a0d08", grid: "rgba(255,220,170,0)", obsColor: "#4a1f14", obsColor2: "#7c2d12", hazards: [{ kind: "lava", x: 0.36, y: 0.34, w: 0.28, h: 0.32 }], cover: [{ x: 0.24, y: 0.3, w: 0.09, h: 0.09 }, { x: 0.66, y: 0.6, w: 0.09, h: 0.09 }], obstacles: [
    { kind: "pillar", x: 0.07, y: 0.08, w: 0.08, h: 0.32 }, { kind: "pillar", x: 0.85, y: 0.06, w: 0.08, h: 0.34 },
    { kind: "rock", x: 0.28, y: 0.72, w: 0.11, h: 0.08 }, { kind: "pillar", x: 0.64, y: 0.7, w: 0.08, h: 0.24 },
    { kind: "rock", x: 0.12, y: 0.78, w: 0.1, h: 0.07 }, { kind: "rock", x: 0.72, y: 0.1, w: 0.1, h: 0.08 } ] };
 
-  MAPS.throne = { name: "عرش النار", desc: "عرش النار — قاعة العرش الأخيرة", bg: "#1c0a06", grid: "rgba(255,170,80,.09)", obsColor: "#5a2a12", obsColor2: "#8a3a10", hazards: [{ kind: "lava", x: 0.38, y: 0.36, w: 0.24, h: 0.28 }], cover: [{ x: 0.22, y: 0.28, w: 0.09, h: 0.09 }, { x: 0.69, y: 0.63, w: 0.09, h: 0.09 }], obstacles: [
+  MAPS.throne = { name: "عرش النار", desc: "عرش النار — قاعة العرش الأخيرة", bg: "#1c0a06", grid: "rgba(255,220,170,0)", obsColor: "#5a2a12", obsColor2: "#8a3a10", hazards: [{ kind: "lava", x: 0.38, y: 0.36, w: 0.24, h: 0.28 }], cover: [{ x: 0.22, y: 0.28, w: 0.09, h: 0.09 }, { x: 0.69, y: 0.63, w: 0.09, h: 0.09 }], obstacles: [
    { kind: "pillar", x: 0.06, y: 0.07, w: 0.08, h: 0.34 }, { kind: "pillar", x: 0.86, y: 0.07, w: 0.08, h: 0.34 },
    { kind: "pillar", x: 0.06, y: 0.6, w: 0.08, h: 0.32 }, { kind: "pillar", x: 0.86, y: 0.6, w: 0.08, h: 0.32 },
    { kind: "rock", x: 0.3, y: 0.78, w: 0.1, h: 0.08 }, { kind: "rock", x: 0.6, y: 0.14, w: 0.1, h: 0.08 } ] };
@@ -3200,7 +3200,7 @@
       ctx.fillStyle = "rgba(255,255,255,.20)"; ctx.beginPath(); ctx.ellipse(hx + hw * 0.32, hy + hh * 0.3, hw * 0.2, hh * 0.13, -0.5, 0, Math.PI * 2); ctx.fill();
      } else { /* wind: drifting streaks */
       /* wind zone: streaks only, no purple box */
-      ctx.strokeStyle = "rgba(240,171,252,.65)"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(240,214,170,.65)"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
       for (var _wk2 = 0; _wk2 < 6; _wk2++) { var _wy = hy + hh * (0.12 + _wk2 * 0.16); var _wx = hx + ((_now * 130 + _wk2 * 47) % (hw + 70)) - 35;
        ctx.beginPath(); ctx.moveTo(_wx, _wy); ctx.lineTo(_wx + 34, _wy); ctx.stroke(); }
       ctx.lineCap = "butt";
@@ -3214,7 +3214,7 @@
     /* soft ground shadow + darker side face so obstacles read with height */
     ctx.beginPath(); ctx.ellipse(x + w / 2 + 4, y + h + 3, w * 0.58, Math.max(5, h * 0.10), 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0,0,0,.38)"; ctx.fill();
     if (o.kind !== "crater" && o.kind !== "rock" && o.kind !== "cactus") { ctx.fillStyle = "rgba(0,0,0,.34)"; ctx.fillRect(x + 3, y + 7, w, h); }
-    if (o.kind === "neon") { ctx.fillStyle = m.obsColor; ctx.fillRect(x, y, w, h); ctx.fillStyle = "rgba(232,121,249,.8)"; ctx.fillRect(x + w * 0.3, y, w * 0.08, h); ctx.fillRect(x + w * 0.6, y, w * 0.08, h); }
+    if (o.kind === "neon" || o.kind === "building" || o.kind === "panel") { ctx.fillStyle = "#6e5a44"; ctx.fillRect(x, y, w, h); var _nr = Math.max(3, Math.round(h / 16)); for (var _nri = 0; _nri < _nr; _nri++) { var _nry = y + (h / _nr) * _nri; ctx.fillStyle = _nri % 2 ? "rgba(255,220,180,.08)" : "rgba(0,0,0,.14)"; ctx.fillRect(x, _nry, w, h / _nr); ctx.strokeStyle = "rgba(40,26,14,.55)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, _nry); ctx.lineTo(x + w, _nry); ctx.stroke(); } var _nd = Math.min(13, h * 0.10); ctx.fillStyle = "#c98d54"; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + _nd * 0.7, y - _nd); ctx.lineTo(x + w + _nd * 0.7, y - _nd); ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill(); ctx.fillStyle = "rgba(0,0,0,.26)"; ctx.fillRect(x + w - Math.max(5, w * 0.12), y, Math.max(5, w * 0.12), h); ctx.strokeStyle = "rgba(30,18,8,.75)"; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h); ctx.fillStyle = o.kind === "neon" ? "rgba(45,212,191,.85)" : "rgba(255,170,80,.75)"; ctx.fillRect(x + w * 0.30, y + 4, Math.max(3, w * 0.06), h - 8); ctx.fillRect(x + w * 0.62, y + 4, Math.max(3, w * 0.06), h - 8); ctx.fillStyle = "rgba(255,230,190,.45)"; ctx.fillRect(x, y - 2, w, 2.5); }
     else if (o.kind === "pillar") { /* sandstone ruin block: brick courses + lit top face */
      ctx.fillStyle = m.obsColor; ctx.fillRect(x, y, w, h);
      var _rows = Math.max(3, Math.round(h / 16));
@@ -3238,7 +3238,7 @@
     }
     else if (o.kind === "panel") { ctx.fillStyle = m.obsColor; ctx.fillRect(x, y, w, h); ctx.strokeStyle = "rgba(125,211,252,.6)"; ctx.lineWidth = 2; ctx.strokeRect(x + 3, y + 3, w - 6, h - 6); ctx.fillStyle = "rgba(125,211,252,.25)"; ctx.fillRect(x + w * 0.2, y + h * 0.4, w * 0.6, 6); }
     else if (o.kind === "crater") { ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = m.obsColor; ctx.lineWidth = 3; ctx.stroke(); }
-    if (o.kind === "rock") { /* faceted sandstone boulder */
+    else if (o.kind === "rock") { /* faceted sandstone boulder */
      ctx.fillStyle = m.obsColor; ctx.beginPath();
      ctx.moveTo(x + w * 0.04, y + h * 0.92); ctx.lineTo(x + w * 0.16, y + h * 0.34);
      ctx.lineTo(x + w * 0.42, y + h * 0.08); ctx.lineTo(x + w * 0.74, y + h * 0.16);
@@ -4602,13 +4602,15 @@
     var i, x, y, r, a;
     /* base + alternating textured tiles */
     g.fillStyle = m.bg; g.fillRect(0, 0, size.w, size.h);
-    var sandMap = (mapCurrent === "classic" || mapCurrent === "desert" || mapCurrent === "ruins");
-    var paintedBg = sandMap && _arenaBgImg.complete && _arenaBgImg.naturalWidth > 0;
+    var sandMap = true; /* every selectable map uses the mockup arena style */
+    var paintedBg = _arenaBgImg.complete && _arenaBgImg.naturalWidth > 0;
     if (paintedBg) { /* painterly arena like the mockup picture */
      var _bs = Math.max(size.w / _arenaBgImg.naturalWidth, size.h / _arenaBgImg.naturalHeight);
      var _bw = _arenaBgImg.naturalWidth * _bs, _bh = _arenaBgImg.naturalHeight * _bs;
      g.drawImage(_arenaBgImg, (size.w - _bw) / 2, (size.h - _bh) / 2, _bw, _bh);
-    } else if (sandMap) { paintNightDesert(g, size, rnd, lowQ); }
+     var _tints = { city: "rgba(40,70,140,.20)", forest: "rgba(30,90,50,.22)", snow: "rgba(190,215,240,.24)", neon: "rgba(20,120,110,.18)", station: "rgba(40,80,140,.20)", moon: "rgba(150,160,180,.20)", hell: "rgba(150,40,10,.22)", throne: "rgba(160,70,15,.18)" };
+     if (_tints[mapCurrent]) { g.fillStyle = _tints[mapCurrent]; g.fillRect(0, 0, size.w, size.h); }
+    } else { paintNightDesert(g, size, rnd, lowQ); }
     if (!sandMap) {
     var tile = Math.max(44, Math.min(76, Math.min(size.w, size.h) / 6));
     for (var ty = 0; ty * tile < size.h; ty++) for (var tx = 0; tx * tile < size.w; tx++) {
@@ -4634,8 +4636,8 @@
      for (i = 0; i < 6; i++) { y = rnd() * size.h; g.beginPath(); g.moveTo(-20, y); g.bezierCurveTo(size.w * 0.3, y - 26 + rnd() * 52, size.w * 0.7, y - 26 + rnd() * 52, size.w + 20, y); g.stroke(); }
     } else if (mapCurrent === "forest") {
      for (i = 0; i < (lowQ ? 26 : 60); i++) { x = rnd() * size.w; y = rnd() * size.h; g.fillStyle = "rgba(90,200,120," + (0.05 + rnd() * 0.09) + ")"; g.beginPath(); g.ellipse(x, y, 7 + rnd() * 15, 4 + rnd() * 7, rnd() * 3, 0, Math.PI * 2); g.fill(); }
-    } else if (mapCurrent === "city" || mapCurrent === "neon") {
-     g.strokeStyle = mapCurrent === "neon" ? "rgba(232,121,249,.20)" : "rgba(120,180,255,.16)"; g.lineWidth = 3; g.setLineDash([26, 20]);
+    } else if (!paintedBg && (mapCurrent === "city" || mapCurrent === "neon")) {
+     g.strokeStyle = "rgba(120,200,190,.16)"; g.lineWidth = 3; g.setLineDash([26, 20]);
      g.beginPath(); g.moveTo(0, size.h * 0.5); g.lineTo(size.w, size.h * 0.5); g.stroke();
      g.beginPath(); g.moveTo(size.w * 0.5, 0); g.lineTo(size.w * 0.5, size.h); g.stroke(); g.setLineDash([]);
     } else if (mapCurrent === "snow") {
@@ -4728,8 +4730,8 @@
      No shadowBlur anywhere (Stage E rule). ===== */
   var FRAME_ACCENTS = {
    classic: "255,122,47", desert: "255,176,32", city: "56,225,255",
-   forest: "74,222,128", snow: "125,211,252", neon: "232,121,249",
-   ruins: "232,196,118", station: "56,189,248", moon: "196,181,253", hell: "255,80,30"
+   forest: "74,222,128", snow: "125,211,252", neon: "45,212,191",
+   ruins: "232,196,118", station: "56,189,248", moon: "180,195,220", hell: "255,80,30"
   };
   var _frameCache = { key: "", cv: null, geo: null };
   var _safeProbe = null, _safeCache = { at: 0, max: 0 };
@@ -5697,7 +5699,7 @@
    /* Stage B overlays (visual timers tick here so guests see them too) */
    drawDarkSprite(size.w / 2, size.h / 2, Math.max(size.w, size.h) * 0.8, 0.42);
    if (!FXR.motes) { FXR.motes = []; for (var _mi2 = 0; _mi2 < 24; _mi2++) FXR.motes.push({ x: Math.random() * size.w, y: Math.random() * size.h, ph: Math.random() * 6.28, sp: 6 + Math.random() * 12 }); }
-   var _amb = mapCurrent === "snow" ? { c: "rgba(255,255,255,.8)", r: 2.3, fall: 1 } : mapCurrent === "forest" ? { c: "rgba(140,230,160,.55)", r: 2.4, fall: 0.45 } : (mapCurrent === "city" || mapCurrent === "neon") ? { c: mapCurrent === "neon" ? "rgba(240,171,252,.6)" : "rgba(140,200,255,.55)", r: 1.7, fall: -0.25 } : (mapCurrent === "desert" || mapCurrent === "ruins" || mapCurrent === "hell") ? { c: "rgba(255,160,80,.65)", r: 1.8, fall: -1 } : { c: "rgba(255,220,180,.35)", r: 1.5, fall: -0.6 };
+   var _amb = mapCurrent === "snow" ? { c: "rgba(255,255,255,.8)", r: 2.3, fall: 1 } : mapCurrent === "forest" ? { c: "rgba(140,230,160,.55)", r: 2.4, fall: 0.45 } : (mapCurrent === "city" || mapCurrent === "neon") ? { c: mapCurrent === "neon" ? "rgba(120,240,220,.6)" : "rgba(140,200,255,.55)", r: 1.7, fall: -0.25 } : (mapCurrent === "desert" || mapCurrent === "ruins" || mapCurrent === "hell") ? { c: "rgba(255,160,80,.65)", r: 1.8, fall: -1 } : { c: "rgba(255,220,180,.35)", r: 1.5, fall: -0.6 };
    ctx.fillStyle = _amb.c;
    var _moteN = Math.round(FXR.motes.length * particleScale() * (1 - a11y().reduceMotion / 100)); for (var _moi = 0; _moi < _moteN; _moi++) { var mo = FXR.motes[_moi]; mo.ph += 0.008; mo.x += Math.sin(mo.ph) * 0.35; mo.y += mo.sp * 0.016 * _amb.fall; if (mo.y < -6) { mo.y = size.h + 6; mo.x = Math.random() * size.w; } if (mo.y > size.h + 6) { mo.y = -6; mo.x = Math.random() * size.w; } ctx.beginPath(); if (mapCurrent === "forest") ctx.ellipse(mo.x, mo.y, _amb.r * 1.5, _amb.r * 0.7, mo.ph, 0, Math.PI * 2); else ctx.arc(mo.x, mo.y, _amb.r, 0, Math.PI * 2); ctx.fill(); }
    if (FXR.clearPulse > 0) { FXR.clearPulse -= 0.016; var _cp = 1 - Math.max(0, FXR.clearPulse); ctx.beginPath(); ctx.arc(size.w / 2, size.h / 2, 40 + _cp * Math.max(size.w, size.h) * 0.55, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,210,62," + (0.55 * (1 - _cp)) + ")"; ctx.lineWidth = 5; ctx.stroke(); }
@@ -6260,7 +6262,7 @@
     var or2 = ov.getBoundingClientRect(), zr = zone.getBoundingClientRect();
     if (zr.width > 40 && zr.height > 30) { cx = zr.left - or2.left + zr.width / 2; cy = zr.top - or2.top + zr.height * 0.52; zoneH = zr.height; }
    }
-   var R = Math.max(20, Math.min(zoneH * 0.24, W * 0.068, 66));
+   var R = Math.max(18, Math.min(zoneH * 0.22, W * 0.055, 52));
    var bg = c.createLinearGradient(0, 0, 0, H);
    bg.addColorStop(0, "#0b1026"); bg.addColorStop(0.55, "#1c1626"); bg.addColorStop(1, "#2b1a12");
    c.fillStyle = bg; c.fillRect(0, 0, W, H);
@@ -6309,16 +6311,16 @@
    });
    /* the hero: equipped skin + equipped gun skin, idle bob + aim sway */
    var bob = homeReducedMotion() ? 0 : Math.sin(t * 2.4) * R * 0.04;
-   var fake = { x: cx, y: cy + bob, r: R, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0,
+   var fake = { x: cx, y: cy + bob, r: R / 3.05, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0,
     aim: 0.32 + (homeReducedMotion() ? 0 : Math.sin(t * 0.9) * 0.18), num: 1, noHat: true,
     color: findSkin(state.skin).color, skin: state.skin, gunSkin: state.gunSkin,
     weapon: (state.player && state.player.weapon) || "rifle", noLabel: true };
    var _old = ctx; ctx = c;
    /* ghost companion beside the hero (turquoise, translucent, trail) */
    var _gx2 = cx + R * 1.55, _gy2 = cy + bob * 0.7 - R * 0.08;
-   for (var _ht = 3; _ht >= 1; _ht--) { c.globalAlpha = 0.17 - _ht * 0.04; drawPlayer({ x: _gx2 + _ht * R * 0.42, y: _gy2 + _ht * 2, r: R * 0.86, moving: false, walkPhase: t * 6 - _ht, alive: true, shield: 0, hurtTimer: 0, aim: 0.32, num: 1, noHat: true, color: "#2dd4bf", skin: state.skin, gunSkin: state.gunSkin, weapon: fake.weapon, noLabel: true, ghostBuddy: true, muzzleT: 0 }); }
+   for (var _ht = 3; _ht >= 1; _ht--) { c.globalAlpha = 0.17 - _ht * 0.04; drawPlayer({ x: _gx2 + _ht * R * 0.42, y: _gy2 + _ht * 2, r: R * 0.86 / 3.05, moving: false, walkPhase: t * 6 - _ht, alive: true, shield: 0, hurtTimer: 0, aim: 0.32, num: 1, noHat: true, color: "#2dd4bf", skin: state.skin, gunSkin: state.gunSkin, weapon: fake.weapon, noLabel: true, ghostBuddy: true, muzzleT: 0 }); }
    c.globalAlpha = 0.85;
-   drawPlayer({ x: _gx2, y: _gy2, r: R * 0.86, moving: false, walkPhase: t * 6, alive: true, shield: 0, hurtTimer: 0, aim: 0.32, num: 1, noHat: true, color: "#2dd4bf", skin: state.skin, gunSkin: state.gunSkin, weapon: fake.weapon, noLabel: true, ghostBuddy: true, muzzleT: 0 });
+   drawPlayer({ x: _gx2, y: _gy2, r: R * 0.86 / 3.05, moving: false, walkPhase: t * 6, alive: true, shield: 0, hurtTimer: 0, aim: 0.32, num: 1, noHat: true, color: "#2dd4bf", skin: state.skin, gunSkin: state.gunSkin, weapon: fake.weapon, noLabel: true, ghostBuddy: true, muzzleT: 0 });
    c.globalAlpha = 1;
    c.beginPath(); c.arc(_gx2, _gy2, R * 0.98, 0, Math.PI * 2); c.strokeStyle = "rgba(45,212,191,.75)"; c.lineWidth = 3; c.stroke();
    c.font = "900 " + Math.max(11, Math.round(R * 0.24)) + "px sans-serif"; c.textAlign = "center"; c.fillStyle = "#99f6e4";
@@ -7989,7 +7991,7 @@
    var c = cv.getContext("2d"); if (!c) return;
    var _old = ctx; ctx = c;
    if (skinTab === "char") {
-    var fake = { x: 88, y: 66, r: 40, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0, aim: -0.5, num: 1, color: it.color, skin: it.id, gunSkin: skinHi.gun || state.gunSkin, weapon: "rifle", noLabel: true };
+    var fake = { x: 88, y: 66, r: 13, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0, aim: -0.5, num: 1, color: it.color, skin: it.id, gunSkin: skinHi.gun || state.gunSkin, weapon: "rifle", noLabel: true };
     drawPlayer(fake);
    } else {
     ctx.save(); ctx.translate(26, 74); ctx.rotate(-0.32); drawGunShape(it, 128); ctx.restore();
@@ -8090,7 +8092,7 @@
    var rar = SKIN_RARITY[it.rarity];
    var band = skinBand(W, H);
    var cx = band.x + band.w / 2;
-   var R = Math.max(26, Math.min(band.h * 0.34, band.w * 0.26, 150));
+   var R = Math.max(24, Math.min(band.h * 0.30, band.w * 0.22, 104));
    var cy = band.y + band.h * 0.5, groundY = cy + R * 0.1;
    var bg = c.createRadialGradient(cx, cy, 40, cx, cy, Math.max(W, H) * 0.75);
    bg.addColorStop(0, "#26202a"); bg.addColorStop(0.55, "#141318"); bg.addColorStop(1, "#0a0a0d");
@@ -8125,7 +8127,7 @@
    var popAge = (performance.now() - skinPopT) / 1000;
    var popScale = popAge < 0.45 ? 1 + Math.sin(popAge / 0.45 * Math.PI) * 0.09 : 1;
    var bob = Math.sin(t * 2.4) * R * 0.045;
-   var fake = { x: cx, y: groundY - R * 0.1 + bob, r: R * popScale, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0, aim: -0.55 + Math.sin(t * 0.9) * 0.38, num: 1, color: findSkin(skinHi.char || state.skin).color, skin: skinHi.char || state.skin, gunSkin: skinHi.gun || state.gunSkin, weapon: "rifle", noLabel: true, noHat: true };
+   var fake = { x: cx, y: groundY - R * 0.1 + bob, r: R * popScale / 3.05, moving: false, walkPhase: 0, alive: true, shield: 0, hurtTimer: 0, aim: -0.55 + Math.sin(t * 0.9) * 0.38, num: 1, color: findSkin(skinHi.char || state.skin).color, skin: skinHi.char || state.skin, gunSkin: skinHi.gun || state.gunSkin, weapon: "rifle", noLabel: true, noHat: true };
    var _old = ctx; ctx = c; drawPlayer(fake); ctx = _old;
    /* celebration confetti */
    for (var ci = skinCeleb.length - 1; ci >= 0; ci--) {
